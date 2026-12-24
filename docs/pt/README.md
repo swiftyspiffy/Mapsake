@@ -1,0 +1,108 @@
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
+
+<p align="center">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+</p>
+
+<h1 align="center">Mapsake</h1>
+
+<h3 align="center">Seu atlas dos lugares que você visitou, onde morou e que deseja conhecer.</h3>
+
+<p align="center">
+  <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · Globo por status de viagem" width="30%"></a>
+  <a href="../../screenshots/passport.png"><img src="../../screenshots/passport.png" alt="Passport · Totais de países e continentes" width="30%"></a>
+  <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Linha do tempo das visitas no mapa" width="30%"></a>
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Baixar na App Store" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="../bg/README.md">Български</a> ·
+  <a href="../de/README.md">Deutsch</a> ·
+  <a href="../es/README.md">Español</a> ·
+  <a href="../fi/README.md">Suomi</a> ·
+  <a href="../fr/README.md">Français</a> ·
+  <a href="../it/README.md">Italiano</a> ·
+  <a href="../ja/README.md">日本語</a> ·
+  <a href="../ko/README.md">한국어</a> ·
+  <strong>Português (Brasil)</strong> ·
+  <a href="../ru/README.md">Русский</a> ·
+  <a href="../uk/README.md">Українська</a> ·
+  <a href="../zh-Hans/README.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/pt">Site</a> · <a href="PRIVACY.md">Privacidade</a> · <a href="CONTRIBUTING.md">Contribuir</a> · <a href="SECURITY.md">Segurança</a>
+</p>
+
+<p align="center"><em>Viagens de exemplo no Mapsake 1.21. Selecione uma captura para ampliar.</em></p>
+
+## Recursos
+
+Comece com um lugar. Busque um país, região, cidade ou aeroporto no Atlas ou marque um ponto. Escolha o status da viagem e adicione datas e notas se quiser. Cada nova visita pode ser registrada separadamente. Você não precisa de conta nem de acesso às fotos.
+
+| Mapsake | Recursos |
+| --- | --- |
+| 🌍 **Atlas** | Explore o globo ou o mapa plano. Salve filtros, camadas e níveis de zoom. |
+| 🛂 **Passport** | Colecione carimbos, acompanhe países e continentes e compartilhe um cartão de viagem. |
+| ⏪ **Rewind** | Reveja as visitas com data em uma linha do tempo e exporte um vídeo. |
+| 📷 **Maplight** | Transforme os locais das fotos em um mapa das áreas exploradas. |
+| 🧭 **Movement** | Grave trajetos e paradas no iPhone ou Apple Watch quando quiser. |
+| 📥 **Importação** | Confira os lugares de fotos georreferenciadas, calendários, arquivos de viagem e planilhas antes de salvar. |
+| 🗓️ **Planejamento** | Planeje cada dia com paradas, notas, custos estimados e rotas GPX. |
+| 👥 **Amigos** | Compare mapas com amigos ou compartilhe partes do seu mapa por link. |
+| 🔐 **Remote AI Access · MCP** | Escolha os dados que o assistente pode ler e as alterações que pode solicitar. |
+| 📍 **Acesso offline** | Pesquise no banco de lugares incluído. O SwiftData guarda as viagens no dispositivo. A sincronização privada pelo iCloud é opcional. |
+| ⌚ **Apple Watch · Apple TV** | Veja os totais no pulso e explore viagens sincronizadas na tela grande. |
+
+Faça backup e restaure suas viagens. Mapas detalhados e serviços conectados exigem acesso à rede.
+
+## Compilar a partir do código-fonte
+
+**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+
+[Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
+
+Abra o projeto, aguarde o Swift Package Manager resolver as dependências e selecione o esquema Mapsake e um simulador de iPhone. O banco de lugares está incluído.
+
+```sh
+xcodebuild -project Mapsake/Mapsake.xcodeproj \
+  -scheme Mapsake -configuration Debug \
+  -destination 'generic/platform=iOS Simulator' build
+```
+
+Para dispositivos físicos, selecione uma equipe, troque os identificadores de exemplo em todos os destinos e permissões e registre seu próprio App Group, contêiner do iCloud e domínio de links. O envio de feedback, os links públicos e o acesso remoto de assistentes estão desativados nesta cópia.
+
+`org.example.Mapsake` · [App Groups & iCloud](../../Mapsake/Mapsake/Mapsake.entitlements)
+
+Importações da nuvem exigem clientes OAuth próprios. Registre o ID de cliente do Google invertido em [Info.plist](../../Mapsake/Info.plist). Novas conexões ao Google Agenda estão limitadas a versões de desenvolvimento e revisão.
+
+[GoogleDriveConfig.swift](../../Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](../../Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
+
+## Testes
+
+Use MapsakeBench para testes de lógica e interface no simulador iOS e MapsakeTV para Apple TV. Execute as verificações na raiz do repositório.
+
+```sh
+python3 tools/localization/validate_catalog.py
+python3 -m unittest discover -s tools/localization
+python3 -m unittest discover -s tools/gazetteer
+python3 -m unittest discover -s bench
+```
+
+## Dados e licenças
+
+O código original usa a licença [MIT](../../LICENSE). Código, dados geográficos e ilustrações de terceiros mantêm seus próprios termos. Consulte os créditos no app e os avisos abaixo.
+
+[Mapsake · Dados e licenças](../../Mapsake/Mapsake/Features/Record/AttributionsView.swift) · [GeoNames](https://www.geonames.org/) · [Natural Earth](https://www.naturalearthdata.com/) · [OurAirports](https://ourairports.com/) · [Wikidata](https://www.wikidata.org/) · [OpenStreetMap © contributors · ODbL](https://www.openstreetmap.org/copyright)
+
+[Avisos de terceiros e créditos das bandeiras regionais](../../Mapsake/Mapsake/Resources/ThirdPartyNotices.txt)
+
+[flag-icons](../../Mapsake/Vendor/flag-icons-LICENSE) · [SunCalc](../../Mapsake/Mapsake/Resources/SunCalc-LICENSE.txt) · [NFCPassportReader](../../Mapsake/Vendor/NFCPassportReader/LICENSE) · [Duo](../../ci/duo-simulator/LICENSE)

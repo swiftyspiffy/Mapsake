@@ -1,0 +1,24 @@
+{
+  "Trips": [
+    {
+      "TripData": {"id": "sample-west", "display_name": "Across the Bay", "primary_location": "San Francisco, CA", "start_date": "2020-02-28", "end_date": "2020-03-02"},
+      "Objects": [
+        {"Segment": [
+          {"start_airport_code": "lhr", "end_airport_code": "jfk", "marketing_airline_code": "XX", "marketing_flight_number": "17", "StartDateTime": {"date": "2020-02-28"}, "EndDateTime": {"date": "2020-02-28"}},
+          {"start_airport_code": "JFK", "end_airport_code": "SFO", "StartDateTime": {"date": "2020-02-28"}, "EndDateTime": {"date": "2020-02-29"}},
+          {"is_hidden": "true", "end_airport_code": "CDG"}
+        ], "Traveler": [{"first_name": "Private Traveler"}]},
+        {"display_name": "Quay Hotel", "Address": {"city": "San Francisco"}, "StartDateTime": {"date": "2020-02-29"}, "EndDateTime": {"date": "2020-03-02"}, "confirmation_num": "secret-confirmation"},
+        {"display_name": "Train", "StartAddress": {"city": "San Francisco", "country": "United States"}, "EndAddress": {"city": "Oakland", "country": "US"}, "StartDateTime": {"date": "2020-03-01"}},
+        {"is_canceled": true, "Address": {"city": "Toronto", "country": "CA"}}
+      ]
+    },
+    {
+      "TripData": {"id": "sample-next", "display_name": "Two islands", "start_date": "2090-01-11", "end_date": "2090-01-16", "PrimaryLocationAddress": {"city": "Tokyo", "country": "JP"}},
+      "Objects": [
+        {"Segment": {"start_airport_code": "HND", "end_airport_code": "CTS", "StartDateTime": {"date": "2090-01-12"}}},
+        {"display_name": "Car rental", "PickupAddress": {"city": "Sapporo", "country": "JP"}, "DropoffAddress": {"city": "Chitose", "country": "JP"}, "StartDateTime": {"date": "2090-01-12"}, "EndDateTime": {"date": "2090-01-16"}}
+      ]
+    }
+  ]
+}

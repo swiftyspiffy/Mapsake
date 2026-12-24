@@ -1,0 +1,84 @@
+# Apple development files
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+*.xcarchive/
+*.dSYM/
+*.ipa
+.build/
+.swiftpm/
+.DS_Store
+._*
+
+# Local configuration and signing material
+.env
+.env.*
+*.env
+*.local.json
+*.local.xcconfig
+*.p8
+*.p12
+*.pem
+!/Mapsake/Vendor/NFCPassportReader/Examples/Example_SPM/NFCPassportReaderApp/masterList.pem
+*.mobileprovision
+*.provisionprofile
+*.key
+*.cer
+*.keychain*
+*keychain-password*
+*api-key*.json
+
+# Local caches and generated data
+.cache/
+__pycache__/
+.venv/
+tools/gazetteer/cache/
+bench/results/
+*.xcresult/
+*.log
+/docs/audits/
+
+# Private distribution checkout and generated release copies
+[Mm]apsake-[Dd]istribution/
+Mapsake-[0-9a-f]*-*/
+/distribution/
+/stages/
+/.mapsake-revision
+/settings.json
+/stage.py
+/files/
+
+# Release files if copied into the source tree
+/fastlane/
+/Preview-*.html
+/ci/appstore-connect.sh
+/ci/archive-appstore.sh
+/ci/archive-appstore-launch.sh
+/ci/distribute-internal-testflight.py
+/ci/ensure-profiles.py
+/ci/test-ensure-profiles.py
+/ci/initialize-movement-schema.sh
+/ci/promote-movement-schema.py
+/ci/verify-movement-schema-receipt.py
+/ci/verify-private-schema.py
+/tools/release/
+/tools/appstore/
+/tools/appstore-sync/
+/tools/localization/translate_appstore.py
+/tools/localization/translate_screenshot_copy.py
+/screenshots/*
+!/screenshots/atlas.png
+!/screenshots/passport.png
+!/screenshots/rewind.png
+
+# Optional service artwork
+/service-icons/
+/Mapsake/Mapsake/Assets.xcassets/logo_*.imageset/
+
+# Local project notes
+/.claude/
+/.codex/
+AGENTS.md
+CLAUDE.md

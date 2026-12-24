@@ -1,0 +1,172 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse your photos, memories, and visual connections on Apple TV. Your photos are analyzed on this device and are never uploaded."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh Fotos, Erinnerungen und visuelle Verbindungen auf Apple TV an. Deine Fotos werden auf diesem Gerät analysiert und niemals hochgeladen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explora tus fotos, recuerdos y conexiones visuales en Apple TV. Tus fotos se analizan en este dispositivo y nunca se suben."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcourez vos photos, souvenirs et liens visuels sur Apple TV. Vos photos sont analysées sur cet appareil et ne sont jamais envoyées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfoglia foto, ricordi e connessioni visive su Apple TV. Le foto vengono analizzate su questo dispositivo e non vengono mai caricate online."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple TVで写真や思い出、視覚的なつながりを楽しめます。写真はこのデバイス上で解析され、アップロードされることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple TV에서 사진, 추억, 시각적 연결을 둘러보세요. 사진은 이 기기에서 분석되며 업로드되지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore fotos, lembranças e conexões visuais no Apple TV. Suas fotos são analisadas neste dispositivo e nunca são enviadas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просматривайте фото, воспоминания и визуальные связи на Apple TV. Фото анализируются на этом устройстве и никогда не отправляются на сервер."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглядайте фото, спогади та візуальні зв’язки на Apple TV. Фото аналізуються на цьому пристрої й ніколи не надсилаються на сервер."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Apple TV 上浏览照片、回忆和视觉联系。照片仅在此设备上分析，绝不会上传。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selaa kuvia, muistoja ja visuaalisia yhteyksiä Apple TV:llä. Kuvasi analysoidaan tällä laitteella, eikä niitä koskaan ladata palvelimelle."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разглеждайте снимките, спомените и визуалните си връзки на Apple TV. Снимките ви се анализират на това устройство и никога не се качват."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake uses your location only when you request local Sun and Moon calculations."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake verwendet deinen Standort nur, wenn du lokale Sonnen- und Mondberechnungen anforderst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake solo usa tu ubicación cuando solicitas cálculos locales del Sol y la Luna."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake utilise votre position uniquement lorsque vous demandez des calculs locaux du Soleil et de la Lune."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake usa la tua posizione solo quando richiedi calcoli locali del Sole e della Luna."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsakeは、その場所の太陽と月の計算をリクエストしたときだけ位置情報を使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake는 현지 태양과 달의 계산을 요청할 때만 위치를 사용합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mapsake usa sua localização apenas quando você solicita cálculos locais do Sol e da Lua."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake использует местоположение только по вашему запросу для местных расчётов Солнца и Луны."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake використовує ваше розташування лише за вашим запитом для місцевих розрахунків Сонця та Місяця."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅当您请求计算当地太阳和月亮信息时，Mapsake才会使用您的位置。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake käyttää sijaintiasi vain, kun pyydät paikallisia Auringon ja Kuun laskelmia."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake използва местоположението ви само когато поискате местни изчисления за Слънцето и Луната."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

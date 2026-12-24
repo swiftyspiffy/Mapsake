@@ -1,0 +1,41 @@
+{
+  "description": "Reviewed small airports with scheduled passenger service that OurAirports marks scheduled_service=no. build_gazetteer.py treats each entry as scheduled when its IATA and ICAO codes still match, and fails the build when an entry no longer resolves. Add an entry only with a public source for current scheduled flights. Aliases are extra search terms.",
+  "reviewed": "2026-12-08",
+  "entries": [
+    {
+      "iata": "GNI",
+      "icao": "RCGI",
+      "name": "Lüdao Airport",
+      "aliases": ["Green Island", "Lyudao"],
+      "service": "Daily Air scheduled flights to Taitung (TTT)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/L%C3%BCdao_Airport",
+        "https://en.wikipedia.org/wiki/Daily_Air",
+        "https://flight-report.com/en/route/GNI-TTT"
+      ]
+    },
+    {
+      "iata": "CMJ",
+      "icao": "RCCM",
+      "name": "Qimei Airport",
+      "aliases": ["Cimei", "Chimei"],
+      "service": "Daily Air scheduled flights to Kaohsiung (KHH) and Magong (MZG)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Qimei_Airport",
+        "https://en.wikipedia.org/wiki/Daily_Air"
+      ]
+    },
+    {
+      "iata": "WOT",
+      "icao": "RCWA",
+      "name": "Wang-an Airport",
+      "aliases": ["Wangan"],
+      "service": "Daily Air scheduled flights to Kaohsiung (KHH)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wang-an_Airport",
+        "https://en.wikipedia.org/wiki/Daily_Air",
+        "https://www.airportroutes.com/airports/rcwa/"
+      ]
+    }
+  ]
+}

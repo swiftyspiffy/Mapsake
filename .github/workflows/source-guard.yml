@@ -1,0 +1,34 @@
+name: Source guard
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: Check for production configuration
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Fetch the incoming commits, plus the merge commit for a pull request.
+      - name: Determine checkout depth
+        id: history
+        run: |
+          jq -r '"depth=\([(.commits | length), ((.pull_request.commits // 0) + 1)] | max)"' \
+            "$GITHUB_EVENT_PATH" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: ${{ steps.history.outputs.depth }}
+          persist-credentials: false
+
+      - name: Check incoming snapshots
+        run: python3 -I .github/scripts/check_source.py "$GITHUB_EVENT_PATH"
+
+      - name: Test the guard
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'

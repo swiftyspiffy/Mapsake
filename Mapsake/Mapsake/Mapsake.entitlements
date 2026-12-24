@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.nfc.readersession.formats</key>
+	<array>
+		<string>TAG</string>
+	</array>
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- App Sandbox is on (ENABLE_APP_SANDBOX = YES), which on Mac (Catalyst) blocks the app's own
+	     outgoing URLSession unless this is set. Without it, Wikipedia place info, Immich / Nomad List /
+	     Skratch / Drive imports, and feedback submission all silently fail on Mac while CloudKit and map
+	     imagery (system-mediated) keep working. Ignored on iOS. (1.3.0 Mac feedback.) -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.org.example.Mapsake</string>
+	</array>
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.org.example.Mapsake</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudKit</string>
+	</array>
+	<!-- Friends invites are universal links. This matches FriendLink.host and the apex that serves
+	     /.well-known/apple-app-site-association. -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:mapsake.app</string>
+	</array>
+</dict>
+</plist>

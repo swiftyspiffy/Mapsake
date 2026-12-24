@@ -1,0 +1,86 @@
+//
+//  SQLiteDatabase.swift
+//  Mapsake
+//
+//  Minimal read-only wrapper over the system SQLite3 (FTS5-capable). We use the
+//  built-in library rather than a Swift package to keep the project dependency-free.
+//
+//  Thread-safe by serialization: one lock guards the connection + the prepared-statement
+//  cache, so the gazetteer can be queried from background work (import resolve, photo
+//  rebuild, forensics) and the main thread alike. Statements are prepared once per SQL
+//  string and reused (hot paths like nearestCity during an import used to re-prepare the
+//  identical SQL thousands of times).
+//
+
+import Foundation
+import SQLite3
+
+// SQLite wants to know whether to copy bound text. SQLITE_TRANSIENT = copy.
+private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+
+nonisolated final class SQLiteDatabase: @unchecked Sendable {
+    private let handle: OpaquePointer
+    private let lock = NSLock()
+    /// SQL → prepared statement, reused across calls (finalized in deinit). Bounded in practice:
+    /// every query in the app is a static SQL string (only IN-list placeholders vary).
+    private var statements: [String: OpaquePointer] = [:]
+
+    /// Opens a database file. Read-only by default (bundled gazetteer); pass
+    /// `readonly: false` for a temp copy we own (e.g. a WAL-mode import DB, which
+    /// can't be queried read-only without its -wal/-shm sidecars).
+    init?(path: String, readonly: Bool = true) {
+        var h: OpaquePointer?
+        let flags = readonly ? SQLITE_OPEN_READONLY : SQLITE_OPEN_READWRITE
+        guard sqlite3_open_v2(path, &h, flags, nil) == SQLITE_OK, let h else {
+            if let h { sqlite3_close(h) }
+            return nil
+        }
+        handle = h
+    }
+
+    deinit {
+        for (_, stmt) in statements { sqlite3_finalize(stmt) }
+        sqlite3_close(handle)
+    }
+
+    /// Prepares (or reuses) `sql`, binds `params` as text in order, and maps each result row.
+    func query<T>(_ sql: String, _ params: [String] = [], _ map: (Row) -> T) -> [T] {
+        lock.lock(); defer { lock.unlock() }
+        let stmt: OpaquePointer
+        if let cached = statements[sql] {
+            stmt = cached
+            sqlite3_reset(stmt)
+            sqlite3_clear_bindings(stmt)
+        } else {
+            var prepared: OpaquePointer?
+            guard sqlite3_prepare_v2(handle, sql, -1, &prepared, nil) == SQLITE_OK, let prepared else {
+                return []
+            }
+            statements[sql] = prepared
+            stmt = prepared
+        }
+        for (i, p) in params.enumerated() {
+            sqlite3_bind_text(stmt, Int32(i + 1), p, -1, SQLITE_TRANSIENT)
+        }
+        var out: [T] = []
+        while sqlite3_step(stmt) == SQLITE_ROW {
+            out.append(map(Row(stmt: stmt)))
+        }
+        sqlite3_reset(stmt)   // release the read lock promptly between calls
+        return out
+    }
+
+    /// A single result row with typed column accessors.
+    struct Row {
+        let stmt: OpaquePointer
+
+        func text(_ i: Int32) -> String? {
+            guard let c = sqlite3_column_text(stmt, i) else { return nil }
+            return String(cString: c)
+        }
+        func double(_ i: Int32) -> Double? {
+            sqlite3_column_type(stmt, i) == SQLITE_NULL ? nil : sqlite3_column_double(stmt, i)
+        }
+        func int(_ i: Int32) -> Int { Int(sqlite3_column_int64(stmt, i)) }
+    }
+}

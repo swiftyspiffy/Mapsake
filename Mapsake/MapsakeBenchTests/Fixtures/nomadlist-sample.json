@@ -1,0 +1,381 @@
+{
+  "trips": [
+    {
+      "place": "Vilnius",
+      "country": "LT",
+      "country_code": "LT",
+      "latitude": 54.687,
+      "longitude": 25.28,
+      "epoch_start": 1700000000,
+      "epoch_end": 1700432000
+    },
+    {
+      "place": "Minsk",
+      "country": "BY",
+      "country_code": "BY",
+      "latitude": 53.904,
+      "longitude": 27.561,
+      "epoch_start": 1700100000,
+      "epoch_end": 1700532000
+    },
+    {
+      "place": "Podgorica",
+      "country": "ME",
+      "country_code": "ME",
+      "latitude": 42.441,
+      "longitude": 19.263,
+      "epoch_start": 1700200000,
+      "epoch_end": 1700632000
+    },
+    {
+      "place": "Banja Luka",
+      "country": "BA",
+      "country_code": "BA",
+      "latitude": 44.772,
+      "longitude": 17.191,
+      "epoch_start": 1700300000,
+      "epoch_end": 1700732000
+    },
+    {
+      "place": "Chisinau",
+      "country": "MD",
+      "country_code": "MD",
+      "latitude": 47.01,
+      "longitude": 28.864,
+      "epoch_start": 1700400000,
+      "epoch_end": 1700832000
+    },
+    {
+      "place": "San Francisco",
+      "country": "US",
+      "country_code": "US",
+      "latitude": 37.774,
+      "longitude": -122.419,
+      "epoch_start": 1700500000,
+      "epoch_end": 1700932000
+    },
+    {
+      "place": "New York",
+      "country": "US",
+      "country_code": "US",
+      "latitude": 40.713,
+      "longitude": -74.006,
+      "epoch_start": 1700600000,
+      "epoch_end": 1701032000
+    },
+    {
+      "place": "Mexico City",
+      "country": "MX",
+      "country_code": "MX",
+      "latitude": 19.433,
+      "longitude": -99.133,
+      "epoch_start": 1700700000,
+      "epoch_end": 1701132000
+    },
+    {
+      "place": "Toronto",
+      "country": "CA",
+      "country_code": "CA",
+      "latitude": 43.653,
+      "longitude": -79.383,
+      "epoch_start": 1700800000,
+      "epoch_end": 1701232000
+    },
+    {
+      "place": "Sao Paulo",
+      "country": "BR",
+      "country_code": "BR",
+      "latitude": -23.551,
+      "longitude": -46.633,
+      "epoch_start": 1700900000,
+      "epoch_end": 1701332000
+    },
+    {
+      "place": "Buenos Aires",
+      "country": "AR",
+      "country_code": "AR",
+      "latitude": -34.604,
+      "longitude": -58.382,
+      "epoch_start": 1701000000,
+      "epoch_end": 1701432000
+    },
+    {
+      "place": "London",
+      "country": "GB",
+      "country_code": "GB",
+      "latitude": 51.507,
+      "longitude": -0.128,
+      "epoch_start": 1701100000,
+      "epoch_end": 1701532000
+    },
+    {
+      "place": "Paris",
+      "country": "FR",
+      "country_code": "FR",
+      "latitude": 48.857,
+      "longitude": 2.352,
+      "epoch_start": 1701200000,
+      "epoch_end": 1701632000
+    },
+    {
+      "place": "Berlin",
+      "country": "DE",
+      "country_code": "DE",
+      "latitude": 52.52,
+      "longitude": 13.405,
+      "epoch_start": 1701300000,
+      "epoch_end": 1701732000
+    },
+    {
+      "place": "Madrid",
+      "country": "ES",
+      "country_code": "ES",
+      "latitude": 40.417,
+      "longitude": -3.704,
+      "epoch_start": 1701400000,
+      "epoch_end": 1701832000
+    },
+    {
+      "place": "Lisbon",
+      "country": "PT",
+      "country_code": "PT",
+      "latitude": 38.722,
+      "longitude": -9.139,
+      "epoch_start": 1701500000,
+      "epoch_end": 1701932000
+    },
+    {
+      "place": "Rome",
+      "country": "IT",
+      "country_code": "IT",
+      "latitude": 41.903,
+      "longitude": 12.496,
+      "epoch_start": 1701600000,
+      "epoch_end": 1702032000
+    },
+    {
+      "place": "Zurich",
+      "country": "CH",
+      "country_code": "CH",
+      "latitude": 47.377,
+      "longitude": 8.541,
+      "epoch_start": 1701700000,
+      "epoch_end": 1702132000
+    },
+    {
+      "place": "Vienna",
+      "country": "AT",
+      "country_code": "AT",
+      "latitude": 48.208,
+      "longitude": 16.373,
+      "epoch_start": 1701800000,
+      "epoch_end": 1702232000
+    },
+    {
+      "place": "Warsaw",
+      "country": "PL",
+      "country_code": "PL",
+      "latitude": 52.23,
+      "longitude": 21.012,
+      "epoch_start": 1701900000,
+      "epoch_end": 1702332000
+    },
+    {
+      "place": "Prague",
+      "country": "CZ",
+      "country_code": "CZ",
+      "latitude": 50.076,
+      "longitude": 14.438,
+      "epoch_start": 1702000000,
+      "epoch_end": 1702432000
+    },
+    {
+      "place": "Kyiv",
+      "country": "UA",
+      "country_code": "UA",
+      "latitude": 50.45,
+      "longitude": 30.523,
+      "epoch_start": 1702100000,
+      "epoch_end": 1702532000
+    },
+    {
+      "place": "Athens",
+      "country": "GR",
+      "country_code": "GR",
+      "latitude": 37.984,
+      "longitude": 23.728,
+      "epoch_start": 1702200000,
+      "epoch_end": 1702632000
+    },
+    {
+      "place": "Istanbul",
+      "country": "TR",
+      "country_code": "TR",
+      "latitude": 41.008,
+      "longitude": 28.978,
+      "epoch_start": 1702300000,
+      "epoch_end": 1702732000
+    },
+    {
+      "place": "Cairo",
+      "country": "EG",
+      "country_code": "EG",
+      "latitude": 30.044,
+      "longitude": 31.236,
+      "epoch_start": 1702400000,
+      "epoch_end": 1702832000
+    },
+    {
+      "place": "Cape Town",
+      "country": "ZA",
+      "country_code": "ZA",
+      "latitude": -33.925,
+      "longitude": 18.424,
+      "epoch_start": 1702500000,
+      "epoch_end": 1702932000
+    },
+    {
+      "place": "Nairobi",
+      "country": "KE",
+      "country_code": "KE",
+      "latitude": -1.292,
+      "longitude": 36.822,
+      "epoch_start": 1702600000,
+      "epoch_end": 1703032000
+    },
+    {
+      "place": "Mumbai",
+      "country": "IN",
+      "country_code": "IN",
+      "latitude": 19.076,
+      "longitude": 72.878,
+      "epoch_start": 1702700000,
+      "epoch_end": 1703132000
+    },
+    {
+      "place": "Bangkok",
+      "country": "TH",
+      "country_code": "TH",
+      "latitude": 13.756,
+      "longitude": 100.502,
+      "epoch_start": 1702800000,
+      "epoch_end": 1703232000
+    },
+    {
+      "place": "Hanoi",
+      "country": "VN",
+      "country_code": "VN",
+      "latitude": 21.028,
+      "longitude": 105.804,
+      "epoch_start": 1702900000,
+      "epoch_end": 1703332000
+    },
+    {
+      "place": "Tokyo",
+      "country": "JP",
+      "country_code": "JP",
+      "latitude": 35.677,
+      "longitude": 139.65,
+      "epoch_start": 1703000000,
+      "epoch_end": 1703432000
+    },
+    {
+      "place": "Seoul",
+      "country": "KR",
+      "country_code": "KR",
+      "latitude": 37.567,
+      "longitude": 126.978,
+      "epoch_start": 1703100000,
+      "epoch_end": 1703532000
+    },
+    {
+      "place": "Shanghai",
+      "country": "CN",
+      "country_code": "CN",
+      "latitude": 31.23,
+      "longitude": 121.474,
+      "epoch_start": 1703200000,
+      "epoch_end": 1703632000
+    },
+    {
+      "place": "Sydney",
+      "country": "AU",
+      "country_code": "AU",
+      "latitude": -33.869,
+      "longitude": 151.209,
+      "epoch_start": 1703300000,
+      "epoch_end": 1703732000
+    },
+    {
+      "place": "",
+      "country": "New Zealand",
+      "country_code": "NZ",
+      "latitude": -36.849,
+      "longitude": 174.763,
+      "epoch_start": 1703400000,
+      "epoch_end": 1703832000
+    },
+    {
+      "place": "",
+      "country": "Iceland",
+      "country_code": "IS",
+      "latitude": 64.147,
+      "longitude": -21.943,
+      "epoch_start": 1703500000,
+      "epoch_end": 1703932000
+    },
+    {
+      "place": "",
+      "country": "Norway",
+      "country_code": "NO",
+      "latitude": 59.913,
+      "longitude": 10.752,
+      "epoch_start": 1703600000,
+      "epoch_end": 1704032000
+    },
+    {
+      "place": "",
+      "country": "Sweden",
+      "country_code": "SE",
+      "latitude": 59.329,
+      "longitude": 18.069,
+      "epoch_start": 1703700000,
+      "epoch_end": 1704132000
+    },
+    {
+      "place": "",
+      "country": "Finland",
+      "country_code": "FI",
+      "latitude": 60.17,
+      "longitude": 24.938,
+      "epoch_start": 1703800000,
+      "epoch_end": 1704232000
+    },
+    {
+      "place": "",
+      "country": "Netherlands",
+      "country_code": "NL",
+      "latitude": 52.368,
+      "longitude": 4.904,
+      "epoch_start": 1703900000,
+      "epoch_end": 1704332000
+    },
+    {
+      "place": "Nowhere City",
+      "country": "Nowhere",
+      "latitude": 0.0,
+      "longitude": 0.0,
+      "epoch_start": 1700000000,
+      "epoch_end": 1700100000
+    },
+    {
+      "place": "Bad Code City",
+      "country": "Badland",
+      "country_code": "USA",
+      "latitude": 1.0,
+      "longitude": 1.0,
+      "epoch_start": 1700000000,
+      "epoch_end": 1700100000
+    }
+  ]
+}

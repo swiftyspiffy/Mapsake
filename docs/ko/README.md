@@ -1,0 +1,108 @@
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
+
+<p align="center">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+</p>
+
+<h1 align="center">Mapsake</h1>
+
+<h3 align="center">방문한 곳, 살았던 곳, 다음에 가고 싶은 곳을 담은 나만의 지도입니다.</h3>
+
+<p align="center">
+  <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · 여행 상태별 지구본" width="30%"></a>
+  <a href="../../screenshots/passport.png"><img src="../../screenshots/passport.png" alt="Passport · 국가와 대륙 수" width="30%"></a>
+  <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · 세계 지도의 방문 기록" width="30%"></a>
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store에서 다운로드" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="../../README.md">English</a> ·
+  <a href="../bg/README.md">Български</a> ·
+  <a href="../de/README.md">Deutsch</a> ·
+  <a href="../es/README.md">Español</a> ·
+  <a href="../fi/README.md">Suomi</a> ·
+  <a href="../fr/README.md">Français</a> ·
+  <a href="../it/README.md">Italiano</a> ·
+  <a href="../ja/README.md">日本語</a> ·
+  <strong>한국어</strong> ·
+  <a href="../pt/README.md">Português (Brasil)</a> ·
+  <a href="../ru/README.md">Русский</a> ·
+  <a href="../uk/README.md">Українська</a> ·
+  <a href="../zh-Hans/README.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/ko">웹사이트</a> · <a href="PRIVACY.md">개인정보 보호</a> · <a href="CONTRIBUTING.md">기여하기</a> · <a href="SECURITY.md">보안</a>
+</p>
+
+<p align="center"><em>Mapsake 1.21의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
+
+## 주요 기능
+
+한 장소부터 시작하세요. Atlas에서 국가, 지역, 도시, 공항을 검색하거나 지도에 핀을 놓으세요. 상태를 선택하고 원하는 경우 날짜와 메모를 추가하세요. 여러 번 방문한 장소도 각각 기록할 수 있습니다. 계정이나 사진 접근 권한은 필요하지 않습니다.
+
+| Mapsake | 주요 기능 |
+| --- | --- |
+| 🌍 **Atlas** | 지구본과 평면 지도를 전환하고 필터, 레이어, 확대 수준을 저장하세요. |
+| 🛂 **Passport** | 스탬프를 모으고 국가와 대륙 수를 확인하며 여행 카드를 공유하세요. |
+| ⏪ **Rewind** | 날짜가 있는 방문 기록을 시간순으로 재생하고 동영상으로 내보내세요. |
+| 📷 **Maplight** | 사진을 촬영한 위치로 여행한 지역을 지도에 표시하세요. |
+| 🧭 **Movement** | 원할 때 iPhone이나 Apple Watch에서 경로와 정차 지점을 기록하세요. |
+| 📥 **가져오기** | 위치 정보가 있는 사진, 캘린더, 여행 파일, 스프레드시트에서 찾은 장소를 저장 전에 검토하세요. |
+| 🗓️ **여행 계획** | 경유지, 메모, 예상 비용, GPX 경로로 일정을 일별로 구성하세요. |
+| 👥 **친구** | 친구와 지도를 비교하거나 선택한 부분만 링크로 공유하세요. |
+| 🔐 **Remote AI Access · MCP** | 도우미가 읽을 수 있는 여행 데이터와 요청 가능한 변경을 선택하세요. |
+| 📍 **오프라인** | 내장 데이터베이스에서 장소를 검색하세요. SwiftData가 여행을 기기에 저장하며 비공개 iCloud 동기화는 선택 사항입니다. |
+| ⌚ **Apple Watch · Apple TV** | 손목에서 통계를 확인하고 큰 화면으로 동기화된 여행을 둘러보세요. |
+
+여행 기록을 백업하고 복원하세요. 상세 지도와 연결 서비스에는 네트워크가 필요합니다.
+
+## 소스에서 빌드하기
+
+**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+
+[Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
+
+프로젝트를 열고 Swift Package Manager가 의존성을 확인하면 Mapsake 스킴과 iPhone 시뮬레이터를 선택하세요. 장소 데이터베이스가 포함되어 있습니다.
+
+```sh
+xcodebuild -project Mapsake/Mapsake.xcodeproj \
+  -scheme Mapsake -configuration Debug \
+  -destination 'generic/platform=iOS Simulator' build
+```
+
+실제 기기에서는 팀을 선택하고 모든 타깃과 권한의 예시 식별자를 바꾼 뒤 자체 App Group, iCloud 컨테이너, 링크 도메인을 등록하세요. 이 소스에서는 피드백 전송, 공개 링크 및 도우미 원격 접근이 비활성화됩니다.
+
+`org.example.Mapsake` · [App Groups & iCloud](../../Mapsake/Mapsake/Mapsake.entitlements)
+
+클라우드 가져오기에는 자체 OAuth 클라이언트가 필요합니다. Google 클라이언트 ID의 역순 표기를 [Info.plist](../../Mapsake/Info.plist)에 등록하세요. 새 Google 캘린더 연결은 개발 및 검토 빌드에서만 가능합니다.
+
+[GoogleDriveConfig.swift](../../Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](../../Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
+
+## 테스트
+
+iOS 시뮬레이터에서 로직 및 UI 테스트는 MapsakeBench, Apple TV 테스트는 MapsakeTV를 사용하세요. 저장소 루트에서 다음 검사를 실행하세요.
+
+```sh
+python3 tools/localization/validate_catalog.py
+python3 -m unittest discover -s tools/localization
+python3 -m unittest discover -s tools/gazetteer
+python3 -m unittest discover -s bench
+```
+
+## 데이터 및 라이선스
+
+원본 코드는 [MIT](../../LICENSE) 라이선스를 따릅니다. 타사 코드, 지리 데이터 및 그림에는 각자의 조건이 적용됩니다. 앱의 출처와 아래 고지를 참조하세요.
+
+[Mapsake · 데이터 및 라이선스](../../Mapsake/Mapsake/Features/Record/AttributionsView.swift) · [GeoNames](https://www.geonames.org/) · [Natural Earth](https://www.naturalearthdata.com/) · [OurAirports](https://ourairports.com/) · [Wikidata](https://www.wikidata.org/) · [OpenStreetMap © contributors · ODbL](https://www.openstreetmap.org/copyright)
+
+[타사 라이선스 및 지역 깃발 출처](../../Mapsake/Mapsake/Resources/ThirdPartyNotices.txt)
+
+[flag-icons](../../Mapsake/Vendor/flag-icons-LICENSE) · [SunCalc](../../Mapsake/Mapsake/Resources/SunCalc-LICENSE.txt) · [NFCPassportReader](../../Mapsake/Vendor/NFCPassportReader/LICENSE) · [Duo](../../ci/duo-simulator/LICENSE)

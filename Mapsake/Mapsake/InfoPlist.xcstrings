@@ -1,0 +1,919 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NFCReaderUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake verwendet NFC nur, wenn du den Chip deines Reisepasses lesen möchtest, vollständig auf diesem Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake uses NFC only when you choose to read your passport chip, entirely on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake usa NFC solo cuando eliges leer el chip de tu pasaporte, completamente en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake utilise le NFC uniquement lorsque vous choisissez de lire la puce de votre passeport, entièrement sur cet appareil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsakeは、パスポートのチップを読み取ることを選択した場合のみNFCを使用します。すべての処理は、このデバイス上で行われます。"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mapsake usa NFC somente quando você escolhe ler o chip do passaporte, inteiramente neste dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake использует NFC только тогда, когда вы выбираете чтение чипа вашего паспорта, и все это происходит на этом устройстве."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake 仅在您选择读取护照芯片时才使用 NFC，所有操作都在此设备上完成。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake використовує NFC лише тоді, коли ви вирішуєте зчитати чіп вашого паспорта, і все це відбувається на цьому пристрої."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake utilizza la tecnologia NFC solo quando scegli di leggere il chip del tuo passaporto, e tutto avviene su questo dispositivo."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake는 사용자가 직접 선택하지 않는 한, 여권 칩을 읽을 때만 NFC를 사용합니다. 모든 작업은 이 기기에서 이루어집니다."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake käyttää NFC:tä vain, kun päätät lukea passisi sirun. Lukeminen tapahtuu kokonaan tällä laitteella."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake използва NFC само когато изберете да прочетете чипа на паспорта си, изцяло на това устройство."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannt die maschinenlesbaren Zeilen eines Reisepasses für einen NFC-Lesevorgang, fotografiert einen Passstempel oder scannt den QR-Code eines Freundes. Die Pass-Zugangsdaten werden nach dem Scan verworfen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scans a passport's machine-readable lines for an NFC read, photographs a passport stamp, or scans a friend's QR code. Passport access details are discarded after the scan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanea las líneas de lectura mecánica de un pasaporte para una lectura NFC, fotografía un sello del pasaporte o escanea el código QR de un amigo. Los datos de acceso al pasaporte se descartan tras el escaneo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanne les lignes lisibles par machine d’un passeport pour une lecture NFC, photographie un tampon de passeport ou scanne le code QR d’un ami. Les informations d’accès au passeport sont supprimées après le scan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パスポートの機械読み取り可能な部分をNFCで読み取ったり、パスポートのスタンプを写真に撮ったり、友人のQRコードをスキャンしたりできます。パスポートへのアクセス情報は、スキャン後に破棄されます。"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneia as linhas legíveis por máquina do passaporte para uma leitura NFC, fotografa um carimbo do passaporte ou escaneia o código QR de um amigo. Os dados de acesso ao passaporte são descartados após o escaneamento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканирует машиночитаемые строки паспорта для чтения через NFC, фотографирует штамп в паспорте или сканирует QR-код друга. Данные доступа к паспорту удаляются после сканирования."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描护照上的机器可读条码以进行 NFC 读取，拍摄护照上的印章照片，或扫描朋友的二维码。扫描后，护照访问信息将被删除。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сканує машиночитані рядки паспорта для зчитування через NFC, фотографує штамп у паспорті або сканує QR-код друга. Дані для доступу до паспорта видаляються після сканування."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansiona le linee leggibili da macchina del passaporto per una lettura NFC, fotografa un timbro del passaporto o scansiona un codice QR di un amico. I dettagli di accesso al passaporto vengono eliminati dopo la scansione."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여권의 기계 판독 영역을 NFC로 스캔하거나, 여권 스탬프를 사진으로 찍거나, 친구의 QR 코드를 스캔할 수 있습니다. 여권 접근 정보는 스캔 후 삭제됩니다."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera lukee passin konekieliset rivit NFC-lukua varten, kuvaa passin leiman tai skannaa ystävän QR-koodin. Passin lukutiedot poistetaan skannauksen jälkeen."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Камерата сканира машинночетимите редове на паспорт за NFC прочитане, снима паспортен печат или сканира QR код на приятел. Данните за достъп до паспорта се изтриват след сканирането."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperrt Mapsake, wenn du Face ID in den Sicherheitseinstellungen aktivierst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks Mapsake when you turn on Face ID in Security settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea Mapsake cuando activas Face ID en los ajustes de Seguridad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déverrouille Mapsake lorsque vous activez Face ID dans les réglages de sécurité."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セキュリティ設定でFace IDを有効にすると、Mapsakeがアンロックされます。"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueia o Mapsake quando você ativa o Face ID nos ajustes de Segurança."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокирует Mapsake, когда вы включаете Face ID в настройках безопасности."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当您在“安全”设置中启用 Face ID 时，Mapsake 将被解锁。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розблокує Mapsake, коли ви вмикаєте Face ID у налаштуваннях безпеки."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sblocca Mapsake quando attivi Face ID nelle impostazioni di sicurezza."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정에서 Face ID를 활성화하면 Mapsake가 잠금 해제됩니다."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa Mapsaken lukituksen, kun otat Face ID:n käyttöön suojausasetuksissa."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отключва Mapsake, когато включите Face ID в настройките за сигурност."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake shows your location when requested. If you enable Movement, routes and stops are saved to your private history and existing private iCloud sync."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake zeigt Ihren Standort an, wenn Sie dies wünschen. Wenn Sie die Funktion \"Bewegung\" aktivieren, werden Routen und Haltestellen in Ihrer privaten Historie gespeichert und über die iCloud synchronisiert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake muestra su ubicación cuando lo solicita. Si habilita \"Movimiento\", las rutas y paradas se guardan en su historial privado y se sincronizan con iCloud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake affiche votre position lorsque vous le demandez. Si vous activez \"Mouvement\", les itinéraires et les arrêts sont enregistrés dans votre historique privé et synchronisés avec iCloud."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake mostra la tua posizione quando richiesto. Se abiliti \"Movimento\", percorsi e tappe vengono salvati nella tua cronologia privata e sincronizzati con iCloud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake は、必要に応じてお客様の現在地を表示します。\"移動\" を有効にすると、ルートと停車地点がお客様のプライベートな履歴に保存され、iCloud を介して同期されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake는 요청 시 사용자의 위치를 표시합니다. \"이동\" 기능을 활성화하면 경로와 정류장이 개인 기록에 저장되고 iCloud를 통해 동기화됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake mostra sua localização quando solicitado. Se você ativar \"Movimento\", rotas e paradas são salvas em seu histórico privado e sincronizadas com o iCloud."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake показывает ваше местоположение по запросу. Если вы включите функцию \"Движение\", маршруты и остановки будут сохранены в вашей личной истории и синхронизированы с iCloud."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake 会在您请求时显示您的位置。如果您启用“移动”功能，路线和站点将被保存到您的私人历史记录中，并同步到 iCloud。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake показує ваше місцезнаходження, коли ви цього бажаєте. Якщо ви ввімкнете функцію \"Рух\", маршрути та зупинки зберігаються у вашій приватній історії та синхронізуються з iCloud."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake näyttää sijaintisi pyynnöstäsi. Jos otat Liikkumisen käyttöön, reitit ja pysähdykset tallentuvat yksityiseen historiaasi ja käytössä olevaan yksityiseen iCloud-synkronointiin."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake показва местоположението ви при поискване. Ако включите Придвижване, маршрутите и спирките се запазват в личната ви история и чрез съществуващата ви частна iCloud синхронизация."
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movement records routes and meaningful stops in the background when you enable it. You can pause recording at any time."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Funktion 'Bewegung' zeichnet im Hintergrund Routen und interessante Orte auf, wenn Sie sie aktivieren. Sie können die Aufzeichnung jederzeit pausieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'Movimiento' registra rutas y lugares de interés en segundo plano cuando está activado. Puedes pausar la grabación en cualquier momento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fonction 'Mouvement' enregistre les itinéraires et les points d'intérêt en arrière-plan lorsque vous l'activez. Vous pouvez suspendre l'enregistrement à tout moment."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'Movimento' registra percorsi e punti di interesse in background quando è abilitato. Puoi mettere in pausa la registrazione in qualsiasi momento."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'移動'機能は、有効にするとバックグラウンドでルートと興味深い場所を記録します。いつでも記録を一時停止できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'이동' 기능은 활성화되면 백그라운드에서 경로와 흥미로운 장소를 기록합니다. 언제든지 기록을 일시 중지할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O recurso 'Movimento' registra rotas e pontos de interesse em segundo plano quando está ativado. Você pode pausar a gravação a qualquer momento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Функция 'Движение' записывает маршруты и интересные места в фоновом режиме, когда она включена. Вы можете приостановить запись в любое время."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用“移动”功能后，它会在后台记录路线和有趣的地点。您可以随时暂停录制。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Функція «Рух» записує маршрути та цікаві місця у фоновому режимі, коли вона ввімкнена. Ви можете призупинити запис у будь-який момент."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liikkuminen tallentaa reitit ja merkittävät pysähdykset taustalla, kun otat sen käyttöön. Voit keskeyttää tallennuksen milloin tahansa."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Придвижване записва маршрути и значими спирки във фонов режим, когато го включите. Можете да спрете записа временно по всяко време."
+          }
+        }
+      }
+    },
+    "NSMotionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movement uses motion and step activity to estimate transport and reduce unnecessary location recording."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Funktion 'Bewegung' nutzt Bewegungssensoren und Aktivitätsdaten, um Transportmittel zu erkennen und unnötige Standortaufzeichnungen zu reduzieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'Movimiento' utiliza la actividad de movimiento y pasos para estimar el transporte y reducir la grabación innecesaria de la ubicación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fonction 'Mouvement' utilise l'activité de mouvement et de pas pour estimer le mode de transport et réduire les enregistrements de localisation inutiles."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'Movimento' utilizza l'attività di movimento e i passi per stimare il mezzo di trasporto e ridurre le registrazioni di posizione non necessarie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'移動'機能は、動きと歩数を利用して、交通手段を推定し、不要な位置情報の記録を減らします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'이동' 기능은 움직임과 걸음 수를 사용하여 교통 수단을 추정하고 불필요한 위치 기록을 줄입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O recurso 'Movimento' usa a atividade de movimento e passos para estimar o meio de transporte e reduzir a gravação desnecessária de localização."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Функция 'Движение' использует данные о движении и шагах для оценки вида транспорта и уменьшения ненужной записи местоположения."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“移动”功能使用运动和步数数据来估算交通方式，并减少不必要的定位记录。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Функція «Рух» використовує дані про рух і кроки для оцінки виду транспорту та зменшення непотрібного запису місцезнаходження."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liikkuminen käyttää liike- ja askeltietoja kulkutavan arviointiin ja tarpeettoman sijaintitallennuksen vähentämiseen."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Придвижване използва данни за движението и стъпките, за да определя начина на придвижване и да намалява ненужното записване на местоположението."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake uses the microphone only when you choose voice input."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake verwendet das Mikrofon nur, wenn Sie die Spracheingabe aktivieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake utiliza el micrófono solo cuando elige la entrada de voz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake utilise le microphone uniquement lorsque vous choisissez la saisie vocale."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake utilizza il microfono solo quando scegli l'input vocale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsakeは、音声入力を選択した場合にのみマイクを使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake는 음성 입력을 선택할 때만 마이크를 사용합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake usa o microfone apenas quando você escolhe a entrada de voz."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake использует микрофон только тогда, когда вы выбираете голосовой ввод."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake 仅在您选择语音输入时使用麦克风。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake використовує мікрофон лише тоді, коли ви обираєте голосовий ввід."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake käyttää mikrofonia vain, kun valitset äänisyötön."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake използва микрофона само когато изберете гласово въвеждане."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake transcribes your speech only when you choose voice input."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake wandelt Ihre Sprache nur dann in Text um, wenn Sie die Spracheingabe aktivieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake transcribe su voz solo cuando elige la entrada de voz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake transcrit votre voix uniquement lorsque vous choisissez la saisie vocale."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake trascrive il tuo discorso solo quando scegli l'input vocale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsakeは、音声入力を選択した場合にのみ、あなたの音声をテキストに変換します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake는 음성 입력을 선택할 때만 사용자의 음성을 텍스트로 변환합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake transcreve sua fala apenas quando você escolhe a entrada de voz."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake преобразует вашу речь в текст только тогда, когда вы выбираете голосовой ввод."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake 仅在您选择语音输入时才将您的语音转换为文本。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake транскрибує вашу мову лише тоді, коли ви обираєте голосовий ввід."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake muuntaa puheesi tekstiksi vain, kun valitset äänisyötön."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake преобразува речта ви в текст само когато изберете гласово въвеждане."
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake reads selected calendars to find upcoming destinations for Next. It never creates, edits, or deletes calendar events."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake liest ausgewählte Kalender, um zukünftige Ziele für „Nächste“ zu finden. Es erstellt, editiert oder löscht niemals Kalenderereignisse."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake lee los calendarios seleccionados para encontrar destinos próximos para «Próximo». Nunca crea, edita ni elimina eventos de calendario."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake lit les calendriers sélectionnés pour trouver les destinations à venir pour « Prochain ». Il ne crée, ne modifie ni ne supprime jamais les événements de calendrier."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake legge i calendari selezionati per trovare destinazioni future per «Prossimo». Non crea, modifica né cancella eventi nei calendari."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake は選択したカレンダーから、「次」 用の次の目的地を探します。カレンダーのイベントを作成、編集、削除は一切行いません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake는 선택한 캘린더에서 다음 목적지를 찾아줍니다. Mapsake는 캘린더 이벤트를 생성, 수정, 삭제하지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake lê os calendários selecionados para encontrar destinos futuros para «Próximo». Ele nunca cria, edita ou exclui eventos de calendário."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake считывает выбранные календари, чтобы найти ближайшие места назначения для «Далее». Он никогда не создаёт, не редактирует и не удаляет события календаря."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake 读取选定的日历，以查找 “下一步” 类别的未来目的地。它从不创建、编辑或删除日历事件。"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake читає вибрані календарі, щоб знайти наступні місця. Він ніколи не створює, не редагує, не видаляє події календаря."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake lukee valittuja kalentereita löytääkseen tulevia matkakohteita Seuraavaksi-näkymään. Se ei luo, muokkaa eikä poista kalenteritapahtumia."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake чете избраните календари, за да открива предстоящи дестинации за изгледа Предстои. Никога не създава, променя или изтрива събития в календара."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads the date and location metadata of your photos, on your device, to suggest places you've been. Your photos are never uploaded."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukee kuviesi päivämäärä- ja sijaintitiedot laitteellasi ja ehdottaa paikkoja, joissa olet käynyt. Kuviasi ei koskaan ladata palvelimelle."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чете датата и местоположението на снимките ви на вашето устройство, за да предлага посетени места. Снимките ви никога не се качват."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liest Datum und Standort deiner Fotos auf deinem Gerät, um besuchte Orte vorzuschlagen. Deine Fotos werden niemals hochgeladen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lee la fecha y la ubicación de tus fotos en tu dispositivo para sugerir lugares que has visitado. Tus fotos nunca se suben."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit la date et la position de vos photos sur votre appareil pour suggérer les lieux visités. Vos photos ne sont jamais envoyées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legge la data e la posizione delle foto sul tuo dispositivo per suggerire i luoghi visitati. Le tue foto non vengono mai caricate online."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイス上で写真の日時と位置情報を読み取り、訪れた場所を提案します。写真がアップロードされることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기에서 사진의 날짜와 위치 정보를 읽어 방문한 장소를 제안합니다. 사진은 업로드되지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lê a data e a localização das suas fotos no dispositivo para sugerir lugares que você visitou. Suas fotos nunca são enviadas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читает дату и местоположение ваших фотографий на устройстве, чтобы предлагать посещённые места. Фотографии никогда не загружаются на сервер."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зчитує дату й місце зйомки ваших фотографій на пристрої, щоб пропонувати відвідані місця. Фотографії ніколи не завантажуються на сервер."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在设备上读取照片的日期和位置元数据，建议您去过的地点。您的照片绝不会上传。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saves your shareable passport and map cards, and the passport stamps you scan, to your photo library."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallentaa jaettavat passi- ja karttakortit sekä skannaamasi passileimat kuvakirjastoosi."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запазва споделяемите паспортни карти и карти на пътуванията, както и сканираните паспортни печати, във фотобиблиотеката ви."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert deine teilbaren Pass- und Kartenbilder sowie gescannte Passstempel in deiner Fotomediathek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda las tarjetas de pasaporte y mapas que puedes compartir, y los sellos de pasaporte escaneados, en tu fototeca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre dans votre photothèque les cartes de passeport et de voyage à partager, ainsi que les tampons de passeport numérisés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva nella libreria foto le schede di passaporto e mappe da condividere e i timbri del passaporto che scansioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有用のパスポートカードや地図カード、スキャンしたパスポートのスタンプをフォトライブラリに保存します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공유할 여권 및 지도 카드와 스캔한 여권 도장을 사진 보관함에 저장합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva na fototeca seus cartões de passaporte e mapas para compartilhar, além dos carimbos de passaporte digitalizados."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраняет в медиатеку карточки паспорта и карты для отправки, а также отсканированные паспортные штампы."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігає у фототеці картки паспорта й карти для поширення, а також відскановані паспортні штампи."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将可分享的护照卡片、地图卡片以及扫描的护照印章保存到照片图库。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

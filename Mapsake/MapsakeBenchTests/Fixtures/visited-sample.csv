@@ -1,0 +1,56 @@
+Country
+Area,Selection
+France,Been
+Germany,Been
+Spain,Been
+Portugal,Been
+Italy,Been
+Switzerland,Been
+Austria,Been
+Poland,Been
+Czechia,Been
+Ukraine,Been
+Greece,Been
+Turkey,Been
+Egypt,Been
+South Africa,Been
+Kenya,Been
+India,Been
+Thailand,Been
+Vietnam,Been
+Japan,Been
+South Korea,Been
+China,Been
+Australia,Been
+New Zealand,Been
+Iceland,Been
+Norway,Been
+Sweden,Been
+United States,Live
+Lithuania,Live
+Brazil,Want
+Argentina,Want
+City
+City,Country,Selection
+Paris,France,Been
+Berlin,Germany,Been
+Madrid,Spain,Been
+Lisbon,Portugal,Been
+Rome,Italy,Been
+Zurich,Switzerland,Been
+Vienna,Austria,Been
+Warsaw,Poland,Been
+Prague,Czechia,Been
+Kyiv,Ukraine,Been
+Athens,Greece,Been
+Istanbul,Turkey,Been
+Bangkok,Thailand,Been
+Hanoi,Vietnam,Been
+Tokyo,Japan,Been
+Seoul,South Korea,Been
+Sydney,Australia,Been
+Auckland,New Zealand,Been
+San Francisco,United States,Live
+Vilnius,Lithuania,Live
+Rio de Janeiro,Brazil,Want
+Buenos Aires,Argentina,Want

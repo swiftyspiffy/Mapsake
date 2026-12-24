@@ -1,0 +1,43 @@
+BEEN - Data export
+Generated: 2021-01-01
+
+COUNTRIES VISITED (7)
+Deutschland
+Spanien
+Kanada
+Japan
+Italien
+Vereinigtes Königreich
+Portugal
+
+COUNTRIES I WANT TO VISIT (1)
+Norwegen
+
+CITIES VISITED 9)
+Berlin, Deutschland
+Hamburg, Deutschland
+Madrid, Spanien
+Barcelona, Spanien
+Toronto, Kanada
+Osaka, Japan
+Milan, Italien
+London, Vereinigtes Königreich
+Lisbon, Portugal
+
+REGIONS VISITED (4)
+Madrid, Spanien
+Ontario, Kanada
+Osaka, Japan
+Lisbon, Portugal
+
+TRIPS (2)
+2020-01-01 to 2020-01-03  Berlin, Deutschland  (train)
+2020-02-01 to 2020-02-03  Hamburg, Deutschland  (car)
+2020-03-01 to 2020-03-03  Madrid, Spanien  (plane)
+2020-04-01 to 2020-04-03  Barcelona, Spanien  (bus)
+2020-05-01 to 2020-05-03  Toronto, Kanada  (train)
+--------
+2020-06-01 to 2020-06-03  Osaka, Japan  (car)
+2020-07-01 to 2020-07-03  Milan, Italien  (plane)
+2020-08-01 to 2020-08-03  London, Vereinigtes Königreich  (bus)
+2020-09-01 to 2020-09-03  Lisbon, Portugal  (train)

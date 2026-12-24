@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Mapsake reads selected calendars to find upcoming destinations for Next. It never creates, edits, or deletes calendar events.</string>
+	<key>NFCReaderUsageDescription</key>
+	<string>Mapsake uses NFC only when you choose to read your passport chip, entirely on this device.</string>
+	<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
+	<array>
+		<string>A0000002471001</string>
+	</array>
+	<!-- App uses only standard/exempt encryption (HTTPS), so it needs no export
+	     compliance docs; declaring this skips the per-build TestFlight prompt. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Required so accepting a Friends CKShare invite link opens THIS app, instead of
+	     "you need a newer version of … to open this". Apps that accept CloudKit shares
+	     must declare support. -->
+	<key>CKSharingSupported</key>
+	<true/>
+	<!-- Dark launch screen so there's no white flash on light-mode devices. -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<!-- Allow connecting to user-configured self-hosted servers (Immich) over HTTP
+	     as well as HTTPS — e.g. a LAN or private IP. The user points this at their
+	     own server; no third-party traffic. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<!-- Save shareable passport / map cards, and scanned passport stamps, to Photos. -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves your shareable passport and map cards, and the passport stamps you scan, to your photo library.</string>
+	<!-- Read the photo you pick for a passport stamp, and show stamps you've already saved. -->
+	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
+	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Lets you pick a photo of a passport stamp, and shows the stamps you've saved alongside your map.</string>
+	<!-- Detect installed social apps so sharing and About profile links can open them directly. -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>instagram</string>
+		<string>instagram-stories</string>
+		<string>instagram-reels</string>
+		<string>twitter</string>
+	</array>
+	<!-- Google OAuth (Drive import) redirect: the reversed iOS client id custom scheme,
+	     intercepted by ASWebAuthenticationSession. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.example</string>
+			</array>
+		</dict>
+		<!-- Internal deep links: mapsake://tab/passport?lens=visited, mapsake://place/..., mapsake://achievement/...
+		     Used by App Intents / Shortcuts and Spotlight results to route inside the app. -->
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>org.example.Mapsake.deeplink</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>mapsake</string>
+				<string>vln</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Opt-in background sync (Photos / Immich / Nomads) via BGTaskScheduler. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>fetch</string>
+		<string>processing</string>
+		<string>remote-notification</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>org.example.Mapsake.sync</string>
+	</array>
+	<!-- Localization: English is the source language. Declaring the supported languages here
+	     surfaces the per-app "Preferred Language" control on the app's page in iOS Settings.
+	     All user-facing strings live in Localizable.xcstrings; add a language by translating
+	     there (untranslated strings fall back to English). -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<!-- NOTE: do NOT set CFBundleAllowMixedLocalizations here. When true it tells iOS the app
+	     manages its own localization, which SUPPRESSES the per-app Language row in Settings. We
+	     want that row (language is chosen in iOS Settings), so the key is intentionally absent. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>pt</string>
+		<string>de</string>
+		<string>ru</string>
+		<string>zh-Hans</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>uk</string>
+		<string>it</string>
+		<string>fi</string>
+		<string>bg</string>
+	</array>
+	<!-- Open a backup from Files / another app ("Open with") to start the import flow. We handle the
+	     common types as Alternate (we don't own them) and read the file in place (the import path uses
+	     start/stopAccessingSecurityScopedResource). YES is the value Mac Catalyst accepts (NO is
+	     rejected there) and silences the "Missing Document Configuration" upload warning. -->
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key><string>GPX</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key><array><string>com.topografix.gpx</string></array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Mapsake backup</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.json</string>
+				<string>public.comma-separated-values-text</string>
+				<string>public.html</string>
+				<string>org.openxmlformats.spreadsheetml.sheet</string>
+			</array>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array><dict>
+		<key>UTTypeIdentifier</key><string>com.topografix.gpx</string>
+		<key>UTTypeConformsTo</key><array><string>public.xml</string></array>
+		<key>UTTypeTagSpecification</key><dict>
+			<key>public.filename-extension</key><array><string>gpx</string></array>
+			<key>public.mime-type</key><string>application/gpx+xml</string>
+		</dict>
+	</dict></array>
+	<!-- Add friends Nearby (MultipeerConnectivity) + scan a friend's QR code. -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Find friends nearby who also have the app open, to add each other without sending a link.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_vln-friend._tcp</string>
+		<string>_vln-friend._udp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Scans a passport's machine-readable lines for an NFC read, photographs a passport stamp, or scans a friend's QR code. Passport access details are discarded after the scan.</string>
+	<!-- Optional biometric app lock. A Mapsake PIN is stored separately in the device-only Keychain. -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Unlocks Mapsake when you turn on Face ID in Security settings.</string>
+</dict>
+</plist>

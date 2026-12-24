@@ -1,0 +1,2385 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		737E16602FCB647200F0C45F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 737E165F2FCB647200F0C45F /* WidgetKit.framework */; };
+		737E16622FCB647200F0C45F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 737E16612FCB647200F0C45F /* SwiftUI.framework */; };
+		737E166F2FCB647200F0C45F /* MapsakeWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 737E165D2FCB647200F0C45F /* MapsakeWidgetsExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		737E175E2FCB8C4100F0C45F /* MapsakeWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 737E17542FCB8C4000F0C45F /* MapsakeWatch.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		737E17692FCB8E5D00F0C45F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 737E165F2FCB647200F0C45F /* WidgetKit.framework */; };
+		737E176A2FCB8E5D00F0C45F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 737E16612FCB647200F0C45F /* SwiftUI.framework */; };
+		737E17752FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 737E17682FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		ABCDEF0000000000000000A3 /* MapsakeMessages.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = ABCDEF0000000000000000A2 /* MapsakeMessages.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BCDEF10000000000000000A3 /* MapsakeShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BCDEF10000000000000000A2 /* MapsakeShare.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AA00000000000000000000A3 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = AA00000000000000000000A2 /* ZIPFoundation */; };
+		AB10000000000000000000A3 /* NFCPassportReader in Frameworks */ = {isa = PBXBuildFile; productRef = AB10000000000000000000A2 /* NFCPassportReader */; };
+		FACE111300000000000000B1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FACE111300000000000000B2 /* Localizable.xcstrings */; };
+		FACE111400000000000000B1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FACE111300000000000000B2 /* Localizable.xcstrings */; };
+		FACE111500000000000000B1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FACE111300000000000000B2 /* Localizable.xcstrings */; };
+		FACE111600000000000000B1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FACE111300000000000000B2 /* Localizable.xcstrings */; };
+		FACE111700000000000000B1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FACE111300000000000000B2 /* Localizable.xcstrings */; };
+		FACE111800000000000000B1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FACE111300000000000000B2 /* Localizable.xcstrings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		737E166D2FCB647200F0C45F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 737E165C2FCB647200F0C45F;
+			remoteInfo = MapsakeWidgetsExtension;
+		};
+		737E175C2FCB8C4100F0C45F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 737E17532FCB8C4000F0C45F;
+			remoteInfo = "MapsakeWatch";
+		};
+		737E17732FCB8E5D00F0C45F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 737E17672FCB8E5D00F0C45F;
+			remoteInfo = MapsakeWatchComplicationExtension;
+		};
+		ABCDEF0000000000000000A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = ABCDEF0000000000000000A1;
+			remoteInfo = MapsakeMessages;
+		};
+		BCDEF10000000000000000A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BCDEF10000000000000000A1;
+			remoteInfo = MapsakeShare;
+		};
+		CAFEBE0000000000000000A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 73035D1F2FCA7C0600F42993;
+			remoteInfo = Mapsake;
+		};
+		FADE000000000000000000A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 73035D1F2FCA7C0600F42993;
+			remoteInfo = Mapsake;
+		};
+		EADA000000000000000000A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 73035D182FCA7C0600F42993 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7D7E00012FCC000000F0C45F;
+			remoteInfo = MapsakeTV;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		737E16702FCB647200F0C45F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				737E166F2FCB647200F0C45F /* MapsakeWidgetsExtension.appex in Embed Foundation Extensions */,
+				ABCDEF0000000000000000A3 /* MapsakeMessages.appex in Embed Foundation Extensions */,
+				BCDEF10000000000000000A3 /* MapsakeShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E175F2FCB8C4100F0C45F /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				737E175E2FCB8C4100F0C45F /* MapsakeWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E177A2FCB8E5D00F0C45F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				737E17752FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		73035D202FCA7C0600F42993 /* Mapsake.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mapsake.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		737E165D2FCB647200F0C45F /* MapsakeWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MapsakeWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		737E165F2FCB647200F0C45F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		737E16612FCB647200F0C45F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		737E16752FCB648F00F0C45F /* MapsakeWidgetsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MapsakeWidgetsExtension.entitlements; sourceTree = "<group>"; };
+		737E17542FCB8C4000F0C45F /* MapsakeWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MapsakeWatch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		737E17682FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MapsakeWatchComplicationExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		737E177B2FCB8E7400F0C45F /* MapsakeWatchComplicationExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MapsakeWatchComplicationExtension.entitlements; sourceTree = "<group>"; };
+		7D7E00062FCC000000F0C45F /* MapsakeTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapsakeTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABCDEF0000000000000000A2 /* MapsakeMessages.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MapsakeMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABCDEF0000000000000000B5 /* MapsakeMessages.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MapsakeMessages.entitlements; sourceTree = "<group>"; };
+		BCDEF10000000000000000A2 /* MapsakeShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MapsakeShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BCDEF10000000000000000B5 /* MapsakeShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MapsakeShare.entitlements; sourceTree = "<group>"; };
+		CAFEBE0000000000000000A2 /* MapsakeBenchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapsakeBenchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FADE000000000000000000A2 /* MapsakeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapsakeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FACE111300000000000000B2 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Mapsake/Localizable.xcstrings; sourceTree = SOURCE_ROOT; };
+		EADA000000000000000000A2 /* MapsakeTVUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MapsakeTVUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		737E16732FCB647200F0C45F /* Exceptions for "MapsakeWidgetsExtension" folder in "MapsakeWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 737E165C2FCB647200F0C45F /* MapsakeWidgetsExtension */;
+		};
+		737E17762FCB8E5D00F0C45F /* Exceptions for "MapsakeWatchComplication" folder in "MapsakeWatchComplicationExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 737E17672FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension */;
+		};
+		ABCDEF0000000000000000A8 /* Exceptions for "MapsakeMessages" folder in "MapsakeMessages" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = ABCDEF0000000000000000A1 /* MapsakeMessages */;
+		};
+		BCDEF10000000000000000A8 /* Exceptions for "MapsakeShare" folder in "MapsakeShare" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = BCDEF10000000000000000A1 /* MapsakeShare */;
+		};
+		7D7E000A2FCC000000F0C45F /* Exceptions for "Mapsake" folder in "MapsakeTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/AppState.swift,
+				App/CountSettings.swift,
+				App/MarkController.swift,
+				App/Theme.swift,
+				Components/ColorHex.swift,
+				Components/CountryFlag.swift,
+				Components/PressableStyle.swift,
+				Components/StateFlag.swift,
+				Components/WorldMapCanvas.swift,
+				Features/Atlas/CountryGeometryStore.swift,
+				Features/Atlas/AmbientMoments.swift,
+				Features/Atlas/GlobeTextureRenderer.swift,
+				Features/Atlas/PhotoRoutes.swift,
+				Features/Atlas/ImportedRouteGeometry.swift,
+				Features/Import/GPXDocument.swift,
+				Features/Import/ImportedRoutesView.swift,
+				Services/ImportedRouteStore.swift,
+				Services/TripPlanning.swift,
+				Features/Planning/TripPlansView.swift,
+				Features/Atlas/SunPosition.swift,
+				Features/Atlas/DataMapMetric.swift,
+				Features/Friends/FriendComponents.swift,
+				Features/Friends/SharedProfile.swift,
+				Features/Import/RealisticGlobeView.swift,
+				Features/Passport/TimelineView.swift,
+				Features/Record/AchievementExplorerEngine.swift,
+				Features/Record/AchievementUnlocks.swift,
+				Features/Record/Achievements.swift,
+				Features/Record/CountryGroups.swift,
+				Gazetteer/GazetteerService.swift,
+				Gazetteer/SQLiteDatabase.swift,
+				Models/CoreEnums.swift,
+				Models/Friend.swift,
+				Models/Maplight.swift,
+				Models/Movement.swift,
+				Services/MovementEngine.swift,
+				Services/MovementAnalytics.swift,
+				Models/PassportBook.swift,
+				Models/PassportStamp.swift,
+				Models/PhotoImportBatch.swift,
+				Models/PlaceMark.swift,
+				Models/Profile.swift,
+				Models/SyncedConfigurationRecord.swift,
+				Resources/countries-10m.geojson.lzfse,
+				Resources/earth_daymap.jpg,
+				Resources/gazetteer.sqlite,
+				Resources/maplight-land-grid-v1.json.lzfse,
+				Resources/states-10m.geojson.lzfse,
+				Services/BundledMapData.swift,
+				Services/Log.swift,
+				Services/TravelGames.swift,
+				Services/PhotoMeta.swift,
+				Services/ImmichClient.swift,
+				Services/Keychain.swift,
+				Services/PhotoSearchEngine.swift,
+				Services/PhotoExplorerIntelligence.swift,
+				Services/PhotoLibraryTypes.swift,
+				Services/PhotoCameraMetadata.swift,
+				Features/Constellations/ConstellationTypes.swift,
+				"Features/Constellations/ConstellationSaliency.swift",
+				"Features/Constellations/ConstellationPassportCards.swift",
+				Features/Constellations/ConstellationEngine.swift,
+				Features/Constellations/ConstellationExtractor.swift,
+				Features/Constellations/ConstellationPlanner.swift,
+				Features/Constellations/ConstellationThread.swift,
+				Features/Constellations/ConstellationMotif.swift,
+				Features/Constellations/ConstellationLayout.swift,
+				Features/Constellations/LightClass.swift,
+				Services/BodyClockProjection.swift,
+				Services/ThenAndNow.swift,
+				Services/RewindTimeline.swift,
+				Services/MemoryPlaceFilter.swift,
+				Services/TravelStats.swift,
+				Features/DNA/TravelDNA.swift,
+				Features/Passport/Rarity.swift,
+				Features/Passport/PassportModels.swift,
+				Features/Passport/PassportCards.swift,
+				Features/Passport/PassportCardVariants.swift,
+				Features/Passport/PassportPresentation.swift,
+				Features/Passport/FriendPassportPresentation.swift,
+				Features/Passport/PassportSubregions.swift,
+				Features/Passport/CardStyle.swift,
+				Features/Passport/BodyClockCards.swift,
+				Features/Passport/RarityCard.swift,
+				Features/Passport/MaplightPassportCards.swift,
+				Features/Passport/PersonalPassportCards.swift,
+				Services/TravelPersonalization.swift,
+				Services/MetricExplanation.swift,
+				Services/RatingPreferences.swift,
+				Services/PersonalPassport.swift,
+				Features/DNA/TravelDNACard.swift,
+				Features/DNA/HelixView.swift,
+				Features/Add/FeaturedDestinationsView.swift,
+				Features/Atlas/FeaturedDestinationBoundaryStore.swift,
+				Resources/featured-destinations.json,
+				Resources/featured-destination-boundaries.json.lzfse,
+				Services/PhotoIdentifierMapping.swift,
+				Services/WikipediaService.swift,
+				Services/OECService.swift,
+				Services/CapitalWeatherService.swift,
+				Gazetteer/CountryCodes.swift,
+				Services/AppEnergyPolicy.swift,
+				Services/CloudSyncEventRecorder.swift,
+				Services/CanonicalPlaceResolver.swift,
+				Services/DataSyncStatus.swift,
+				Services/CrossPlatformExperienceProjection.swift,
+				Services/MaplightCoverageEngine.swift,
+				Services/MaplightSnapshotStore.swift,
+				Services/MapsakeTools.swift,
+				Services/TravelAstronomy.swift,
+				Services/TravelTipCalculator.swift,
+				Services/TravelToolDateNavigation.swift,
+				Services/TravelToolPlanning.swift,
+				Services/TravelCurrencyRates.swift,
+				Features/Profile/TravelToolComponents.swift,
+				Features/Profile/TravelToolDestination.swift,
+				Features/Profile/TravelClockToolsView.swift,
+				Features/Profile/SunMoonToolView.swift,
+				Features/Profile/TravelUtilityToolsView.swift,
+				Features/Profile/TipCalculatorToolView.swift,
+				Resources/SunCalc-LICENSE.txt,
+
+				Services/NextDestinationWidgetProjection.swift,
+				Services/TravelClockWidgetProjection.swift,
+				Services/TripGroupingEngine.swift,
+			);
+			target = 7D7E00012FCC000000F0C45F /* MapsakeTV */;
+		};
+        AA1515000000000000000001 /* Movement shared with Watch */ = {
+            isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+            membershipExceptions = (Models/Movement.swift, Services/MovementEngine.swift, Services/MovementJournal.swift, Services/MovementRecorder.swift, InfoPlist.xcstrings);
+            target = 737E17532FCB8C4000F0C45F;
+        };
+        AA1515000000000000000002 /* Watch Info plist */ = {
+            isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+            membershipExceptions = (Info.plist);
+            target = 737E17532FCB8C4000F0C45F;
+        };
+		FADE000000000000000000B8 /* Synthetic GPX fixtures shared with UI tests */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Fixtures/GPX/sample-track.gpx,
+				Fixtures/GPX/sample-segments.gpx,
+				Fixtures/GPX/undated-route.gpx,
+			);
+			target = FADE000000000000000000A1;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		73035D222FCA7C0600F42993 /* Mapsake */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				7D7E000A2FCC000000F0C45F /* Exceptions for "Mapsake" folder in "MapsakeTV" target */,
+                AA1515000000000000000001 /* Movement shared with Watch */,
+			);
+			path = Mapsake;
+			sourceTree = "<group>";
+		};
+		737E16632FCB647200F0C45F /* MapsakeWidgetsExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				737E16732FCB647200F0C45F /* Exceptions for "MapsakeWidgetsExtension" folder in "MapsakeWidgetsExtension" target */,
+			);
+			path = MapsakeWidgetsExtension;
+			sourceTree = "<group>";
+		};
+		ABCDEF0000000000000000A7 /* MapsakeMessages */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				ABCDEF0000000000000000A8 /* Exceptions for "MapsakeMessages" folder in "MapsakeMessages" target */,
+			);
+			path = MapsakeMessages;
+			sourceTree = "<group>";
+		};
+		BCDEF10000000000000000A7 /* MapsakeShare */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BCDEF10000000000000000A8 /* Exceptions for "MapsakeShare" folder in "MapsakeShare" target */,
+			);
+			path = MapsakeShare;
+			sourceTree = "<group>";
+		};
+		737E17552FCB8C4000F0C45F /* MapsakeWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (AA1515000000000000000002);
+            path = "MapsakeWatch";
+			sourceTree = "<group>";
+		};
+		737E176B2FCB8E5D00F0C45F /* MapsakeWatchComplication */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				737E17762FCB8E5D00F0C45F /* Exceptions for "MapsakeWatchComplication" folder in "MapsakeWatchComplicationExtension" target */,
+			);
+			path = MapsakeWatchComplication;
+			sourceTree = "<group>";
+		};
+		7D7E00022FCC000000F0C45F /* MapsakeTV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MapsakeTV;
+			sourceTree = "<group>";
+		};
+		CAFEBE0000000000000000A7 /* MapsakeBenchTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (FADE000000000000000000B8,);
+			path = MapsakeBenchTests;
+			sourceTree = "<group>";
+		};
+		FADE000000000000000000A7 /* MapsakeUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MapsakeUITests;
+			sourceTree = "<group>";
+		};
+		EADA000000000000000000A7 /* MapsakeTVUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MapsakeTVUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		73035D1D2FCA7C0600F42993 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB10000000000000000000A3 /* NFCPassportReader in Frameworks */,
+				AA00000000000000000000A3 /* ZIPFoundation in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E165A2FCB647200F0C45F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				737E16622FCB647200F0C45F /* SwiftUI.framework in Frameworks */,
+				737E16602FCB647200F0C45F /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E17512FCB8C4000F0C45F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E17652FCB8E5D00F0C45F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				737E176A2FCB8E5D00F0C45F /* SwiftUI.framework in Frameworks */,
+				737E17692FCB8E5D00F0C45F /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D7E00082FCC000000F0C45F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABCDEF0000000000000000A5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCDEF10000000000000000A5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFEBE0000000000000000A5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FADE000000000000000000A5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EADA000000000000000000A5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		73035D172FCA7C0600F42993 = {
+			isa = PBXGroup;
+			children = (
+				FACE111300000000000000B2 /* Localizable.xcstrings */,
+				737E177B2FCB8E7400F0C45F /* MapsakeWatchComplicationExtension.entitlements */,
+				737E16752FCB648F00F0C45F /* MapsakeWidgetsExtension.entitlements */,
+				ABCDEF0000000000000000B5 /* MapsakeMessages.entitlements */,
+				BCDEF10000000000000000B5 /* MapsakeShare.entitlements */,
+				73035D222FCA7C0600F42993 /* Mapsake */,
+				737E16632FCB647200F0C45F /* MapsakeWidgetsExtension */,
+				737E17552FCB8C4000F0C45F /* MapsakeWatch */,
+				737E176B2FCB8E5D00F0C45F /* MapsakeWatchComplication */,
+				7D7E00022FCC000000F0C45F /* MapsakeTV */,
+				ABCDEF0000000000000000A7 /* MapsakeMessages */,
+				BCDEF10000000000000000A7 /* MapsakeShare */,
+				CAFEBE0000000000000000A7 /* MapsakeBenchTests */,
+				FADE000000000000000000A7 /* MapsakeUITests */,
+				EADA000000000000000000A7 /* MapsakeTVUITests */,
+				737E165E2FCB647200F0C45F /* Frameworks */,
+				73035D212FCA7C0600F42993 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		73035D212FCA7C0600F42993 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				73035D202FCA7C0600F42993 /* Mapsake.app */,
+				737E165D2FCB647200F0C45F /* MapsakeWidgetsExtension.appex */,
+				737E17542FCB8C4000F0C45F /* MapsakeWatch.app */,
+				737E17682FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension.appex */,
+				7D7E00062FCC000000F0C45F /* MapsakeTV.app */,
+				ABCDEF0000000000000000A2 /* MapsakeMessages.appex */,
+				BCDEF10000000000000000A2 /* MapsakeShare.appex */,
+				CAFEBE0000000000000000A2 /* MapsakeBenchTests.xctest */,
+				FADE000000000000000000A2 /* MapsakeUITests.xctest */,
+				EADA000000000000000000A2 /* MapsakeTVUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		737E165E2FCB647200F0C45F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				737E165F2FCB647200F0C45F /* WidgetKit.framework */,
+				737E16612FCB647200F0C45F /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		73035D1F2FCA7C0600F42993 /* Mapsake */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 73035D2B2FCA7C0700F42993 /* Build configuration list for PBXNativeTarget "Mapsake" */;
+			buildPhases = (
+				73035D1C2FCA7C0600F42993 /* Sources */,
+				73035D1D2FCA7C0600F42993 /* Frameworks */,
+				73035D1E2FCA7C0600F42993 /* Resources */,
+				AB10000000000000000000B1 /* Embed pinned ePassport trust bundle */,
+				737E16702FCB647200F0C45F /* Embed Foundation Extensions */,
+				737E175F2FCB8C4100F0C45F /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				737E166E2FCB647200F0C45F /* PBXTargetDependency */,
+				737E175D2FCB8C4100F0C45F /* PBXTargetDependency */,
+				ABCDEF0000000000000000B1 /* PBXTargetDependency */,
+				BCDEF10000000000000000B1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				73035D222FCA7C0600F42993 /* Mapsake */,
+			);
+			name = Mapsake;
+			packageProductDependencies = (
+				AB10000000000000000000A2 /* NFCPassportReader */,
+				AA00000000000000000000A2 /* ZIPFoundation */,
+			);
+			productName = Mapsake;
+			productReference = 73035D202FCA7C0600F42993 /* Mapsake.app */;
+			productType = "com.apple.product-type.application";
+		};
+		737E165C2FCB647200F0C45F /* MapsakeWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 737E16742FCB647200F0C45F /* Build configuration list for PBXNativeTarget "MapsakeWidgetsExtension" */;
+			buildPhases = (
+				737E16592FCB647200F0C45F /* Sources */,
+				737E165A2FCB647200F0C45F /* Frameworks */,
+				737E165B2FCB647200F0C45F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				737E16632FCB647200F0C45F /* MapsakeWidgetsExtension */,
+			);
+			name = MapsakeWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = MapsakeWidgetsExtension;
+			productReference = 737E165D2FCB647200F0C45F /* MapsakeWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		737E17532FCB8C4000F0C45F /* MapsakeWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 737E17622FCB8C4100F0C45F /* Build configuration list for PBXNativeTarget "MapsakeWatch" */;
+			buildPhases = (
+				737E17502FCB8C4000F0C45F /* Sources */,
+				737E17512FCB8C4000F0C45F /* Frameworks */,
+				737E17522FCB8C4000F0C45F /* Resources */,
+				737E177A2FCB8E5D00F0C45F /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				737E17742FCB8E5D00F0C45F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				737E17552FCB8C4000F0C45F /* MapsakeWatch */,
+			);
+			name = "MapsakeWatch";
+			packageProductDependencies = (
+			);
+			productName = "MapsakeWatch";
+			productReference = 737E17542FCB8C4000F0C45F /* MapsakeWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		737E17672FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 737E17772FCB8E5D00F0C45F /* Build configuration list for PBXNativeTarget "MapsakeWatchComplicationExtension" */;
+			buildPhases = (
+				737E17642FCB8E5D00F0C45F /* Sources */,
+				737E17652FCB8E5D00F0C45F /* Frameworks */,
+				737E17662FCB8E5D00F0C45F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				737E176B2FCB8E5D00F0C45F /* MapsakeWatchComplication */,
+			);
+			name = MapsakeWatchComplicationExtension;
+			packageProductDependencies = (
+			);
+			productName = MapsakeWatchComplicationExtension;
+			productReference = 737E17682FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		7D7E00012FCC000000F0C45F /* MapsakeTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7D7E00032FCC000000F0C45F /* Build configuration list for PBXNativeTarget "MapsakeTV" */;
+			buildPhases = (
+				7D7E00072FCC000000F0C45F /* Sources */,
+				7D7E00082FCC000000F0C45F /* Frameworks */,
+				7D7E00092FCC000000F0C45F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7D7E00022FCC000000F0C45F /* MapsakeTV */,
+			);
+			name = MapsakeTV;
+			packageProductDependencies = (
+			);
+			productName = MapsakeTV;
+			productReference = 7D7E00062FCC000000F0C45F /* MapsakeTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+		ABCDEF0000000000000000A1 /* MapsakeMessages */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABCDEF0000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeMessages" */;
+			buildPhases = (
+				ABCDEF0000000000000000A4 /* Sources */,
+				ABCDEF0000000000000000A5 /* Frameworks */,
+				ABCDEF0000000000000000A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				ABCDEF0000000000000000A7 /* MapsakeMessages */,
+			);
+			name = MapsakeMessages;
+			packageProductDependencies = (
+			);
+			productName = MapsakeMessages;
+			productReference = ABCDEF0000000000000000A2 /* MapsakeMessages.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
+		BCDEF10000000000000000A1 /* MapsakeShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BCDEF10000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeShare" */;
+			buildPhases = (
+				BCDEF10000000000000000A4 /* Sources */,
+				BCDEF10000000000000000A5 /* Frameworks */,
+				BCDEF10000000000000000A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BCDEF10000000000000000A7 /* MapsakeShare */,
+			);
+			name = MapsakeShare;
+			packageProductDependencies = (
+			);
+			productName = MapsakeShare;
+			productReference = BCDEF10000000000000000A2 /* MapsakeShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CAFEBE0000000000000000A1 /* MapsakeBenchTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAFEBE0000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeBenchTests" */;
+			buildPhases = (
+				CAFEBE0000000000000000A4 /* Sources */,
+				CAFEBE0000000000000000A5 /* Frameworks */,
+				CAFEBE0000000000000000A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CAFEBE0000000000000000B1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CAFEBE0000000000000000A7 /* MapsakeBenchTests */,
+			);
+			name = MapsakeBenchTests;
+			packageProductDependencies = (
+			);
+			productName = MapsakeBenchTests;
+			productReference = CAFEBE0000000000000000A2 /* MapsakeBenchTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FADE000000000000000000A1 /* MapsakeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FADE000000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeUITests" */;
+			buildPhases = (
+				FADE000000000000000000A4 /* Sources */,
+				FADE000000000000000000A5 /* Frameworks */,
+				FADE000000000000000000A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FADE000000000000000000B1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				FADE000000000000000000A7 /* MapsakeUITests */,
+			);
+			name = MapsakeUITests;
+			packageProductDependencies = (
+			);
+			productName = MapsakeUITests;
+			productReference = FADE000000000000000000A2 /* MapsakeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		EADA000000000000000000A1 /* MapsakeTVUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EADA000000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeTVUITests" */;
+			buildPhases = (
+				EADA000000000000000000A4 /* Sources */,
+				EADA000000000000000000A5 /* Frameworks */,
+				EADA000000000000000000A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EADA000000000000000000B1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				EADA000000000000000000A7 /* MapsakeTVUITests */,
+			);
+			name = MapsakeTVUITests;
+			packageProductDependencies = (
+			);
+			productName = MapsakeTVUITests;
+			productReference = EADA000000000000000000A2 /* MapsakeTVUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		73035D182FCA7C0600F42993 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					EADA000000000000000000A1 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 7D7E00012FCC000000F0C45F;
+					};
+					73035D1F2FCA7C0600F42993 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					737E165C2FCB647200F0C45F = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					737E17532FCB8C4000F0C45F = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					737E17672FCB8E5D00F0C45F = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					7D7E00012FCC000000F0C45F = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					CAFEBE0000000000000000A1 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 73035D1F2FCA7C0600F42993;
+					};
+					FADE000000000000000000A1 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 73035D1F2FCA7C0600F42993;
+					};
+				};
+			};
+			buildConfigurationList = 73035D1B2FCA7C0600F42993 /* Build configuration list for PBXProject "Mapsake" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				es,
+				fr,
+				pt,
+				de,
+				ru,
+				"zh-Hans",
+				ja,
+				ko,
+				uk,
+				it,
+				fi,
+				bg,
+			);
+			mainGroup = 73035D172FCA7C0600F42993;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AB10000000000000000000A1 /* XCLocalSwiftPackageReference "NFCPassportReader" */,
+				AA00000000000000000000A1 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 73035D212FCA7C0600F42993 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				73035D1F2FCA7C0600F42993 /* Mapsake */,
+				737E165C2FCB647200F0C45F /* MapsakeWidgetsExtension */,
+				737E17532FCB8C4000F0C45F /* MapsakeWatch */,
+				737E17672FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension */,
+				7D7E00012FCC000000F0C45F /* MapsakeTV */,
+				ABCDEF0000000000000000A1 /* MapsakeMessages */,
+				BCDEF10000000000000000A1 /* MapsakeShare */,
+				CAFEBE0000000000000000A1 /* MapsakeBenchTests */,
+				FADE000000000000000000A1 /* MapsakeUITests */,
+				EADA000000000000000000A1 /* MapsakeTVUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		73035D1E2FCA7C0600F42993 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E165B2FCB647200F0C45F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FACE111300000000000000B1 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E17522FCB8C4000F0C45F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FACE111400000000000000B1 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E17662FCB8E5D00F0C45F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FACE111500000000000000B1 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D7E00092FCC000000F0C45F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FACE111600000000000000B1 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABCDEF0000000000000000A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FACE111700000000000000B1 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCDEF10000000000000000A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FACE111800000000000000B1 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFEBE0000000000000000A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FADE000000000000000000A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EADA000000000000000000A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AB10000000000000000000B1 /* Embed pinned ePassport trust bundle */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Vendor/NFCPassportReader/Examples/Example_SPM/NFCPassportReaderApp/masterList.pem",
+			);
+			name = "Embed pinned ePassport trust bundle";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/ePassport-master-list.pem",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nsource_path=\"${SRCROOT}/Vendor/NFCPassportReader/Examples/Example_SPM/NFCPassportReaderApp/masterList.pem\"\ndestination=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ePassport-master-list.pem\"\nexpected=31f4c7c556599b96171d8a90d2389f5874ddad15c63fd23e9d17075603918b89\nactual=$(shasum -a 256 \"${source_path}\" | awk '{print $1}')\nif [ \"${actual}\" != \"${expected}\" ]; then\n  echo \"error: pinned ePassport trust bundle hash changed (${actual})\" >&2\n  exit 1\nfi\ninstall -m 0444 \"${source_path}\" \"${destination}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		73035D1C2FCA7C0600F42993 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E16592FCB647200F0C45F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E17502FCB8C4000F0C45F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		737E17642FCB8E5D00F0C45F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7D7E00072FCC000000F0C45F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABCDEF0000000000000000A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCDEF10000000000000000A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CAFEBE0000000000000000A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FADE000000000000000000A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EADA000000000000000000A4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		737E166E2FCB647200F0C45F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 737E165C2FCB647200F0C45F /* MapsakeWidgetsExtension */;
+			targetProxy = 737E166D2FCB647200F0C45F /* PBXContainerItemProxy */;
+		};
+		737E175D2FCB8C4100F0C45F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 737E17532FCB8C4000F0C45F /* MapsakeWatch */;
+			targetProxy = 737E175C2FCB8C4100F0C45F /* PBXContainerItemProxy */;
+		};
+		737E17742FCB8E5D00F0C45F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 737E17672FCB8E5D00F0C45F /* MapsakeWatchComplicationExtension */;
+			targetProxy = 737E17732FCB8E5D00F0C45F /* PBXContainerItemProxy */;
+		};
+		ABCDEF0000000000000000B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = ABCDEF0000000000000000A1 /* MapsakeMessages */;
+			targetProxy = ABCDEF0000000000000000A9 /* PBXContainerItemProxy */;
+		};
+		BCDEF10000000000000000B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BCDEF10000000000000000A1 /* MapsakeShare */;
+			targetProxy = BCDEF10000000000000000A9 /* PBXContainerItemProxy */;
+		};
+		CAFEBE0000000000000000B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 73035D1F2FCA7C0600F42993 /* Mapsake */;
+			targetProxy = CAFEBE0000000000000000A9 /* PBXContainerItemProxy */;
+		};
+		FADE000000000000000000B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 73035D1F2FCA7C0600F42993 /* Mapsake */;
+			targetProxy = FADE000000000000000000A9 /* PBXContainerItemProxy */;
+		};
+		EADA000000000000000000B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7D7E00012FCC000000F0C45F /* MapsakeTV */;
+			targetProxy = EADA000000000000000000A9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		73035D292FCA7C0700F42993 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = "countries-10m.geojson states-10m.geojson timezones-1970-2026c.geojson maplight-land-grid-v1.json featured-destination-boundaries.json";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		73035D2A2FCA7C0700F42993 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = "countries-10m.geojson states-10m.geojson timezones-1970-2026c.geojson maplight-land-grid-v1.json featured-destination-boundaries.json";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		73035D2C2FCA7C0700F42993 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconLight;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = Mapsake/Mapsake.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Mapsake/Mapsake.Catalyst.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				"ENABLE_USER_SELECTED_FILES[sdk=macosx*]" = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Movement records routes and meaningful stops in the background when you enable it. You can pause recording at any time.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Movement uses motion and step activity to estimate transport and reduce unnecessary location recording.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake shows your location when requested. If you enable Movement, routes and stops are saved to your private history and existing private iCloud sync.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Mapsake uses the microphone only when you choose voice input.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Reads the date and location metadata of your photos, on your device, to suggest places you've been. Your photos are never uploaded.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Mapsake transcribes your speech only when you choose voice input.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = NO;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = NO;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.3;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		73035D2D2FCA7C0700F42993 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconLight;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = Mapsake/Mapsake.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Mapsake/Mapsake.Catalyst.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				"ENABLE_USER_SELECTED_FILES[sdk=macosx*]" = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Movement records routes and meaningful stops in the background when you enable it. You can pause recording at any time.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Movement uses motion and step activity to estimate transport and reduce unnecessary location recording.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake shows your location when requested. If you enable Movement, routes and stops are saved to your private history and existing private iCloud sync.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Mapsake uses the microphone only when you choose voice input.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Reads the date and location metadata of your photos, on your device, to suggest places you've been. Your photos are never uploaded.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Mapsake transcribes your speech only when you choose voice input.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = NO;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = NO;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.3;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		737E16712FCB647200F0C45F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MapsakeWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeWidgetsExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedWidgetsExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		737E16722FCB647200F0C45F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MapsakeWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeWidgetsExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedWidgetsExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CAFEBE0000000000000000C3 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MapsakeWidgetsExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeWidgetsExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedWidgetsExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Bench;
+		};
+		737E17602FCB8C4100F0C45F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "MapsakeWatch/MapsakeWatch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.example.Mapsake;
+                INFOPLIST_FILE = "MapsakeWatch/Info.plist";
+                INFOPLIST_KEY_NSMotionUsageDescription = "Movement uses motion and step activity to estimate transport and reduce unnecessary location recording.";
+                INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake shows your location when requested. If you enable Movement, routes and stops are saved to your private history and existing private iCloud sync.";
+                INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Movement records routes and meaningful stops in the background when you enable it. You can pause recording at any time.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		737E17612FCB8C4100F0C45F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "MapsakeWatch/MapsakeWatch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.example.Mapsake;
+                INFOPLIST_FILE = "MapsakeWatch/Info.plist";
+                INFOPLIST_KEY_NSMotionUsageDescription = "Movement uses motion and step activity to estimate transport and reduce unnecessary location recording.";
+                INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake shows your location when requested. If you enable Movement, routes and stops are saved to your private history and existing private iCloud sync.";
+                INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Movement records routes and meaningful stops in the background when you enable it. You can pause recording at any time.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		CAFEBE0000000000000000C4 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "MapsakeWatch/MapsakeWatch.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.example.Mapsake;
+                INFOPLIST_FILE = "MapsakeWatch/Info.plist";
+                INFOPLIST_KEY_NSMotionUsageDescription = "Movement uses motion and step activity to estimate transport and reduce unnecessary location recording.";
+                INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake shows your location when requested. If you enable Movement, routes and stops are saved to your private history and existing private iCloud sync.";
+                INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Movement records routes and meaningful stops in the background when you enable it. You can pause recording at any time.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Bench;
+		};
+		737E17782FCB8E5D00F0C45F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MapsakeWatchComplicationExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeWatchComplication/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.watchkitapp.VisitedWatchComplication;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		737E17792FCB8E5D00F0C45F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MapsakeWatchComplicationExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeWatchComplication/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.watchkitapp.VisitedWatchComplication;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+		CAFEBE0000000000000000C5 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = MapsakeWatchComplicationExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeWatchComplication/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.watchkitapp.VisitedWatchComplication;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Bench;
+		};
+		7D7E00042FCC000000F0C45F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MapsakeTV/MapsakeTV.entitlements;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Browse your photos, memories, and visual connections on Apple TV. Your photos are analyzed on this device and are never uploaded.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake uses your location only when you request local Sun and Moon calculations.";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		7D7E00052FCC000000F0C45F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MapsakeTV/MapsakeTV.entitlements;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Browse your photos, memories, and visual connections on Apple TV. Your photos are analyzed on this device and are never uploaded.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake uses your location only when you request local Sun and Moon calculations.";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.5;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CAFEBE0000000000000000C6 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MapsakeTV/MapsakeTV.entitlements;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Browse your photos, memories, and visual connections on Apple TV. Your photos are analyzed on this device and are never uploaded.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake uses your location only when you request local Sun and Moon calculations.";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Bench;
+		};
+		ABCDEF0000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MapsakeMessages.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeMessages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedMessages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		ABCDEF0000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MapsakeMessages.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeMessages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedMessages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CAFEBE0000000000000000C7 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MapsakeMessages.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeMessages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedMessages;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Bench;
+		};
+		BCDEF10000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MapsakeShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedShare;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BCDEF10000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MapsakeShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedShare;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CAFEBE0000000000000000C8 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MapsakeShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MapsakeShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.VisitedShare;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Bench;
+		};
+		CAFEBE0000000000000000C1 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = "countries-10m.geojson states-10m.geojson timezones-1970-2026c.geojson maplight-land-grid-v1.json featured-destination-boundaries.json";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "BENCH $(inherited)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Bench;
+		};
+		CAFEBE0000000000000000C2 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconLight;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = Mapsake/Mapsake.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = Mapsake/Mapsake.Catalyst.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				"ENABLE_USER_SELECTED_FILES[sdk=macosx*]" = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Movement records routes and meaningful stops in the background when you enable it. You can pause recording at any time.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Movement uses motion and step activity to estimate transport and reduce unnecessary location recording.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Mapsake shows your location when requested. If you enable Movement, routes and stops are saved to your private history and existing private iCloud sync.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Reads the date and location metadata of your photos, on your device, to suggest places you've been. Your photos are never uploaded.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = NO;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = NO;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.3;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Bench;
+		};
+		CAFEBE0000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.BenchTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mapsake.app/Mapsake";
+			};
+			name = Debug;
+		};
+		CAFEBE0000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.BenchTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mapsake.app/Mapsake";
+			};
+			name = Release;
+		};
+		CAFEBE0000000000000000B6 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.BenchTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Mapsake.app/Mapsake";
+			};
+			name = Bench;
+		};
+		FADE000000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "*.swift";
+				"INCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "NativeNavigation.swift PlatformExperienceUITests.swift TravelTools114UITests.swift NativeMacDataUITests.swift NativePolish117UITests.swift NativeLanguageExpansionUITests.swift ImportedRoutesUITests.swift TripPlanningUITests.swift";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Mapsake;
+			};
+			name = Debug;
+		};
+		FADE000000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "*.swift";
+				"INCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "NativeNavigation.swift PlatformExperienceUITests.swift TravelTools114UITests.swift NativeMacDataUITests.swift NativePolish117UITests.swift NativeLanguageExpansionUITests.swift ImportedRoutesUITests.swift TripPlanningUITests.swift";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Mapsake;
+			};
+			name = Release;
+		};
+		FADE000000000000000000B6 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				"EXCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "*.swift";
+				"INCLUDED_SOURCE_FILE_NAMES[sdk=macosx*]" = "NativeNavigation.swift PlatformExperienceUITests.swift TravelTools114UITests.swift NativeMacDataUITests.swift NativePolish117UITests.swift NativeLanguageExpansionUITests.swift ImportedRoutesUITests.swift TripPlanningUITests.swift";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.UITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Mapsake;
+			};
+			name = Bench;
+		};
+		EADA000000000000000000B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.TVUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = MapsakeTV;
+			};
+			name = Debug;
+		};
+		EADA000000000000000000B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.TVUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = MapsakeTV;
+			};
+			name = Release;
+		};
+		EADA000000000000000000B6 /* Bench */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 165;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.23.1;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.Mapsake.TVUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = MapsakeTV;
+			};
+			name = Bench;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		73035D1B2FCA7C0600F42993 /* Build configuration list for PBXProject "Mapsake" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73035D292FCA7C0700F42993 /* Debug */,
+				73035D2A2FCA7C0700F42993 /* Release */,
+				CAFEBE0000000000000000C1 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		73035D2B2FCA7C0700F42993 /* Build configuration list for PBXNativeTarget "Mapsake" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73035D2C2FCA7C0700F42993 /* Debug */,
+				73035D2D2FCA7C0700F42993 /* Release */,
+				CAFEBE0000000000000000C2 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		737E16742FCB647200F0C45F /* Build configuration list for PBXNativeTarget "MapsakeWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				737E16712FCB647200F0C45F /* Debug */,
+				737E16722FCB647200F0C45F /* Release */,
+				CAFEBE0000000000000000C3 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		737E17622FCB8C4100F0C45F /* Build configuration list for PBXNativeTarget "MapsakeWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				737E17602FCB8C4100F0C45F /* Debug */,
+				737E17612FCB8C4100F0C45F /* Release */,
+				CAFEBE0000000000000000C4 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		737E17772FCB8E5D00F0C45F /* Build configuration list for PBXNativeTarget "MapsakeWatchComplicationExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				737E17782FCB8E5D00F0C45F /* Debug */,
+				737E17792FCB8E5D00F0C45F /* Release */,
+				CAFEBE0000000000000000C5 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7D7E00032FCC000000F0C45F /* Build configuration list for PBXNativeTarget "MapsakeTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7D7E00042FCC000000F0C45F /* Debug */,
+				7D7E00052FCC000000F0C45F /* Release */,
+				CAFEBE0000000000000000C6 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ABCDEF0000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeMessages" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABCDEF0000000000000000B3 /* Debug */,
+				ABCDEF0000000000000000B4 /* Release */,
+				CAFEBE0000000000000000C7 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		BCDEF10000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BCDEF10000000000000000B3 /* Debug */,
+				BCDEF10000000000000000B4 /* Release */,
+				CAFEBE0000000000000000C8 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAFEBE0000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeBenchTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CAFEBE0000000000000000B3 /* Debug */,
+				CAFEBE0000000000000000B4 /* Release */,
+				CAFEBE0000000000000000B6 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FADE000000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FADE000000000000000000B3 /* Debug */,
+				FADE000000000000000000B4 /* Release */,
+				FADE000000000000000000B6 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EADA000000000000000000B2 /* Build configuration list for PBXNativeTarget "MapsakeTVUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EADA000000000000000000B3 /* Debug */,
+				EADA000000000000000000B4 /* Release */,
+				EADA000000000000000000B6 /* Bench */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AB10000000000000000000A1 /* XCLocalSwiftPackageReference "NFCPassportReader" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Vendor/NFCPassportReader;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA00000000000000000000A1 /* XCRemoteSwiftPackageReference "ZIPFoundation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/weichsel/ZIPFoundation.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AB10000000000000000000A2 /* NFCPassportReader */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB10000000000000000000A1 /* XCLocalSwiftPackageReference "NFCPassportReader" */;
+			productName = NFCPassportReader;
+		};
+		AA00000000000000000000A2 /* ZIPFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA00000000000000000000A1 /* XCRemoteSwiftPackageReference "ZIPFoundation" */;
+			productName = ZIPFoundation;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 73035D182FCA7C0600F42993 /* Project object */;
+}

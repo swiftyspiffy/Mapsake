@@ -1,0 +1,1452 @@
+Mapsake • Third-party notices
+
+The MIT license at the root of the Mapsake repository covers Mapsake’s original code. The following data, artwork and software retain their own terms. Product names and marks belong to their owners. Identifying a service or linking to it does not imply sponsorship or grant trademark rights.
+
+Geography and travel data
+
+GeoNames • https://www.geonames.org/export/
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Mapsake selects, normalizes and indexes countries, administrative divisions and populated places from countryInfo, admin1CodesASCII and cities500. It combines them with airport, time zone and reference data in gazetteer.sqlite and uses them for search and capital lookups.
+
+Natural Earth • https://www.naturalearthdata.com/about/terms-of-use/
+Public domain. Mapsake simplifies country and subdivision boundaries, prepares labels and land masks and packs geometry for offline display.
+
+OurAirports • https://ourairports.com/data/
+Public domain. Mapsake filters airports and combines coordinates, identifiers and names with local lookup tables.
+
+Wikidata contributors • https://www.wikidata.org/wiki/Wikidata:Licensing
+CC0 1.0 • https://creativecommons.org/publicdomain/zero/1.0/
+Selected structured facts support country information, capital matching, landmarks and the parks and heritage catalog.
+
+© OpenStreetMap contributors • https://www.openstreetmap.org/copyright
+Timezone Boundary Builder by Evan Siroky and contributors
+https://github.com/evansiroky/timezone-boundary-builder#licensing
+Open Database License 1.0 (ODbL) • https://opendatacommons.org/licenses/odbl/1-0/
+The derived time zone and destination boundary databases remain available under ODbL 1.0. Mapsake normalizes the antimeridian, simplifies time zone polygons and retains time zone IDs. For parks and heritage sites it selects and simplifies outer rings and records the source object IDs. The repository includes the unpacked data alongside compressed copies and the transformation scripts.
+https://github.com/swiftyspiffy/Mapsake/tree/main/Mapsake/Mapsake/Resources
+https://github.com/swiftyspiffy/Mapsake/blob/main/tools/gazetteer/build_timezones.py
+https://github.com/swiftyspiffy/Mapsake/blob/main/tools/parks/build_featured_boundaries.py
+
+Parks and heritage references
+U.S. National Park Service • https://www.nps.gov/
+UNESCO World Heritage Centre • https://whc.unesco.org/en/list/
+Parks Canada • https://parks.canada.ca/
+Contains information licensed under the Open Government Licence – Canada.
+https://open.canada.ca/en/open-government-licence-canada
+
+Online references
+Open-Meteo • https://open-meteo.com/ • Weather data under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+European Central Bank • https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/
+Currency conversions use the dated reference rates retrieved by the user.
+
+Artwork
+
+Solar System Scope • Earth Day Map • https://www.solarsystemscope.com/textures/
+CC BY 4.0 • https://creativecommons.org/licenses/by/4.0/
+Mapsake uses a 4096 × 2048 JPEG of the daytime Earth texture for the globe and flat maps. The app projects and shades it and adds overlays.
+
+Open Landmarks by MapRVA contributors • https://github.com/MapRVA/open-landmarks
+Pinhead Map Icons by Wayside Mapping contributors • https://github.com/waysidemapping/pinhead
+CC0 1.0 • https://creativecommons.org/publicdomain/zero/1.0/
+Selected identities, categories and vector symbols are used for landmark pins.
+
+Country flags • flag-icons 7.5.0 by Panayiotis Lipiridis and contributors
+https://github.com/lipis/flag-icons/tree/v7.5.0
+Mapsake packages the 4×3 SVGs in an asset catalog. The MIT notice appears below.
+
+Regional flags • Wikimedia Commons
+
+The list below identifies each 250-pixel PNG by Mapsake region code, source file, credit, terms and original file page. These are raster renditions of the linked designs. Mapsake scales, clips and sometimes adds a wave and shading at display time. Adaptations of ShareAlike images are offered under their respective listed licenses. These licenses apply to the individual images. Some flags are historical, proposed or cultural designs. Official insignia and trademarks can have separate use restrictions.
+
+AT-01  ·  Burgenland
+Flag of Burgenland.svg — Commons uploads by Jon Harald Søby and Hanzlan
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Burgenland.svg
+
+AT-02  ·  Carinthia
+Flag of Carinthia.svg — Commons uploads by Jon Harald Søby and Hanzlan
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Carinthia.svg
+
+AT-03  ·  Lower Austria
+Flag of Lower Austria.svg — Written by Jon Harald Søby and Gryffindor. colours and ratio adjusted by User:Mevsfotw.
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Lower_Austria.svg
+
+AT-04  ·  Upper Austria
+Flag of Tirol and Upper Austria.svg — No machine-readable author provided. Nightstallion assumed (based on copyright claims).
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Tirol_and_Upper_Austria.svg
+
+AT-06  ·  Styria
+Flag of Styria.svg — Made by Jon Harald Søby from File:Steiermark Landesfarben.PNG, colours and ratio adjusted by Mevsfotw.
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Styria.svg
+
+AT-08  ·  Vorarlberg
+Flag of Salzburg, Vienna, Vorarlberg.svg — Commons uploads by Jon Harald Søby and Hanzlan
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Salzburg,_Vienna,_Vorarlberg.svg
+
+BE-VLG  ·  Flanders
+Flag of Flanders.svg — Tom Lemmens
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Flanders.svg
+
+BE-WAL  ·  Wallonia
+Flag of Wallonia.svg — Tom Lemmens
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Wallonia.svg
+
+CA-01  ·  Alberta
+Flag of Alberta.svg — Kooma (original)
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Alberta.svg
+
+CA-02  ·  British Columbia
+Flag of British Columbia.svg — Kooma (original) Sshu94 (current)
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_British_Columbia.svg
+
+CA-03  ·  Manitoba
+Flag of Manitoba.svg — Kooma (original) Echando una mano (current)
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Manitoba.svg
+
+CA-04  ·  New Brunswick
+Flag of New Brunswick.svg — Dbenbenn (original) E Pluribus Anthony (current)
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_New_Brunswick.svg
+
+CA-05  ·  Newfoundland and Labrador
+Flag of Newfoundland and Labrador.svg — Original 2005 upload was created by Robert Crosbie and uploaded by Kooma. Entire flag redrawn/recoded from scratch by MapGrid in 2019. Colors changed by Great Brightstar in 2019.
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Newfoundland_and_Labrador.svg
+
+CA-07  ·  Nova Scotia
+Flag of Nova Scotia.svg — Original: Unknown author Vector: Kooma, FJDEACKB, Zscout370 and Denelson83
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Nova_Scotia.svg
+
+CA-08  ·  Ontario
+Flag of Ontario.svg — Kooma
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Ontario.svg
+
+CA-09  ·  Prince Edward Island
+Flag of Prince Edward Island.svg — E Pluribus Anthony
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Prince_Edward_Island.svg
+
+CA-10  ·  Quebec
+Flag of Quebec.svg — Original: René Chaloult Vector: Krun
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Quebec.svg
+
+CA-11  ·  Saskatchewan
+Flag of Saskatchewan.svg — Kooma
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Saskatchewan.svg
+
+CA-12  ·  Yukon
+Flag of Yukon.svg — Kooma (original)
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Yukon.svg
+
+CA-13  ·  Northwest Territories
+Flag of the Northwest Territories.svg — The original uploader was Kooma at Wikimedia Commons. Updated image created and uploaded by MapGrid
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_the_Northwest_Territories.svg
+
+CA-14  ·  Nunavut
+Flag of Nunavut.svg — Original: Andrew Qappik Vector: Kooma
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg
+
+CH-BE  ·  Bern
+Flag of Bern.svg — Dbachmann
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Bern.svg
+
+CH-NE  ·  Neuchâtel
+CHE Neuchâtel Flag.svg — Original: Unknown author Vector: Fabien Fellay
+Public domain
+https://commons.wikimedia.org/wiki/File:CHE_Neuch%C3%A2tel_Flag.svg
+
+CH-ZG  ·  Zug
+Flag of Canton of Zug.svg — Unknown author
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Zug.svg
+
+CH-ZH  ·  Zurich
+Flag of Zurich.svg — SVG version by Bouwe Brouwer
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Zurich.svg
+
+CZ-52  ·  Prague
+Flag of Prague.svg — Commons uploads by Mormegil and Permjak
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Prague.svg
+
+CZ-79  ·  South Bohemian Region
+Flag of South Bohemian Region.svg — Zirland
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_South_Bohemian_Region.svg
+
+CZ-83  ·  Liberec Region
+Flag of Liberec Region.svg — Zirland
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Liberec_Region.svg
+
+CZ-84  ·  Olomouc Region
+Flag of Olomouc Region.svg — Zirland
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Olomouc_Region.svg
+
+CZ-85  ·  Moravian-Silesian Region
+Flag of Moravian-Silesian Region.svg — Uknown, convert to SVG Tlusťa, Lukáš Mižoch
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Moravian-Silesian_Region.svg
+
+CZ-86  ·  Pardubice Region
+Flag of Pardubice Region.svg — Zirland
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Pardubice_Region.svg
+
+DE-02  ·  Bavaria
+Flag of Bavaria (lozengy).svg — diese Datei: Jwnabd
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Bavaria_(lozengy).svg
+
+DE-03  ·  Bremen
+Flag of Bremen.svg — Commons uploads by Madden and Parcly Taxel
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Bremen.svg
+
+DE-04  ·  Hamburg
+Flag of Hamburg.svg — Greentubing
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Hamburg.svg
+
+DE-05  ·  Hesse
+Flag of Hesse.svg — Commons uploads by Madden and Ms2ger
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Hesse.svg
+
+DE-06  ·  Lower Saxony
+Flag of Lower Saxony.svg — Commons uploads by Dbenbenn and Doc Taxon
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Lower_Saxony.svg
+
+DE-07  ·  North Rhine-Westphalia
+Flag of North Rhine-Westphalia.svg — Bundesland Nordrhein-Westfalen
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_North_Rhine-Westphalia.svg
+
+DE-09  ·  Saarland
+Flag of Saarland.svg — Commons uploads by Oren neu dag and Palosirkka
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Saarland.svg
+
+DE-10  ·  Schleswig-Holstein
+Flag of Schleswig-Holstein.svg — Jon Harald Søby
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Schleswig-Holstein.svg
+
+DE-11  ·  Brandenburg
+Flag of Brandenburg.svg — Commons uploads by Madden and Westnordost
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Brandenburg.svg
+
+DE-12  ·  Mecklenburg-Vorpommern
+Flag of Mecklenburg-Western Pomerania.svg — Commons uploads by Madden and Parcly Taxel
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Mecklenburg-Western_Pomerania.svg
+
+DE-13  ·  Saxony
+Flag of Saxony.svg — Madden
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Saxony.svg
+
+DE-14  ·  Saxony-Anhalt
+Flag of Saxony-Anhalt.svg — Sachsen-Anhalt
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Saxony-Anhalt.svg
+
+DE-15  ·  Thuringia
+Flag of Thuringia.svg — Commons uploads by Madden and Ludger1961
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Thuringia.svg
+
+ES-27  ·  La Rioja
+Flag of La Rioja (with coat of arms).svg — jynus
+CC BY 2.5  https://creativecommons.org/licenses/by/2.5/
+https://commons.wikimedia.org/wiki/File:Flag_of_La_Rioja_(with_coat_of_arms).svg
+
+ES-31  ·  Murcia
+Flag of Murcia.svg — Javitomad, Davileci
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Murcia.svg
+
+ES-32  ·  Navarre
+Flag of Navarre.svg — Miguillen
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Navarre.svg
+
+ES-34  ·  Asturias
+Flag of Asturias.svg — Banderas
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Asturias.svg
+
+ES-39  ·  Cantabria
+Flag of Cantabria.svg — HansenBCN
+CC BY-SA 2.5  https://creativecommons.org/licenses/by-sa/2.5/
+https://commons.wikimedia.org/wiki/File:Flag_of_Cantabria.svg
+
+ES-51  ·  Andalusia
+Flag of Andalusia.svg — IgnisFatuus
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Andalusia.svg
+
+ES-52  ·  Aragon
+Flag of Aragon.svg — Willtron
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Aragon.svg
+
+ES-53  ·  Canary Islands
+Flag of the Canary Islands.svg — No machine-readable author provided. Zirland assumed (based on copyright claims).
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_the_Canary_Islands.svg
+
+ES-56  ·  Catalonia
+Flag of Catalonia.svg — Motoroil
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Catalonia.svg
+
+ES-57  ·  Extremadura
+Flag of Extremadura, Spain.svg — IgnisFatuus
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Extremadura,_Spain.svg
+
+ES-58  ·  Galicia
+Flag of Galicia.svg — Pedro A. Gracia Fajardo
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Galicia.svg
+
+ES-59  ·  Basque Country
+Flag of the Basque Country.svg — Daniele Schirmo aka Frankie688
+CC BY-SA 2.5  https://creativecommons.org/licenses/by-sa/2.5/
+https://commons.wikimedia.org/wiki/File:Flag_of_the_Basque_Country.svg
+
+ES-CE  ·  Ceuta
+Flag of Ceuta.svg — Ulaidh
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Ceuta.svg
+
+ES-ML  ·  Melilla
+Flag of Melilla.svg — SanchoPanzaXXI
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Melilla.svg
+
+FI-01  ·  Uusimaa
+Flag of Uusimaa.svg — Tomia, SiBr4
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Uusimaa.svg
+
+FI-06  ·  Pirkanmaa
+Flag of Pirkanmaa.svg — Shorepine
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Pirkanmaa.svg
+
+FI-15  ·  Ostrobothnia
+Flag of Ostrobothnia.svg — GaelVector
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Ostrobothnia.svg
+
+FI-18  ·  Kainuu
+Flag of Kainuu.svg — Tomia, SiBr4
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Kainuu.svg
+
+FI-19  ·  Lapland
+Flag of Lapland.svg — Shorepine
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Lapland.svg
+
+FR-11  ·  Île-de-France
+Cultural flag of Île-de-France.svg — Patricia.fidi
+Public domain
+https://commons.wikimedia.org/wiki/File:Cultural_flag_of_%C3%8Ele-de-France.svg
+
+FR-24  ·  Centre-Val de Loire
+Flag of Centre-Val de Loire.svg — User:Andrwsc
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Centre-Val_de_Loire.svg
+
+FR-27  ·  Bourgogne
+Flag of Bourgogne.svg — Patricia.fidi
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Bourgogne.svg
+
+FR-28  ·  Normandy
+Nordic cross flag of Normandy.svg — andersersej
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Nordic_cross_flag_of_Normandy.svg
+
+FR-32  ·  Hauts-de-France
+Proposed flag of Hauts-de-France.svg — SpinnerLaserzthe2nd originally as update of File:Proposed design for the flag of Hauts-de-France.svg. base files by Patricia.fidi and Superbenjamin
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Proposed_flag_of_Hauts-de-France.svg
+
+FR-44  ·  Grand Est
+Proposed Flag of Grand Est - juxtaposed version.svg — Renetus base files by SpinnerLaserzthe2nd Mysid, Patricia.fidi and Superbenjamin
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Proposed_Flag_of_Grand_Est_-_juxtaposed_version.svg
+
+FR-52  ·  Pays de la Loire
+Flag of Pays de la Loire.svg — Burjkh
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Pays_de_la_Loire.svg
+
+FR-53  ·  Brittany
+Flag of Brittany.svg — Lexicon and GwenofGwened
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Brittany.svg
+
+FR-76  ·  Occitanie
+Flag of Région Occitanie (symbol only).svg — Thom.lanaud
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_R%C3%A9gion_Occitanie_(symbol_only).svg
+
+FR-84  ·  Rhône-Alpes
+Flag of Rhône-Alpes.svg — Patricia.fidi
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Rh%C3%B4ne-Alpes.svg
+
+FR-93  ·  Provence-Alpes-Côte d'Azur
+Flag of Provence-Alpes-Côte d'Azur.svg — Diades
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Provence-Alpes-C%C3%B4te_d%27Azur.svg
+
+FR-94  ·  Corsica
+Flag of Corsica.svg — Patricia.fidi
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Corsica.svg
+
+GB-ENG  ·  England
+Flag of England.svg — Original: traditional Vector: Nicholas Shanks
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_England.svg
+
+GB-NIR  ·  Northern Ireland
+Flag of Northern Ireland (1953–1972).svg — Mamadou
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Northern_Ireland_(1953%E2%80%931972).svg
+
+GB-SCT  ·  Scotland
+Flag of Scotland.svg — none known
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Scotland.svg
+
+GB-WLS  ·  Wales
+Flag of Wales.svg — Unknown Vector graphics by Tobias Jakobs
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Wales.svg
+
+GR-736572  ·  Mount Athos
+Flag of the Greek Orthodox Church.svg — F l a n k e r
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_the_Greek_Orthodox_Church.svg
+
+GR-ESYE14  ·  Thessaly
+Flag of Thessaly.svg — GaelVector
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Thessaly.svg
+
+IE-C  ·  Connacht
+Flag of Connacht.svg — First author Caomhan27
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Connacht.svg
+
+IE-L  ·  Leinster
+Flag of Leinster.svg — Setanta Saki
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Leinster.svg
+
+IE-M  ·  Munster
+Flag of Munster.svg — Caomhan27
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Munster.svg
+
+IE-U  ·  Ulster
+Flag of Ulster.svg — Caomhan27
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Ulster.svg
+
+IT-01  ·  Abruzzo
+Flag of Abruzzo.svg — Booyabazooka
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Abruzzo.svg
+
+IT-03  ·  Calabria
+Flag of Calabria.svg — F l a n k e r / Coat of Arms taken from Image:Coat of arms of Calabria.svg
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Calabria.svg
+
+IT-04  ·  Campania
+Flag of Campania.svg — F l a n k e r
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Campania.svg
+
+IT-05  ·  Emilia-Romagna
+Flag of Emilia-Romagna (de facto).svg — Gambo7
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Emilia-Romagna_(de_facto).svg
+
+IT-07  ·  Lazio
+Flag of Lazio.svg — Flag_of_Lazio.png : User:Sinigagl derivative work: Serenthia
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Lazio.svg
+
+IT-08  ·  Liguria
+Flag of Liguria.svg — F l a n k e r
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Liguria.svg
+
+IT-09  ·  Lombardy
+Flag of Lombardy.svg — Pino Tovaglia, Bob Noorda, Roberto Sambonet and Bruno Munari
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Lombardy.svg
+
+IT-11  ·  Molise
+Flag of Molise.svg — F l a n k e r
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Molise.svg
+
+IT-12  ·  Piedmont
+Flag of Piedmont.svg — Orzetto
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Piedmont.svg
+
+IT-13  ·  Apulia
+Flag of Apulia.svg — Angelus
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Apulia.svg
+
+IT-14  ·  Sardinia
+Flag of Sardinia.svg — Bandiera ufficiale RAS.svg : icnussa / derivative work: Xander89
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Sardinia.svg
+
+IT-15  ·  Sicily
+Flag of Sicily.svg — Angelo Romano
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Sicily.svg
+
+IT-16  ·  Tuscany
+Flag of Tuscany.svg — Angelo Romano
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Tuscany.svg
+
+IT-18  ·  Umbria
+Flag of Umbria.svg — F l a n k e r
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Umbria.svg
+
+IT-19  ·  Aosta Valley
+Flag of Valle d'Aosta.svg — F l a n k e r
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Valle_d%27Aosta.svg
+
+IT-20  ·  Veneto
+Flag of Veneto.svg — Flanker (derivative work)
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Veneto.svg
+
+MX-01  ·  Aguascalientes
+Flag of Aguascalientes.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Aguascalientes.svg
+
+MX-02  ·  Baja California
+Flag of Baja California.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Baja_California.svg
+
+MX-03  ·  Baja California Sur
+Flag of Baja California Sur.svg — Gobierno de Baja California Sur
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Baja_California_Sur.svg
+
+MX-04  ·  Campeche
+Flag of Campeche.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Campeche.svg
+
+MX-05  ·  Chiapas
+Flag of Chiapas.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Chiapas.svg
+
+MX-06  ·  Chihuahua
+Flag of Chihuahua.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Chihuahua.svg
+
+MX-07  ·  Coahuila
+Flag of Coahuila.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Coahuila.svg
+
+MX-08  ·  Colima
+Flag of Colima.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Colima.svg
+
+MX-09  ·  Mexico City
+Flag of Mexico City, Mexico.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Mexico_City,_Mexico.svg
+
+MX-10  ·  Durango
+Flag of Durango.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Durango.svg
+
+MX-11  ·  Guanajuato
+Flag of Guanajuato.svg — © Giggette / Wikimedia Commons · Alexis Rojas, VegaMex Derivative work : Giggette, VegaMex
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Guanajuato.svg
+
+MX-12  ·  Guerrero
+Flag of Guerrero.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Guerrero.svg
+
+MX-13  ·  Hidalgo
+Flag of Hidalgo.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Hidalgo.svg
+
+MX-14  ·  Jalisco
+Flag of Jalisco.svg — Gobierno de Jalisco
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Jalisco.svg
+
+MX-15  ·  México
+Flag of the State of Mexico.svg — Malarz pl
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_the_State_of_Mexico.svg
+
+MX-17  ·  Morelos
+Flag of Morelos.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Morelos.svg
+
+MX-18  ·  Nayarit
+Flag of Nayarit.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Nayarit.svg
+
+MX-20  ·  Oaxaca
+Flag of Oaxaca.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Oaxaca.svg
+
+MX-21  ·  Puebla
+Flag of Puebla.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Puebla.svg
+
+MX-23  ·  Quintana Roo
+Flag of Quintana Roo.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Quintana_Roo.svg
+
+MX-25  ·  Sinaloa
+Flag of Sinaloa.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Sinaloa.svg
+
+MX-26  ·  Sonora
+Flag of Sonora.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Sonora.svg
+
+MX-27  ·  Tabasco
+Flag of Tabasco.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Tabasco.svg
+
+MX-28  ·  Tamaulipas
+Flag of Tamaulipas.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Tamaulipas.svg
+
+MX-29  ·  Tlaxcala
+Flag of Tlaxcala.svg — Javitomad
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Tlaxcala.svg
+
+MX-30  ·  Veracruz
+Flag of Veracruz.svg — Heraldry
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Veracruz.svg
+
+MX-32  ·  Zacatecas
+Flag of Zacatecas.svg — Keepscases
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Zacatecas.svg
+
+NL-01  ·  Drenthe
+Flag of Drenthe.svg — Commons uploads by GeeKaa and HapHaxion
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Drenthe.svg
+
+NL-02  ·  Friesland
+Frisian flag.svg — P.H. Wagemakers and Joh. Koopmans
+Public domain
+https://commons.wikimedia.org/wiki/File:Frisian_flag.svg
+
+NL-03  ·  Gelderland
+Flag of Gelderland.svg — GeeKaa
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Gelderland.svg
+
+NL-04  ·  Groningen
+Flag of Groningen.svg — Jeltz
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Groningen.svg
+
+NL-05  ·  Limburg
+Flag of Limburg (Netherlands).svg — Louis Maris, SVG by User:GeeKaa, and SVG revision bij User:D'Arch
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Limburg_(Netherlands).svg
+
+NL-06  ·  North Brabant
+North Brabant-Flag.svg — GeeKaa
+Public domain
+https://commons.wikimedia.org/wiki/File:North_Brabant-Flag.svg
+
+NL-07  ·  North Holland
+Flag of North Holland.svg — GeeKaa
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_North_Holland.svg
+
+NL-09  ·  Utrecht
+Utrecht (province)-Flag.svg — Commons uploads by GeeKaa and SiBr4
+Public domain
+https://commons.wikimedia.org/wiki/File:Utrecht_(province)-Flag.svg
+
+NL-10  ·  Zeeland
+Flag of Zeeland.svg — T.A.J.W. Schorer
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Zeeland.svg
+
+NL-11  ·  South Holland
+Flag of Zuid-Holland.svg — GeeKaa
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Zuid-Holland.svg
+
+NL-15  ·  Overijssel
+Flag of Overijssel.svg — GeeKaa
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Overijssel.svg
+
+NL-16  ·  Flevoland
+Flag of Flevoland.svg — GeeKaa
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Flevoland.svg
+
+NO-01  ·  Akershus
+Flag of Akershus.svg — Finn Fagerli, vectorization by Gunnar Offel
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Akershus.svg
+
+NO-04  ·  Buskerud
+Flag of Buskerud.svg — Hallvard Trætteberg, vectorization by VulpesVulpes42 ⸻ (Authorship information for the oldest file version:) PNG flag by AlexR.L. (CC-BY-SA 3.0) Coat of arms by SKvalen (PD-Norwegian CoA) SVG flag by SiBr4
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Buskerud.svg
+
+NO-05  ·  Finnmark
+Flag of Finnmark.svg — Hallvard Trætteberg, vectorization by VulpesVulpes42 ⸻ (Authorship information for the oldest file version:) PNG flag by AlexR.L. (CC-BY-SA 3.0) Coat of arms by Fleinn (PD-Norwegian CoA) SVG flag by SiBr4
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Finnmark.svg
+
+NO-08  ·  Møre og Romsdal
+Flag of Møre og Romsdal.svg — PNG flag by AlexR.L. (CC-BY-SA 3.0) Coat of arms by Knowledgeisfree (PD-Norwegian CoA) SVG flag by SiBr4
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_M%C3%B8re_og_Romsdal.svg
+
+NO-09  ·  Nordland
+Flag of Nordland.svg — Uwe Dedering
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Nordland.svg
+
+NO-12  ·  Oslo
+Flag of Oslo.svg — Connormah
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Oslo.svg
+
+NO-13  ·  Østfold
+Flag of Østfold.svg — Hallvard Trætteberg, vectorization by VulpesVulpes42 ⸻ (Authorship information for the oldest file version:) PNG flag by AlexR.L. (CC-BY-SA 3.0) Coat of arms by SKvalen (PD-Norwegian CoA) SVG flag by SiBr4
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_%C3%98stfold.svg
+
+NO-14  ·  Rogaland
+Flag of Rogaland.svg — Hallvard Trætteberg, vectorization by VulpesVulpes42 ⸻ (Authorship information for the oldest file version:) PNG flag by AlexR.L. (CC-BY-SA 3.0) Coat of arms by SKvalen (PD-Norwegian CoA) SVG flag by SiBr4
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Rogaland.svg
+
+NO-17  ·  Telemark
+Flag of Telemark.svg — PNG flag by AlexR.L. (CC-BY-SA 3.0) Coat of arms by SKvalen (PD-Norwegian CoA) SVG flag by SiBr4
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Telemark.svg
+
+NO-18  ·  Troms
+Flag of Troms.svg — PNG flag by AlexR.L. (CC-BY-SA 3.0) Coat of arms by Havarhen (PD-Norwegian CoA) SVG flag by SiBr4
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Troms.svg
+
+NO-20  ·  Vestfold
+Flag of Vestfold.svg — Hallvard Trætteberg, vectorization by VulpesVulpes42 Oldest file version created by Gunnar Offel
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Vestfold.svg
+
+NO-34  ·  Innlandet
+Flag of Innlandet.svg — Unknown author
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Innlandet.svg
+
+NO-42  ·  Agder
+Flag of Agder.svg — TheSecretPower
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Agder.svg
+
+NO-46  ·  Vestland
+Flag of Vestland.svg — Unknown author
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Vestland.svg
+
+PL-83  ·  Silesia
+Flag of Silesia.svg — Andrew J.Kurbiko
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Silesia.svg
+
+PT-03  ·  Beja
+Flag of Beja.svg — 117-M-I-K-E
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Beja.svg
+
+PT-05  ·  Bragança
+Flag of Bragança.svg — GaelVector
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Bragan%C3%A7a.svg
+
+PT-06  ·  Castelo Branco
+Flag of Castelo Branco.svg — GaelVector
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Castelo_Branco.svg
+
+PT-07  ·  Coimbra
+Flag of Coimbra.svg — GumballNine1Nine
+CC0  https://creativecommons.org/publicdomain/zero/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Coimbra.svg
+
+PT-10  ·  Madeira
+Flag of Madeira.svg — Original: Brian Boru Vector: Nuno Tavares
+CC BY-SA 1.0  https://creativecommons.org/licenses/by-sa/1.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg
+
+PT-14  ·  Lisbon
+Flag of Lisbon.svg — Sérgio Horta, a partir de orginal de Ornellas e outros vetorização de GumSkyloard
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Lisbon.svg
+
+PT-17  ·  Porto
+Flag of Porto.svg — Crest_of_Porto.png : Brgesto derivative work: Brgesto
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Porto.svg
+
+PT-23  ·  Azores
+Flag of the Azores.svg — Tonyjeff
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg
+
+SE-05  ·  Gotland
+Flag of Gotland.svg — AxG, Ricordisamoa and Wikimedia Commons contributors
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Gotland.svg
+
+SE-08  ·  Jönköping
+Flag of Jönköping.svg — Burjkh
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_J%C3%B6nk%C3%B6ping.svg
+
+SE-09  ·  Kalmar
+Flag of Kalmar.svg — Vladimir A. Sagerlund (emblazonment) GeMet (revectorization)
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Flag_of_Kalmar.svg
+
+SE-26  ·  Stockholm
+Flag of Stockholm.svg — © Koyos · Alex Great
+CC BY-SA 2.5  https://creativecommons.org/licenses/by-sa/2.5/
+https://commons.wikimedia.org/wiki/File:Flag_of_Stockholm.svg
+
+SE-27  ·  Skåne
+Flag of Skåne.svg — Jon Harald Søby
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Sk%C3%A5ne.svg
+
+US-AK  ·  Alaska
+Flag of Alaska.svg — Benny Benson
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Alaska.svg
+
+US-AL  ·  Alabama
+Flag of Alabama.svg — Steve Hall
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Alabama.svg
+
+US-AR  ·  Arkansas
+Flag of Arkansas.svg — Commons uploads by Dbenbenn and HoosierMan1816
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Arkansas.svg
+
+US-AZ  ·  Arizona
+Flag of Arizona.svg — Original: Unknown author Vector: Madden
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Arizona.svg
+
+US-CA  ·  California
+Flag of California.svg — Original: Donald Graeme Kelley Vectorization: Devin Cook
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_California.svg
+
+US-CO  ·  Colorado
+Flag of Colorado.svg — Original: Andrew Carlyle Carson Vector: Fleminra
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Colorado.svg
+
+US-CT  ·  Connecticut
+Flag of Connecticut.svg — Jean-Pierre Demailly, xrmap authors, Commons users (SVG)
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Connecticut.svg
+
+US-DC  ·  District of Columbia
+Flag of Washington, D.C.svg — (of code) cs:User:-xfi-
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Washington,_D.C.svg
+
+US-DE  ·  Delaware
+Flag of Delaware.svg — xrmap flag collection
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Delaware.svg
+
+US-FL  ·  Florida
+Flag of Florida.svg — Template:Brendon Tiana
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Florida.svg
+
+US-GA  ·  Georgia
+Flag of the State of Georgia.svg — xrmap · Commons uploads by Denelson83 and HoosierMan1816
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_the_State_of_Georgia.svg
+
+US-HI  ·  Hawaii
+Flag of Hawaii.svg — Dbenbenn
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg
+
+US-IA  ·  Iowa
+Flag of Iowa.svg — xrmap · Commons uploads by Denelson83 and Simtropolitan
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Iowa.svg
+
+US-ID  ·  Idaho
+Flag of Idaho.svg — Paul B. Evans, based on a work by the Adjutant General of Idaho and Emma Edwards Green
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Idaho.svg
+
+US-IL  ·  Illinois
+Flag of Illinois.svg — Denelson83
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Illinois.svg
+
+US-IN  ·  Indiana
+Flag of Indiana.svg — The Indiana state flag was designed by Paul Hadley in 1917. This SVG file was made by Zscout370 with some modifications by HoosierMan1816.
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Indiana.svg
+
+US-KS  ·  Kansas
+Flag of Kansas.svg — Xrmap
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Kansas.svg
+
+US-KY  ·  Kentucky
+Flag of Kentucky.svg — Commonwealth of Kentucky
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Kentucky.svg
+
+US-LA  ·  Louisiana
+Flag of Louisiana.svg — Curtis Vann, Jr.
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Louisiana.svg
+
+US-MA  ·  Massachusetts
+Flag of Massachusetts.svg — State of Massachusetts
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Massachusetts.svg
+
+US-MD  ·  Maryland
+Flag of Maryland.svg — Michael Wheeler
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg
+
+US-ME  ·  Maine
+Flag of Maine.svg — xrmap · Commons uploads by Denelson83 and John emil hernandez
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Maine.svg
+
+US-MI  ·  Michigan
+Flag of Michigan.svg — xrmap · Commons uploads by Denelson83 and HueSurname
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Michigan.svg
+
+US-MN  ·  Minnesota
+Flag of Minnesota.svg — Original: Minnesota State Emblems Redesign Commission Vector: Jamie Eilat, Undertiago
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Minnesota.svg
+
+US-MO  ·  Missouri
+Flag of Missouri.svg — Marie Watkins Oliver
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Missouri.svg
+
+US-MS  ·  Mississippi
+Flag of Mississippi.svg — Rocky Vaughn, Sue Anna Joe, Dominique Pugh, Clay Moss, Kara Giles, Micah Whitson and the Mississippi Department of Archives and History
+Copyrighted free use  https://www.mdah.ms.gov/msflag
+https://commons.wikimedia.org/wiki/File:Flag_of_Mississippi.svg
+
+US-MT  ·  Montana
+Flag of Montana.svg — N.a
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Montana.svg
+
+US-NC  ·  North Carolina
+Flag of North Carolina.svg — Commons uploads by Dbenbenn and HoosierMan1816
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_North_Carolina.svg
+
+US-ND  ·  North Dakota
+Flag of North Dakota.svg — Unknown author
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_North_Dakota.svg
+
+US-NE  ·  Nebraska
+Flag of Nebraska.svg — Unknown author
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Nebraska.svg
+
+US-NH  ·  New Hampshire
+Flag of New Hampshire.svg — Xrmap flag collection
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_New_Hampshire.svg
+
+US-NJ  ·  New Jersey
+Flag of New Jersey.svg — author of xrmap, with modifications by Denelson83 and ChrisRuvolo
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_New_Jersey.svg
+
+US-NM  ·  New Mexico
+Flag of New Mexico.svg — Commons uploads by Nightstallion and Colohisto
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_New_Mexico.svg
+
+US-NV  ·  Nevada
+Flag of Nevada.svg — Caleb Moore
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Nevada.svg
+
+US-NY  ·  New York
+Flag of New York.svg — State of New York
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_New_York.svg
+
+US-OH  ·  Ohio
+Flag of Ohio.svg — John Eisenmann
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Ohio.svg
+
+US-OK  ·  Oklahoma
+Flag of Oklahoma.svg — xrmap
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Oklahoma.svg
+
+US-OR  ·  Oregon
+Flag of Oregon.svg — User:Denelson83
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Oregon.svg
+
+US-PA  ·  Pennsylvania
+Flag of Pennsylvania.svg — Simtropolitan, Jean-Pierre Demailly (old version)
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Pennsylvania.svg
+
+US-RI  ·  Rhode Island
+Flag of Rhode Island.svg — Xrmap flag collection 2.7
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Rhode_Island.svg
+
+US-SC  ·  South Carolina
+Flag of South Carolina.svg — Design by South Carolina General Assembly, SVG by Steve Hall
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_South_Carolina.svg
+
+US-SD  ·  South Dakota
+Flag of South Dakota.svg — xrmap
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_South_Dakota.svg
+
+US-TN  ·  Tennessee
+Flag of Tennessee.svg — -xfi-
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Tennessee.svg
+
+US-TX  ·  Texas
+Flag of Texas.svg — Paul B. Joiner
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg
+
+US-UT  ·  Utah
+Flag of Utah.svg — The State of Utah
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg
+
+US-VA  ·  Virginia
+Flag of Virginia.svg — LadyofHats with additional editing by 痛 and Patrickneil / Charles Keck
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Virginia.svg
+
+US-VT  ·  Vermont
+Flag of Vermont.svg — User:Simtropolitan Original by User:Denelson83
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Vermont.svg
+
+US-WA  ·  Washington
+Flag of Washington.svg — WA Secretary of State
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Washington.svg
+
+US-WI  ·  Wisconsin
+Flag of Wisconsin.svg — xrmap · Commons uploads by Denelson83 and John emil hernandez
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Wisconsin.svg
+
+US-WV  ·  West Virginia
+Flag of West Virginia.svg — Militaryace, Denelson83
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_West_Virginia.svg
+
+US-WY  ·  Wyoming
+Flag of Wyoming.svg — User:Dbenbenn
+Public domain
+https://commons.wikimedia.org/wiki/File:Flag_of_Wyoming.svg
+
+Software licenses
+
+SunCalc by Vladimir Agafonkin • BSD 2-Clause
+https://github.com/mourner/suncalc
+Mapsake adapts the solar and lunar calculations for offline use in Swift.
+
+NFCPassportReader by Andy Qua and contributors • MIT
+https://github.com/AndyQ/NFCPassportReader
+
+ZIPFoundation 0.9.20 by Thomas Zoechling • MIT
+https://github.com/weichsel/ZIPFoundation
+
+OpenSSL and OpenSSL-Package • Apache License 2.0
+https://github.com/openssl/openssl
+https://github.com/krzyzanowskim/OpenSSL-Package
+OpenSSL is developed by the OpenSSL Project Authors. The Swift package is maintained by Marcin Krzyżanowski.
+
+Duo simulator tooling by Artem Novichkov • MIT
+The simulator tooling is for development only. Its license is included in ci/duo-simulator/LICENSE.
+
+flag-icons
+
+The MIT License (MIT)
+
+Copyright (c) 2013 Panayiotis Lipiridis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+SunCalc
+
+Copyright (c) 2014, Vladimir Agafonkin
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are
+permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice, this list of
+      conditions and the following disclaimer.
+
+   2. Redistributions in binary form must reproduce the above copyright notice, this list
+      of conditions and the following disclaimer in the documentation and/or other materials
+      provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+NFCPassportReader
+
+MIT License
+
+Copyright (c) 2019 Andy Qua
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ZIPFoundation
+
+MIT License
+
+Copyright (c) 2017-2025 Thomas Zoechling (https://www.peakstep.com)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+OpenSSL and OpenSSL-Package
+
+Apache License
+                           Version 2.0, January 2004
+                        https://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS

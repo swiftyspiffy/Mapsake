@@ -1,0 +1,1004 @@
+{
+  "schema": 2,
+  "rules": [
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "trips.planVisits@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "trips.planLifecycle@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "trips.planProjection@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "trips.planCosts@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "trips.waypointPlace@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "stamps.bulkPlan@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "destinations.remember@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "metrics.countries@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "metrics.goal@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "metrics.ratings@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "ratings.queue@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "ratings.settingsImpact@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "import.outcome@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "editing.draftCapture@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "goals.progress@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "import.gpx@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "import.gpxDocument@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "routes.gpxProjection@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "import.countryPreview@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "tools.flightMapStable@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "tools.flightTimeZones@small"},
+    {
+      "suite": "logic",
+      "kind": "sim",
+      "tiers": ["medium"],
+      "minimumScenarios": 122
+    },
+    {
+      "suite": "logic",
+      "kind": "sim",
+      "tiers": ["medium", "small"],
+      "minimumScenarios": 174
+    },
+    {
+      "suite": "logic",
+      "kind": "sim",
+      "tiers": ["medium", "small", "stress"],
+      "minimumScenarios": 236
+    }
+  ],
+  "requiredPatterns": [
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "recordAssistant.validate@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "movement.dashboard@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "movement.dashboard@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "movement.dashboard@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "movement.timeline@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "movement.timeline@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "movement.timeline@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "datamap.coverage100k@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "trips.persist@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "trips.unresolved@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "trips.coverThumbnail@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "storage.mapResourceDecode.*@medium", "minimumMatches": 5},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "storage.legacySweep@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "storage.legacySweep@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "storage.legacySweep@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "storage.detailed@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "storage.detailed@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "storage.detailed@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "storage.scratchPlan@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "storage.scratchPlan@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "storage.scratchPlan@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "places.countryInventory@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "places.countryInventory@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "places.countryInventory@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "places.countryInventoryCounting@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "places.countryInventoryCounting@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "places.countryInventoryCounting@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "photos.identifierMappingDenied100k@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "import.cancellationLease100k@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "platform.overlappingPhotoCounts100k@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "configuration.legacySearchComparison@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "platform.overlappingPhotoCounts44k@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "diagnostics.threadSampling@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "constellation.activity@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "platform.phoneTrips@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "platform.phoneTrips@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "platform.phoneTrips@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "photos.accessRecovery@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "photos.accessRecovery@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "photos.accessRecovery@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "atlas.timeZoneSeasonHighlight@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "storage.diagnostics@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "storage.diagnostics@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "storage.diagnostics@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "passport.presentationCold@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "passport.presentationCold@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "passport.presentationCold@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "passport.presentationWarm@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "passport.presentationWarm@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "passport.presentationWarm@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "diagnostics.shakeFocus@small"},
+    {"suite": "logic", "kind": "sim", "pattern": "atlas.timeZoneHighlight@small"},
+    {"suite": "logic", "kind": "sim", "pattern": "export.rawArchiveCleanup@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "atlas.favoriteClocks@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "atlas.favoriteClocks@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "atlas.favoriteClocks@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "share.qrCold@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "share.qrWarm@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "configuration.resolveWinners@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "configuration.resolveWinners@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "configuration.resolveWinners@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "places.savedTripVisits@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "places.savedTripVisits@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "places.savedTripVisits@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "settings.restoreReview@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "settings.restoreReview@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "settings.restoreReview@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "atlas.boundaryFlags.draw@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "atlas.boundaryFlags.draw@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "atlas.boundaryFlags.draw@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "datamap.presentationWarm@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "datamap.presentationWarm@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "datamap.presentationWarm@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "diagnostics.dateFormatting@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "diagnostics.dateFormatting@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "diagnostics.dateFormatting@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "diagnostics.logBuffer@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "achievements.warmRevisits@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "achievements.warmRevisits@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "achievements.warmRevisits@stress"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "passport.previewWarmRevisits@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "atlas.photoProjectionIdentity@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "atlas.photoProjectionIdentity@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "atlas.photoProjectionIdentity@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "atlas.exclusionAcknowledgement@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "atlas.exclusionAcknowledgement@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "atlas.exclusionAcknowledgement@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "small", "pattern": "atlas.exclusionAcknowledgementEncoding@small"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "atlas.exclusionAcknowledgementEncoding@medium"},
+    {"suite": "logic", "kind": "*", "whenTier": "stress", "pattern": "atlas.exclusionAcknowledgementEncoding@stress"},
+    {"suite": "logic", "kind": "*", "whenTier": "medium", "pattern": "atlas.photoProjectionRequests@medium"},
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "platform.savedTripsProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "sim",
+      "whenTier": "medium",
+      "pattern": "constellation.snapshot@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "sim",
+      "whenTier": "stress",
+      "pattern": "storage.measureShared@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "sim",
+      "whenTier": "medium",
+      "pattern": "platform.photoCounts44k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "sim",
+      "whenTier": "stress",
+      "pattern": "parks.detailPhotos@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.photoJourneyWindowCache10k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.automaticTripAssembly15k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "worldClock.referenceProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "trips.portableCoverRecoveryPlan@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "photoRoutes.tripProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "qualityOfLife.provenance@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "qualityOfLife.searchIndex@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "qualityOfLife.globalSearch@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "qualityOfLife.bulkPreview@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "settings.navigationLookup@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "qualityOfLife.provenance@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "qualityOfLife.searchIndex@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "qualityOfLife.globalSearch@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "qualityOfLife.bulkPreview@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "qualityOfLife.dataHealth@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "settings.navigationLookup@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "remoteMCP.projectEncrypt@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "remoteMCP.projectEncrypt@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "remoteMCP.projectEncrypt@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "memories.notificationFormatting@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "memories.notificationFormatting@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "memories.notificationFormatting@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "friends.timelineProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "localization.resourceLookup@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "localization.queryParse@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "record.exactVisitProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "record.exactVisitProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "record.exactVisitProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "record.sample1119VisitWindows@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "record.sample1119VisitWindows@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "record.sample1119VisitWindows@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "trips.sample1119Projection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "trips.sample1119Projection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "trips.sample1119Projection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "trips.sample1119PhotoProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "trips.sample1119PhotoProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "trips.sample1119PhotoProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "dataIntegrity.noOpReload@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "dataIntegrity.snapshot@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "dataIntegrity.visitInstanceSelection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "security.pinVerify@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "security.lockPolicy@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "passport.vaultRoundTrip@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "passport.eraProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "parks.boundaryProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "friends.parksCompare@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "dataEvolution.backupMergePlan@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "dataEvolution.legacyBackupDecode@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "draw.areaResolve@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "timeline.allPlaceLevels@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "timeline.savedPhotoEnrichment@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "atlas.countryTravelFacts@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "atlas.countrySolar@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "worldClock.build@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "worldClock.timeZoneMap@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "worldClock.geometryProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "widget.travelClockProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "widget.selectedClockSnapshot@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "platform.snapshotProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "widget.travelClockSolar@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "atlas.timeZone.userProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "atlas.timeZone.allCities@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "atlas.timeZone.mapProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "manualOnly.featureMatrix@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "manualOnly.travelGames@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "widget.customizationProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "widget.nextDestinationProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "atlas.featuredDestinations@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "timeline.tripSidecarCoalesce@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "dataEvolution.legacyPlaceResolution@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "dataIntegrity.noOpReload@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "gazetteer.capitalPassengerGateways@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "dataIntegrity.snapshot@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "dataIntegrity.visitInstanceSelection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "dataEvolution.backupMergePlan@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "dataEvolution.legacyBackupDecode@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "draw.routeResolve@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "import.been.parse@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "timeline.allPlaceLevels@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "timeline.savedPhotoEnrichment@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "worldClock.build@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "worldClock.timeZoneMap@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "widget.travelClockProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "widget.selectedClockSnapshot@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "platform.snapshotProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "atlas.timeZone.userProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "atlas.timeZone.allCities@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "atlas.timeZone.mapProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "manualOnly.featureMatrix@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "manualOnly.travelGames@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "widget.customizationProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "widget.nextDestinationProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "atlas.featuredDestinations@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "timeline.tripSidecarCoalesce@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "dataIntegrity.noOpReload@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "dataIntegrity.snapshot@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "dataIntegrity.visitInstanceSelection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "dataEvolution.backupMergePlan@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "dataEvolution.legacyBackupDecode@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "draw.routeResolve@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "timeline.allPlaceLevels@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "timeline.savedPhotoEnrichment@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "worldClock.build@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "worldClock.timeZoneMap@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "widget.travelClockProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "widget.selectedClockSnapshot@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "platform.snapshotProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "atlas.timeZone.userProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "atlas.timeZone.allCities@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "atlas.timeZone.mapProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "manualOnly.featureMatrix@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "manualOnly.travelGames@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "widget.customizationProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "widget.nextDestinationProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "atlas.featuredDestinations@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "timeline.tripSidecarCoalesce@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "tools.flightDistanceProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "tools.mapRadiusProjection@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "dataHealth.sourceSafeDuplicateClassification@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "atlas.liveLocationPolicy@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "import.liveActivityProjection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "import.photoRescanActivity@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "watch.tripPhotoCounts@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "stress",
+      "pattern": "store.openBackgroundProtection@stress"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "atlas.photoBubbles@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "atlas.flagPopulation@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "parks.photoProjection@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "memories.travelCalendar@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "memories.elevationSpeed@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "countryCount.itemized@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "small",
+      "pattern": "pdf.travelReport@small"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "diagnostics.performanceSnapshotPackage@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.photoBubbleViewport44k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.photoRoute12k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.photoRouteLongTrip12k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.photoRouteDisplayPreparation12k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.atlasPressureDecisions44k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.photoExclusionCoverage44k@medium"
+    },
+    {
+      "suite": "logic",
+      "kind": "*",
+      "whenTier": "medium",
+      "pattern": "performance.photoUpgradeNoop10k@medium"
+    },
+    {"suite": "logic", "kind": "sim", "whenTier": "small", "pattern": "movement.exploreProjection@small"},
+    {"suite": "logic", "kind": "sim", "whenTier": "medium", "pattern": "movement.exploreProjection@medium"},
+    {"suite": "logic", "kind": "sim", "whenTier": "stress", "pattern": "movement.exploreProjection@stress"}
+  ]
+}

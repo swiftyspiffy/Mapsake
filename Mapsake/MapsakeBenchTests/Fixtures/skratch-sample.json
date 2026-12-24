@@ -1,0 +1,53 @@
+{
+  "name": "Bench Traveler",
+  "visited": {
+    "territory": [
+      "FRA",
+      "DEU",
+      "ESP",
+      "PRT",
+      "ITA",
+      "CHE",
+      "AUT",
+      "POL",
+      "CZE",
+      "GBR",
+      "USA",
+      "CAN",
+      "MEX",
+      "BRA",
+      "ARG",
+      "JPN",
+      "KOR",
+      "CHN",
+      "THA",
+      "VNM",
+      "IND",
+      "ZZZ"
+    ]
+  },
+  "wantTo": {
+    "territory": [
+      "ISL",
+      "NOR",
+      "SWE",
+      "FIN",
+      "NLD",
+      "KEN",
+      "ZAF",
+      "EGY",
+      "TUR",
+      "GRC"
+    ]
+  },
+  "wil": {
+    "territory": [
+      "LTU",
+      "BLR",
+      "MNE",
+      "BIH",
+      "MDA",
+      "UKR"
+    ]
+  }
+}

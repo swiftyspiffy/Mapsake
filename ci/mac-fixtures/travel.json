@@ -1,0 +1,40 @@
+{
+  "app": "visited.lived.next",
+  "schemaVersion": 6,
+  "exportedAt": "2026-10-12T12:00:00Z",
+  "profileName": "This name must not replace the saved profile",
+  "marks": [
+    {
+      "id": "B82C28C6-4C68-45B1-8BE1-EE08C24E7D80",
+      "status": "visited",
+      "kind": "country",
+      "gazetteerID": "MC",
+      "name": "Monaco",
+      "countryISO2": "MC",
+      "latitude": 43.7384,
+      "longitude": 7.4246,
+      "startDate": "2024-01-02T12:00:00Z",
+      "endDate": "2024-01-05T12:00:00Z",
+      "note": "Synthetic native Mac import fixture, not personal travel.",
+      "source": "imported",
+      "createdAt": "2024-01-02T12:00:00Z",
+      "updatedAt": "2024-01-05T12:00:00Z"
+    },
+    {
+      "id": "29045AC3-D9B1-4EB0-98B6-1A0AB2E44A91",
+      "status": "visited",
+      "kind": "country",
+      "gazetteerID": "SG",
+      "name": "Singapore",
+      "countryISO2": "SG",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "startDate": "2024-01-02T12:00:00Z",
+      "endDate": "2024-01-05T12:00:00Z",
+      "note": "Synthetic native Mac import fixture, not personal travel.",
+      "source": "imported",
+      "createdAt": "2024-01-02T12:00:00Z",
+      "updatedAt": "2024-01-05T12:00:00Z"
+    }
+  ]
+}
