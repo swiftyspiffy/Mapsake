@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/es">Sitio web</a> · <a href="PRIVACY.md">Privacidad</a> · <a href="CONTRIBUTING.md">Contribuir</a> · <a href="SECURITY.md">Seguridad</a>
 </p>
 
-<p align="center"><em>Viajes de ejemplo en Mapsake 1.21. Selecciona una captura para ampliarla.</em></p>
+<p align="center"><em>Viajes de ejemplo en Mapsake 1.23.1. Selecciona una captura para ampliarla.</em></p>
 
 ## Funciones
 

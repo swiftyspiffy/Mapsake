@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/ru">Сайт</a> · <a href="PRIVACY.md">Конфиденциальность</a> · <a href="CONTRIBUTING.md">Участие</a> · <a href="SECURITY.md">Безопасность</a>
 </p>
 
-<p align="center"><em>Примеры поездок в Mapsake 1.21. Нажмите на снимок, чтобы увеличить его.</em></p>
+<p align="center"><em>Примеры поездок в Mapsake 1.23.1. Нажмите на снимок, чтобы увеличить его.</em></p>
 
 ## Возможности
 

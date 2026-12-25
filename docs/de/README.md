@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/de">Website</a> · <a href="PRIVACY.md">Datenschutz</a> · <a href="CONTRIBUTING.md">Mitwirken</a> · <a href="SECURITY.md">Sicherheit</a>
 </p>
 
-<p align="center"><em>Beispielreisen in Mapsake 1.21. Wähle ein Bild zum Vergrößern aus.</em></p>
+<p align="center"><em>Beispielreisen in Mapsake 1.23.1. Wähle ein Bild zum Vergrößern aus.</em></p>
 
 ## Funktionen
 

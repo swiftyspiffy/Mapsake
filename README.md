@@ -42,7 +42,7 @@
   <a href="https://mapsake.app">Website</a> · <a href="PRIVACY.md">Privacy</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="SECURITY.md">Security</a>
 </p>
 
-<p align="center"><em>Sample trips in Mapsake 1.21. Select a screenshot to enlarge it.</em></p>
+<p align="center"><em>Sample trips in Mapsake 1.23.1. Select a screenshot to enlarge it.</em></p>
 
 ## Features
 

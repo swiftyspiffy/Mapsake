@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/ja">公式サイト</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="CONTRIBUTING.md">開発への参加</a> · <a href="SECURITY.md">セキュリティ</a>
 </p>
 
-<p align="center"><em>Mapsake 1.21 のサンプル旅行。画像を選ぶと拡大できます。</em></p>
+<p align="center"><em>Mapsake 1.23.1 のサンプル旅行。画像を選ぶと拡大できます。</em></p>
 
 ## 主な機能
 

@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/bg">Уебсайт</a> · <a href="PRIVACY.md">Поверителност</a> · <a href="CONTRIBUTING.md">Принос</a> · <a href="SECURITY.md">Сигурност</a>
 </p>
 
-<p align="center"><em>Примерни пътувания в Mapsake 1.21. Избери изображение, за да го увеличиш.</em></p>
+<p align="center"><em>Примерни пътувания в Mapsake 1.23.1. Избери изображение, за да го увеличиш.</em></p>
 
 ## Възможности
 

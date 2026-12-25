@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/uk">Сайт</a> · <a href="PRIVACY.md">Конфіденційність</a> · <a href="CONTRIBUTING.md">Участь</a> · <a href="SECURITY.md">Безпека</a>
 </p>
 
-<p align="center"><em>Приклади подорожей у Mapsake 1.21. Виберіть знімок, щоб збільшити його.</em></p>
+<p align="center"><em>Приклади подорожей у Mapsake 1.23.1. Виберіть знімок, щоб збільшити його.</em></p>
 
 ## Можливості
 

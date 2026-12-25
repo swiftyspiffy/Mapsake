@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/fr">Site web</a> · <a href="PRIVACY.md">Confidentialité</a> · <a href="CONTRIBUTING.md">Contribuer</a> · <a href="SECURITY.md">Sécurité</a>
 </p>
 
-<p align="center"><em>Voyages fictifs dans Mapsake 1.21. Sélectionnez une capture pour l’agrandir.</em></p>
+<p align="center"><em>Voyages fictifs dans Mapsake 1.23.1. Sélectionnez une capture pour l’agrandir.</em></p>
 
 ## Fonctionnalités
 

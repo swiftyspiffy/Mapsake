@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/ko">웹사이트</a> · <a href="PRIVACY.md">개인정보 보호</a> · <a href="CONTRIBUTING.md">기여하기</a> · <a href="SECURITY.md">보안</a>
 </p>
 
-<p align="center"><em>Mapsake 1.21의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
+<p align="center"><em>Mapsake 1.23.1의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
 
 ## 주요 기능
 

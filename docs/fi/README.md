@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/fi">Verkkosivusto</a> · <a href="PRIVACY.md">Tietosuoja</a> · <a href="CONTRIBUTING.md">Osallistuminen</a> · <a href="SECURITY.md">Tietoturva</a>
 </p>
 
-<p align="center"><em>Esimerkkimatkoja Mapsaken versiossa 1.21. Suurenna kuva valitsemalla se.</em></p>
+<p align="center"><em>Esimerkkimatkoja Mapsaken versiossa 1.23.1. Suurenna kuva valitsemalla se.</em></p>
 
 ## Ominaisuudet
 

@@ -42,7 +42,7 @@
   <a href="https://mapsake.app/zh-hans">网站</a> · <a href="PRIVACY.md">隐私</a> · <a href="CONTRIBUTING.md">参与贡献</a> · <a href="SECURITY.md">安全</a>
 </p>
 
-<p align="center"><em>Mapsake 1.21 中的示例行程。选择截图可查看大图。</em></p>
+<p align="center"><em>Mapsake 1.23.1 中的示例行程。选择截图可查看大图。</em></p>
 
 ## 主要功能
 
