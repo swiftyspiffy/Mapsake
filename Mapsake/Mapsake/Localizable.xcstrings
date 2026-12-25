@@ -487921,6 +487921,234 @@
           }
         }
       }
+    },
+    "Change of plans": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Промяна в плановете"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planänderung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio de planes"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suunnitelmat muuttuvat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changement de programme"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambio di programma"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "予定の変更"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계획 변경"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mudança de planos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменение планов"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зміна планів"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计划有变"
+          }
+        }
+      }
+    },
+    "Reschedule a trip": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Промяна на датите на пътуване"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reise verschieben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar las fechas de un viaje"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä matkaa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Décaler un voyage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta un viaggio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行の日程を変更"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여행 일정 변경"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remarcar uma viagem"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перенос поездки"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перенесення подорожі"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调整旅行日期"
+          }
+        }
+      }
+    },
+    "When you move an upcoming trip, dates set by the planner update in Next and Travel History. Completed visits and dates you edited stay the same.": {
+      "localizations": {
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когато преместите предстоящо пътуване, датите, зададени от планировчика, се актуализират в „Предстои“ и „История на пътуванията“. Завършените посещения и редактираните от вас дати остават без промяна."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du eine bevorstehende Reise verschiebst, werden die vom Reiseplaner festgelegten Daten unter „Nächste“ und im Reiseverlauf aktualisiert. Abgeschlossene Besuche und von dir bearbeitete Daten bleiben unverändert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando cambias las fechas de un viaje próximo, las fechas que fijó el planificador se actualizan en «Próximo» y en el historial de viajes. Las visitas realizadas y las fechas que editaste se mantienen."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kun siirrät tulevaa matkaa, matkasuunnittelijan asettamat päivämäärät päivittyvät Seuraavaksi-näkymässä ja matkahistoriassa. Toteutuneet käynnit ja itse muokkaamasi päivämäärät säilyvät ennallaan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand tu décales un voyage à venir, les dates fixées par le planificateur se mettent à jour dans « Prochain » et dans l’historique des voyages. Les visites effectuées et les dates que tu as modifiées restent inchangées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando sposti un viaggio in programma, le date impostate dal pianificatore si aggiornano in «Prossimo» e nella cronologia dei viaggi. Le visite già effettuate e le date che hai modificato restano invariate."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これからの旅行の日程を変更すると、旅行プランで設定した日付が「次」と「旅行履歴」に反映されます。完了した訪問や自分で編集した日付は変わりません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예정된 여행 일정을 변경하면 플래너가 설정한 날짜가 ‘다음’과 ‘여행 기록’에 반영됩니다. 이미 완료한 방문과 직접 수정한 날짜는 그대로 유지됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ao remarcar uma viagem futura, as datas definidas pelo planejador são atualizadas em Próximo e no Histórico de viagens. As visitas concluídas e as datas que você editou permanecem iguais."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При переносе предстоящей поездки даты, заданные планировщиком, обновляются в разделах «Далее» и «История поездок». Завершённые посещения и даты, которые вы изменили вручную, остаются прежними."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коли ви переносите майбутню подорож, дати, задані планувальником, оновлюються в розділах «Далі» та «Історія подорожей». Завершені відвідування й дати, які ви змінили вручну, залишаються без змін."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更改即将出发的行程时，规划器设定的日期会在“下一步”和“旅行历史”中同步更新。已完成的到访记录和你手动修改过的日期保持不变。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

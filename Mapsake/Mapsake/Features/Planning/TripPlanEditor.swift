@@ -162,23 +162,21 @@ struct TripPlanEditor: View {
     private func save() {
         guard recovery.canSave, savedMessage == nil else { return }
         do {
-            try TripPlanStore.save(plan, container: context.container, expected: revision)
+            let outcome = try TripPlanLifecycle.save(plan, expected: revision, marks: marks, container: context.container)
             recovery.complete()
-        } catch { Log.app.error("Itinerary save failed: \(error.localizedDescription)"); self.error = error.localizedDescription; return }
-        // The plan is already saved. A failed Next update is retried by the next save or by the
-        // plan's "Add destinations to Next" action, so it never blocks closing the editor.
-        if plan.showsInNext == true, !plan.hasEnded() {
-            do {
-                switch try TripPlanLifecycle.addToNextAfterSave(plan, marks: marks) {
-                case .added(let count)?:
-                    savedMessage = String(localized: "Destinations added to Next: \(count)")
-                case .unchanged? where reportsUnchangedNext:
-                    savedMessage = String(localized: "No new destinations were added. This plan's places are already in Next or were visited on this trip.")
-                case .nothingLinked?:
-                    savedMessage = String(localized: "None of this plan's stops are linked to a place, so nothing was added to Next. To link a stop, edit it and choose a place from the search results.")
-                default: break
-                }
-            } catch { Log.app.error("Saved itinerary, but its destinations could not be added to Next: \(error.localizedDescription, privacy: .public)") }
+            switch outcome {
+            case .added(let count)?:
+                savedMessage = String(localized: "Destinations added to Next: \(count)")
+            case .unchanged? where reportsUnchangedNext:
+                savedMessage = String(localized: "No new destinations were added. This plan's places are already in Next or were visited on this trip.")
+            case .nothingLinked?:
+                savedMessage = String(localized: "None of this plan's stops are linked to a place, so nothing was added to Next. To link a stop, edit it and choose a place from the search results.")
+            default: break
+            }
+        } catch {
+            Log.app.error("Itinerary save failed: \(error.localizedDescription)")
+            self.error = error.localizedDescription
+            return
         }
         if savedMessage == nil { dismiss() } else { Log.app.info("Saved itinerary and reported its Next result") }
     }

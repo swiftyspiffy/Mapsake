@@ -389,7 +389,28 @@ final class TravelChangeHistoryStore {
         if let change = entry.personalization {
             try TravelPersonalization.write(
                 change.before, key: change.key, container: context.container,
-                expected: change.after, recordHistory: false)
+                expected: change.after, recordHistory: false
+            ) { transaction in
+                // A reschedule edits existing Next rows in the same save as the itinerary.
+                // Refuse the whole undo if any of them has since changed or been completed.
+                guard !entry.after.isEmpty else { return }
+                let ids = entry.after.map(\.id)
+                let rows = try transaction.fetch(FetchDescriptor<PlaceMark>(
+                    predicate: #Predicate { ids.contains($0.id) }))
+                let byID = Dictionary(grouping: rows, by: \.id)
+                guard entry.before.map(\.id) == ids, Set(ids).count == ids.count else {
+                    throw BulkPlaceEdit.PlanError.changedSinceReview
+                }
+                for (before, after) in zip(entry.before, entry.after) {
+                    guard let matches = byID[after.id], matches.count == 1, let mark = matches.first,
+                          mark.status == .next, BackupService.MarkDTO(mark).isStorageEquivalent(to: after)
+                    else { throw BulkPlaceEdit.PlanError.changedSinceReview }
+                    BulkPlaceEdit.apply(before, to: mark)
+                }
+                #if !os(tvOS) && !APPCLIP
+                RemoteAIProvenance.record(before: entry.after, after: rows, contribution: nil, context: transaction)
+                #endif
+            }
             entries.removeAll { $0.id == entry.id }
             if recentEntry?.id == entry.id { recentEntry = nil }
             persist()

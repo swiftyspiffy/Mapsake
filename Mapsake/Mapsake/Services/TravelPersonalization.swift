@@ -211,7 +211,8 @@ enum TravelPersonalization {
 
     static func write(
         _ payload: Data?, key: String, container: ModelContainer,
-        expected: PersonalizationRevision? = nil, recordHistory: Bool = true, historyTitle: String? = nil
+        expected: PersonalizationRevision? = nil, recordHistory: Bool = true, historyTitle: String? = nil,
+        beforeSave: ((ModelContext) throws -> Void)? = nil
     ) throws {
         let context = ModelContext(container)
         let records = try context.fetch(FetchDescriptor<SyncedConfigurationRecord>(predicate: #Predicate { $0.key == key }))
@@ -227,6 +228,7 @@ enum TravelPersonalization {
         record.payload = payload
         record.isDeleted = false
         record.updatedAt = max(.now, (previous?.updatedAt ?? .distantPast).addingTimeInterval(0.001))
+        try beforeSave?(context)
         try context.save()
         #if !os(tvOS)
         if recordHistory, before != payload {

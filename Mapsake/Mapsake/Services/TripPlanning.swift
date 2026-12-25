@@ -2,8 +2,7 @@ import Foundation
 import SwiftData
 import OSLog
 
-/// Itineraries use the existing private configuration store. PlaceMark still owns actual visits;
-/// an itinerary never changes a place or its dates just because a plan was saved.
+/// Itineraries use the existing private configuration store. PlaceMark owns actual visits.
 struct TripPlan: Codable, Identifiable, Equatable, Sendable {
     var version = 1
     var id = UUID()
@@ -17,6 +16,15 @@ struct TripPlan: Codable, Identifiable, Equatable, Sendable {
     /// Keep linked destinations on the Next map whenever the plan is saved. Absent in plans saved
     /// before this option existed, which keep the manual "Add destinations to Next" action only.
     var showsInNext: Bool?
+    /// Only the exact Next rows this plan dated can follow a reschedule. Keep the original
+    /// instants for comparison even if the device changes time zones between saves.
+    var nextDates: NextDates?
+
+    struct NextDates: Codable, Equatable, Sendable {
+        let start: Date
+        let end: Date
+        let markIDs: [UUID]
+    }
 
     var stops: [TripPlanStop] { days.flatMap(\.stops) }
     /// The calendar day the itinerary ends, when the plan has travel dates.
@@ -267,6 +275,8 @@ enum TripPlanStore {
 struct TripPlanVisitUpdate: Sendable {
     let plan: TripPlan
     let expected: PersonalizationRevision
+    /// Existing Next rows whose dates still belong to this itinerary, checked before saving.
+    var reschedulableIDs: Set<UUID> = []
 }
 
 /// Dated evidence can complete an itinerary stop after photo/import/Movement updates. A prior

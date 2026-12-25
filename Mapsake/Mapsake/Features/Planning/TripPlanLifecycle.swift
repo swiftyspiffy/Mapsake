@@ -37,46 +37,103 @@ enum TripPlanLifecycle {
         return MarkDateRange(start: start, end: end)
     }
 
-    /// Adds the plan's destinations to Next. Saving a plan adds only places not yet reached on this
-    /// trip; the explicit action adds every linked place. Existing marks and their dates are kept.
-    @discardableResult
-    static func addToNext(_ plan: TripPlan, marks: MarkController, includeReached: Bool = false,
-                          now: Date = .now) throws -> Int {
-        guard !plan.archived else { return 0 }
-        let places = includeReached ? plan.places : pendingNextPlaces(for: plan, marks: marks.marks, now: now)
-        guard !places.isEmpty else {
-            Log.app.debug("Itinerary has no pending destinations for Next")
-            return 0
-        }
-        try marks.ensureMarkedAtomically(all: places, .next, dateRange: nextDateRange(for: plan), completionDate: nil)
-        Log.app.info("Added \(places.count, privacy: .public) itinerary destination(s) to Next without changing existing visits")
-        return places.count
-    }
-
-    /// What saving a plan did to Next. Saving adds places once, so the editor reports the result
-    /// instead of leaving a silent switch.
     enum SaveOutcome: Equatable {
-        /// Destinations newly placed on Next.
         case added(Int)
-        /// Every linked place was already in Next or reached on this trip.
         case unchanged
-        /// The plan has stops, but none is linked to a place, so Next cannot change.
         case nothingLinked
     }
 
-    /// Adds a saved plan's pending destinations to Next and reports what changed. Nil when there is
-    /// nothing to report: an archived plan or a plan without stops.
-    static func addToNextAfterSave(_ plan: TripPlan, marks: MarkController, now: Date = .now) throws -> SaveOutcome? {
-        guard !plan.archived, !plan.stops.isEmpty else { return nil }
-        guard !plan.places.isEmpty else {
-            Log.app.debug("Saved itinerary has no stop linked to a place; Next is unchanged")
-            return .nothingLinked
+    /// Commit the dates and the plan together. A stale draft must never move a destination.
+    @discardableResult
+    static func save(_ plan: TripPlan, expected: PersonalizationRevision, marks: MarkController,
+                     container: ModelContainer, now: Date = .now) throws -> SaveOutcome? {
+        let syncNext = plan.showsInNext == true && !plan.archived && !plan.hasEnded(today: TripPlanDate(now))
+        guard syncNext, !plan.places.isEmpty else {
+            try TripPlanStore.save(plan, container: container, expected: expected)
+            return syncNext && !plan.stops.isEmpty ? .nothingLinked : nil
         }
-        let new = pendingNextPlaces(for: plan, marks: marks.marks, now: now)
-            .filter { marks.mark(for: $0, status: .next) == nil }.count
-        try addToNext(plan, marks: marks, now: now)
-        Log.app.debug("Saving an itinerary placed \(new, privacy: .public) new destination(s) on Next")
+        return try addToNext(plan, expected: expected, marks: marks, now: now)
+    }
+
+    /// The explicit action adds every linked place. Only pending stops can move existing dates.
+    @discardableResult
+    static func addToNext(_ plan: TripPlan, expected: PersonalizationRevision, marks: MarkController,
+                          includeReached: Bool = false, now: Date = .now) throws -> SaveOutcome {
+        guard !plan.archived else { return .unchanged }
+        // A place editor or sync can have committed newer dates in another SwiftData context
+        // while the plan editor was open. Compare against those dates before changing anything.
+        if expected.payload != nil, plan.firstDay != nil {
+            marks.reload()
+            if let error = marks.reloadError {
+                throw NSError(domain: "Mapsake.TripPlan", code: 1, userInfo: [NSLocalizedDescriptionKey: error])
+            }
+        }
+        var pending = pendingNextPlaces(for: plan, marks: marks.marks, now: now)
+        var update = TripPlanVisitUpdate(plan: plan, expected: expected)
+        if let start = plan.firstDay, start >= TripPlanDate(now), let data = expected.payload {
+            let previous = try JSONDecoder().decode(TripPlan.self, from: data)
+            // Moving the start day forward must not make a visit on the old dates disappear
+            // from the completion check and add the destination back to Next.
+            let oldPending = Set(pendingNextPlaces(for: previous, marks: marks.marks, now: now).map(\.id))
+            let reached = Set(previous.places.map(\.id)).subtracting(oldPending)
+            pending.removeAll { reached.contains($0.id) }
+            update.reschedulableIDs = reschedulableIDs(previous: previous, revision: expected,
+                pending: pending.filter { oldPending.contains($0.id) }, marks: marks)
+        }
+        let places = includeReached ? plan.places : pending
+        let new = places.filter { marks.mark(for: $0, status: .next) == nil }.count
+        try marks.ensureMarkedAtomically(all: places, .next, dateRange: nextDateRange(for: plan),
+                                         completionDate: nil, tripPlanUpdate: update)
         return new > 0 ? .added(new) : .unchanged
+    }
+
+    private static func reschedulableIDs(previous: TripPlan, revision: PersonalizationRevision,
+                                         pending: [GazetteerPlace], marks: MarkController) -> Set<UUID> {
+        guard !pending.isEmpty else { return [] }
+        let places = Set(pending.map(\.id))
+        let savedStops = Set(SavedTripStore.shared.trips.flatMap(\.stopIDs))
+        let tracked = Set(previous.nextDates?.markIDs ?? [])
+        let legacy = previous.nextDates == nil ? legacySchedules(previous, revision: revision) : []
+        var result = Set<UUID>()
+        for mark in marks.marks where mark.status == .next {
+            guard let rawID = mark.gazetteerID, !mark.isDeleted,
+                  mark.source == .manual, mark.usesVisitDates == true, mark.dayCountOverride == nil,
+                  mark.photoCount == 0, mark.presenceDays.isEmpty, !savedStops.contains(mark.id) else { continue }
+            let placeID = "\(mark.kindRaw):\(rawID)"
+            guard places.contains(placeID) else { continue }
+            if let dates = previous.nextDates {
+                guard tracked.contains(mark.id), mark.startDate == dates.start, mark.endDate == dates.end else { continue }
+            } else {
+                // Pre-1.24 saves created manual rows immediately after writing the itinerary.
+                // Require both the original date range and a creation/update in that save window.
+                guard legacy.contains(where: { schedule in
+                    schedule.places.contains(placeID) && mark.startDate == schedule.range.start
+                        && mark.endDate == schedule.range.end && mark.createdAt >= schedule.saved
+                        && mark.updatedAt <= schedule.saved.addingTimeInterval(5)
+                }) else { continue }
+            }
+            result.insert(mark.id)
+        }
+        return result
+    }
+
+    /// A plan may already have been postponed by an older app. Look for the original save
+    /// in the bounded local undo history, leaving ambiguous destinations alone.
+    private static func legacySchedules(_ plan: TripPlan, revision: PersonalizationRevision)
+        -> [(saved: Date, range: MarkDateRange, places: Set<String>)] {
+        let key = TripPlanStore.key(plan.id)
+        let earlier = TravelChangeHistoryStore.shared.entries.compactMap { entry -> PersonalizationRevision? in
+            guard let change = entry.personalization, change.key == key, change.after.id == revision.id,
+                  change.after.updatedAt != revision.updatedAt else { return nil }
+            return change.after
+        }
+        return ([revision] + earlier).compactMap { source in
+            guard let saved = source.updatedAt, let data = source.payload,
+                  let past = try? JSONDecoder().decode(TripPlan.self, from: data),
+                  past.showsInNext == true, !past.archived, past.nextDates == nil,
+                  let range = nextDateRange(for: past) else { return nil }
+            return (saved, range, Set(past.places.map(\.id)))
+        }
     }
 
     struct CompletedVisits: Equatable {

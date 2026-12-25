@@ -670,8 +670,7 @@ final class MarkController {
             if tripPlanUpdate != nil { throw TripPlanStore.Failure.invalid }
             return
         }
-        // Itinerary completion and actual visit evidence share this transaction. An old visit's
-        // dates remain intact, and a stale plan cannot partially clear Next or add a place.
+        // Check the revision before touching any places, whether scheduling or recording a visit.
         var planRecord: SyncedConfigurationRecord?
         var planRecordBefore: (payload: Data?, updatedAt: Date, isDeleted: Bool)?
         if let update = tripPlanUpdate {
@@ -697,7 +696,9 @@ final class MarkController {
         var inserted: [PlaceMark] = []
         var markByKey: [String: PlaceMark] = [:]
         for mark in marks {
-            for key in Self.membershipKeys(mark) where markByKey[key] == nil {
+            // A later calendar import can have a separate Next row for this same destination.
+            let owned = tripPlanUpdate?.reschedulableIDs.contains(mark.id) == true
+            for key in Self.membershipKeys(mark) where markByKey[key] == nil || owned {
                 markByKey[key] = mark
             }
         }
@@ -718,6 +719,7 @@ final class MarkController {
         // considered direct when it appears in `places` and can therefore receive the chosen dates.
         var changedDates: [(mark: PlaceMark, start: Date?, end: Date?, usesDates: Bool?,
                             override: Int?, generated: [Date]?, updatedAt: Date)] = []
+        var plannedIDs: [UUID] = []
         #if !os(tvOS) && !APPCLIP
         var originBeforeDates: [BackupService.MarkDTO] = []
         let insertedIDs = Set(inserted.map(\.id))
@@ -728,9 +730,15 @@ final class MarkController {
                 let key = Self.key(place, status)
                 guard datedKeys.insert(key).inserted, let mark = markByKey[key] else { continue }
                 let alreadyDated = mark.startDate != nil || mark.endDate != nil
-                let shouldApply = !alreadyDated || existingDatePolicy == .replaceExisting
-                guard shouldApply,
-                      mark.dayCountOverride != nil || !mark.hasVisitRange || mark.startDate != dateRange.start
+                if status == .next, let update = tripPlanUpdate {
+                    // A cleared date or a manual duration is also an edit. Only fill a blank
+                    // destination or move the exact dates the planner previously assigned.
+                    let blank = !alreadyDated && mark.usesVisitDates == nil && mark.dayCountOverride == nil
+                        && mark.source == .manual && mark.presenceDays.isEmpty && mark.photoCount == 0
+                    guard blank || update.reschedulableIDs.contains(mark.id) else { continue }
+                    plannedIDs.append(mark.id)
+                } else if alreadyDated && existingDatePolicy != .replaceExisting { continue }
+                guard mark.dayCountOverride != nil || !mark.hasVisitRange || mark.startDate != dateRange.start
                         || (mark.endDate ?? mark.startDate) != dateRange.end else {
                     continue
                 }
@@ -768,6 +776,10 @@ final class MarkController {
             after: changedDates.map(\.mark).filter { !insertedIDs.contains($0.id) }, contribution: nil, context: context)
         #endif
         do {
+            if status == .next, var plan = tripPlanUpdate?.plan, let dateRange {
+                plan.nextDates = TripPlan.NextDates(start: dateRange.start, end: dateRange.end, markIDs: plannedIDs)
+                planRecord?.payload = try TripPlanStore.encoded(plan)
+            }
             try context.save()
         } catch {
             if let planRecord {
@@ -799,6 +811,15 @@ final class MarkController {
         for place in places { clearExclusion(for: place) }
         if planRecord != nil {
             UserDefaults.standard.removeObject(forKey: "export.lastSignature")
+        }
+        if status == .next, let planRecord, let update = tripPlanUpdate {
+            TravelChangeHistoryStore.shared.record(TravelChangeHistory.Entry(
+                id: UUID(), date: .now, title: String(localized: "Save trip plan"),
+                before: originBeforeDates, after: changedDates.compactMap {
+                    insertedIDs.contains($0.mark.id) ? nil : BackupService.MarkDTO($0.mark)
+                }, tripsBefore: [], tripsAfter: [],
+                personalization: PersonalizationUndo(key: planRecord.key, before: update.expected.payload,
+                                                     after: PersonalizationRevision(planRecord))))
         }
         if !plansBefore.isEmpty {
             let trips = SavedTripStore.shared.trips

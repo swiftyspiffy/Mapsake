@@ -68,8 +68,8 @@ final class ReleaseUpgradeUITests: XCTestCase {
                 XCTAssertTrue(expectsAnnouncement, "A maintenance update must not repeat the previous announcement")
                 XCTAssertFalse(acknowledgedReleaseNotes, "Release notes must not reappear after acknowledgement")
                 usable(app.buttons["Continue"])
-                usable(app.staticTexts["Mapsake is now open source"])
-                for title in ["1.23.1", "Edit visit", "Developer", "1.23.0", "View the app’s source code"] {
+                usable(app.staticTexts["Change of plans"])
+                for title in ["1.24.0", "Reschedule a trip"] {
                     XCTAssertTrue(app.staticTexts[title].exists, "Missing announcement: \(title)")
                 }
                 capture("Updated Release notes before acknowledgement")

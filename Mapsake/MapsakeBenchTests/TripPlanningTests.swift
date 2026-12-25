@@ -355,6 +355,13 @@ final class TripPlanningTests: XCTestCase {
         let future = try datedPlan(portugal, startingDaysAgo: -30)
         XCTAssertEqual(TripPlanLifecycle.pendingNextPlaces(for: future, marks: [thisTrip]).map(\.rawID), ["PT"])
     }
+    private func revision(_ plan: TripPlan, _ container: ModelContainer) throws -> PersonalizationRevision {
+        PersonalizationRevision(TravelPersonalization.winners(try records(container))[TripPlanStore.key(plan.id)])
+    }
+    @discardableResult
+    private func savePlan(_ plan: TripPlan, _ marks: MarkController, _ container: ModelContainer) throws -> TripPlanLifecycle.SaveOutcome? {
+        try TripPlanLifecycle.save(plan, expected: revision(plan, container), marks: marks, container: container)
+    }
     func testSavingAPlanAddsItsDestinationsToNextWithoutChangingVisits() throws {
         let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
         let portugal = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
@@ -364,30 +371,218 @@ final class TripPlanningTests: XCTestCase {
         let before = BackupService.MarkDTO(old)
         let controller = MarkController(); controller.configure(context: context, profile: nil)
         var value = try datedPlan(portugal, startingDaysAgo: -20, days: 3); value.showsInNext = true
-        XCTAssertEqual(try TripPlanLifecycle.addToNext(value, marks: controller), 1)
+        XCTAssertEqual(try savePlan(value, controller, container), .added(1))
         let next = try XCTUnwrap(controller.marks.first { $0.status == .next && $0.gazetteerID == "PT" })
         XCTAssertEqual(next.startDate, value.firstDay?.date()); XCTAssertEqual(next.endDate, value.lastDay?.date())
         XCTAssertEqual(BackupService.MarkDTO(old), before)
         let count = controller.marks.count
-        try TripPlanLifecycle.addToNext(value, marks: controller)
+        try savePlan(value, controller, container)
         XCTAssertEqual(controller.marks.count, count, "Saving again must not duplicate Next places")
         value.archived = true
-        XCTAssertEqual(try TripPlanLifecycle.addToNext(value, marks: controller), 0)
+        XCTAssertEqual(try savePlan(value, controller, container), nil)
     }
     func testSavingReportsWhatReachedNext() throws {
         let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
         let controller = MarkController(); controller.configure(context: context, profile: nil)
         let portugal = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
         var value = try datedPlan(portugal, startingDaysAgo: -20, days: 3); value.showsInNext = true
-        XCTAssertEqual(try TripPlanLifecycle.addToNextAfterSave(value, marks: controller), .added(1))
+        XCTAssertEqual(try savePlan(value, controller, container), .added(1))
         XCTAssertTrue(controller.marks.contains { $0.status == .next && $0.gazetteerID == "PT" })
-        XCTAssertEqual(try TripPlanLifecycle.addToNextAfterSave(value, marks: controller), .unchanged,
+        XCTAssertEqual(try savePlan(value, controller, container), .unchanged,
                        "A destination already in Next is not reported as added again")
-        var typed = plan(); typed.days[0].stops = [stop("Harbour walk")]
-        XCTAssertEqual(try TripPlanLifecycle.addToNextAfterSave(typed, marks: controller), .nothingLinked)
-        XCTAssertNil(try TripPlanLifecycle.addToNextAfterSave(plan(), marks: controller), "A plan without stops has nothing to report")
+        var typed = plan(); typed.showsInNext = true; typed.days[0].stops = [stop("Harbour walk")]
+        XCTAssertEqual(try savePlan(typed, controller, container), .nothingLinked)
+        XCTAssertNil(try savePlan(plan(), controller, container), "A plan without stops has nothing to report")
         value.archived = true
-        XCTAssertNil(try TripPlanLifecycle.addToNextAfterSave(value, marks: controller))
+        XCTAssertNil(try savePlan(value, controller, container))
+    }
+    func testPostponingPlanMovesItsNextDatesAndTravelHistoryYearAcrossReloads() throws {
+        let container = MapsakeApp.makeInMemoryContainer()
+        let controller = MarkController(); controller.configure(context: ModelContext(container), profile: nil)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -20, days: 3); value.showsInNext = true
+        try savePlan(value, controller, container)
+        let original = try XCTUnwrap(controller.mark(for: place, status: .next))
+        let stale = try revision(value, container)
+        let id = original.id, initialYear = TripPlanDate(try XCTUnwrap(original.startDate)).year
+        value = try XCTUnwrap(TripPlanStore.plans(records(container)).first)
+        value.firstDay = TripPlanDate(year: initialYear + 1, month: 6, day: 1)
+        try savePlan(value, controller, container)
+        XCTAssertThrowsError(try TripPlanLifecycle.save(value, expected: stale, marks: controller, container: container))
+        let reopened = MarkController(); reopened.configure(context: ModelContext(container), profile: nil)
+        let moved = try XCTUnwrap(reopened.mark(for: place, status: .next))
+        XCTAssertEqual(moved.id, id)
+        XCTAssertEqual(moved.startDate, value.firstDay?.date())
+        XCTAssertEqual(moved.endDate, value.lastDay?.date())
+        let trips = Trip.assemble(marks: reopened.marks, savedTrips: [])
+        XCTAssertEqual(trips.map(\.year), [Calendar.current.component(.year, from: try XCTUnwrap(value.firstDay?.date()))])
+        value.days.append(TripPlanDay())
+        try savePlan(value, reopened, container)
+        XCTAssertEqual(moved.endDate, value.lastDay?.date())
+        XCTAssertEqual(reopened.marks.filter { $0.id == id }.count, 1)
+    }
+    func testRescheduleProtectsEditedClearedAndPreexistingMatchingDates() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let pt = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        let es = try XCTUnwrap(GazetteerService.shared.country(iso2: "ES"))
+        let fr = try XCTUnwrap(GazetteerService.shared.country(iso2: "FR"))
+        var value = try datedPlan(pt, startingDaysAgo: -20); value.showsInNext = true
+        for place in [es, fr] {
+            var item = stop(place.name); item.place = place; value.days[0].stops.append(item)
+        }
+        let manual = PlaceMark(status: .next, kind: .country, gazetteerID: "FR", name: "France",
+            startDate: value.firstDay?.date(), endDate: value.lastDay?.date())
+        manual.usesVisitDates = true
+        context.insert(manual); try context.save()
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        try savePlan(value, controller, container)
+        let edited = try XCTUnwrap(controller.mark(for: pt, status: .next))
+        let cleared = try XCTUnwrap(controller.mark(for: es, status: .next))
+        try controller.updateDetails(markID: edited.id, startDate: value.lastDay?.date(),
+            endDate: value.lastDay?.date(), note: "Keep", dayCountOverride: nil)
+        try controller.updateDetails(markID: cleared.id, startDate: nil, endDate: nil, note: nil, dayCountOverride: nil)
+        let before = [manual, edited, cleared].map(BackupService.MarkDTO.init)
+        value.firstDay = value.firstDay?.adding(days: 365)
+        try savePlan(value, controller, container)
+        XCTAssertEqual([manual, edited, cleared].map(BackupService.MarkDTO.init), before)
+    }
+    func testOnlyOwningPlanCanRescheduleAndUndoRestoresBothDates() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -14); value.showsInNext = true
+        let originalStart = value.firstDay
+        try savePlan(value, controller, container)
+        let mark = try XCTUnwrap(controller.mark(for: place, status: .next))
+        var other = value; other.id = UUID()
+        try savePlan(other, controller, container)
+        other.firstDay = other.firstDay?.adding(days: 30)
+        try savePlan(other, controller, container)
+        XCTAssertEqual(mark.startDate, originalStart?.date())
+        value.firstDay = value.firstDay?.adding(days: 365)
+        try savePlan(value, controller, container)
+        XCTAssertEqual(mark.startDate, value.firstDay?.date())
+        let history = TravelChangeHistoryStore.shared
+        let entry = try XCTUnwrap(history.recentEntry)
+        try history.undo(entry, marks: controller.marks, context: context)
+        let fresh = ModelContext(container)
+        XCTAssertEqual(try fresh.fetch(FetchDescriptor<PlaceMark>()).first { $0.id == mark.id }?.startDate, originalStart?.date())
+        XCTAssertEqual(try TripPlanStore.plans(records(container)).first { $0.id == value.id }?.firstDay, originalStart)
+    }
+    func testRescheduleLeavesCompletedAndOptedOutDestinationsAlone() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -14); value.showsInNext = true
+        try savePlan(value, controller, container)
+        let mark = try XCTUnwrap(controller.mark(for: place, status: .next)), before = BackupService.MarkDTO(mark)
+        value.firstDay = value.firstDay?.adding(days: 365); value.showsInNext = false
+        try savePlan(value, controller, container)
+        XCTAssertEqual(BackupService.MarkDTO(mark), before)
+        value.showsInNext = true; value.days[0].stops[0].completedAt = .now
+        try savePlan(value, controller, container)
+        XCTAssertEqual(BackupService.MarkDTO(mark), before)
+    }
+    func testLegacyPlanMovesOnlyOriginalUneditedNextDates() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -20); value.showsInNext = true
+        let other = try XCTUnwrap(GazetteerService.shared.country(iso2: "ES"))
+        var item = stop(other.name); item.place = other; value.days[0].stops.append(item)
+        let manual = PlaceMark(status: .next, kind: .country, gazetteerID: "ES", name: "Spain",
+            startDate: value.firstDay?.date(), endDate: value.lastDay?.date(), createdAt: .distantPast)
+        manual.usesVisitDates = true
+        context.insert(manual); try context.save()
+        let before = BackupService.MarkDTO(manual)
+        try TripPlanStore.save(value, container: container, expected: PersonalizationRevision(nil))
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        // Reproduce the pre-1.24 two-step save without an ownership field.
+        try controller.ensureMarkedAtomically(all: value.places, .next,
+            dateRange: TripPlanLifecycle.nextDateRange(for: value), completionDate: nil)
+        let mark = try XCTUnwrap(controller.mark(for: place, status: .next))
+        value.firstDay = value.firstDay?.adding(days: 365)
+        // The old editor moved the plan but left the original dates on Next.
+        try TripPlanStore.save(value, container: container, expected: revision(value, container))
+        XCTAssertNotEqual(mark.startDate, value.firstDay?.date())
+        try savePlan(value, controller, container)
+        XCTAssertEqual(mark.startDate, value.firstDay?.date())
+        XCTAssertEqual(mark.endDate, value.lastDay?.date())
+        XCTAssertEqual(BackupService.MarkDTO(manual), before)
+    }
+    func testMovingPlanDoesNotRecreateACompletedDestination() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: 1, days: 4); value.showsInNext = true
+        let visit = PlaceMark(status: .visited, kind: .country, gazetteerID: "PT", name: "Portugal",
+                              startDate: value.firstDay?.date(), endDate: value.firstDay?.date())
+        context.insert(visit); try context.save()
+        let before = BackupService.MarkDTO(visit)
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        try savePlan(value, controller, container)
+        value.firstDay = value.firstDay?.adding(days: 365)
+        try savePlan(value, controller, container)
+        XCTAssertNil(controller.mark(for: place, status: .next))
+        XCTAssertEqual(BackupService.MarkDTO(visit), before)
+    }
+    func testUndoRescheduleDoesNotOverwriteALaterManualEdit() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -14); value.showsInNext = true
+        try savePlan(value, controller, container)
+        value.firstDay = value.firstDay?.adding(days: 365)
+        try savePlan(value, controller, container)
+        let entry = try XCTUnwrap(TravelChangeHistoryStore.shared.recentEntry)
+        let mark = try XCTUnwrap(controller.mark(for: place, status: .next))
+        try controller.updateDetails(markID: mark.id, startDate: nil, endDate: nil, note: "Keep", dayCountOverride: nil)
+        XCTAssertThrowsError(try TravelChangeHistoryStore.shared.undo(entry, marks: controller.marks, context: context))
+        XCTAssertNil(mark.startDate)
+        XCTAssertEqual(try TripPlanStore.plans(records(container)).first?.firstDay, value.firstDay)
+    }
+    func testNewerCalendarRowDoesNotDisplaceThePlannersOwnDestination() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -14); value.showsInNext = true
+        try savePlan(value, controller, container)
+        let original = try XCTUnwrap(controller.mark(for: place, status: .next))
+        let calendar = PlaceMark(status: .next, kind: .country, gazetteerID: "PT", name: "Portugal",
+            startDate: value.firstDay?.date(), endDate: value.lastDay?.date(), source: .calendar)
+        context.insert(calendar); try context.save()
+        let before = BackupService.MarkDTO(calendar)
+        value.firstDay = value.firstDay?.adding(days: 365)
+        try savePlan(value, controller, container)
+        XCTAssertEqual(original.startDate, value.firstDay?.date())
+        XCTAssertEqual(BackupService.MarkDTO(calendar), before)
+    }
+    func testInterveningEditInAnotherContext() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -14); value.showsInNext = true
+        try savePlan(value, controller, container)
+        let stale = try revision(value, container)
+        var external = try XCTUnwrap(TripPlanStore.plans(records(container)).first)
+        external.notes = "Intervening note"
+        try TripPlanStore.save(external, container: container, expected: stale)
+        value.firstDay = value.firstDay?.adding(days: 365)
+        XCTAssertThrowsError(try TripPlanLifecycle.save(value, expected: stale, marks: controller, container: container))
+        XCTAssertEqual(try TripPlanStore.plans(records(container)).first?.notes, "Intervening note")
+    }
+    func testManualEditInAnotherContext() throws {
+        let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)
+        let controller = MarkController(); controller.configure(context: context, profile: nil)
+        let place = try XCTUnwrap(GazetteerService.shared.country(iso2: "PT"))
+        var value = try datedPlan(place, startingDaysAgo: -14); value.showsInNext = true
+        try savePlan(value, controller, container)
+        let anotherContext = ModelContext(container)
+        let manual = try XCTUnwrap(anotherContext.fetch(FetchDescriptor<PlaceMark>()).first { $0.gazetteerID == "PT" })
+        let customDate = try XCTUnwrap(value.firstDay?.adding(days: 60)?.date())
+        try MarkController.updateExactDetails(manual, context: anotherContext, startDate: customDate, endDate: customDate, note: "Custom", dayCountOverride: nil)
+        value.firstDay = value.firstDay?.adding(days: 365)
+        try savePlan(value, controller, container)
+        let newContext = ModelContext(container)
+        XCTAssertEqual(try newContext.fetch(FetchDescriptor<PlaceMark>()).first { $0.id == manual.id }?.startDate, customDate)
     }
     func testEndedPlanSavesCompletedVisitsToTripsOnceAndArchives() throws {
         let container = MapsakeApp.makeInMemoryContainer(), context = ModelContext(container)

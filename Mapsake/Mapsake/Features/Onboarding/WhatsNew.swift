@@ -68,6 +68,9 @@ enum WhatsNew {
     /// Brand-new installs are baselined silently by `releaseToShow`; existing users see the card
     /// once for every new patch.
     static let releases: [WhatsNewRelease] = [
+        WhatsNewRelease(id: "1.24", headline: String(localized: "Change of plans"), patchVersion: "1.24.0", items: [
+            WhatsNewItem(icon: "calendar.badge.clock", title: String(localized: "Reschedule a trip"), detail: String(localized: "When you move an upcoming trip, dates set by the planner update in Next and Travel History. Completed visits and dates you edited stay the same."))
+        ]),
         WhatsNewRelease(id: "1.23", headline: String(localized: "Mapsake is now open source"), patchVersion: "1.23.1", items: [
             WhatsNewItem(icon: "calendar", title: String(localized: "Edit visit"), detail: String(localized: "Tap the day count for a place to set your stay dates or enter the total, even if you took only a few photos.")),
             WhatsNewItem(icon: "person.crop.circle", title: String(localized: "Developer"), detail: String(localized: "Meet Cole and find his contact details in About Mapsake → Developer."))

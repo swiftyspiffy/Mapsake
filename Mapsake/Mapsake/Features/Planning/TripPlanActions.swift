@@ -48,7 +48,7 @@ struct TripPlanActions: View {
     }
     private func addToNext() {
         do {
-            try TripPlanLifecycle.addToNext(plan, marks: marks, includeReached: true)
+            try TripPlanLifecycle.addToNext(plan, expected: revision, marks: marks, includeReached: true)
             success = String(localized: "Destinations added to Next.")
         } catch { Log.app.error("Could not add itinerary destinations to Next"); self.error = error.localizedDescription }
     }
