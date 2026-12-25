@@ -53,4 +53,4 @@ python3 -m unittest discover -s bench
 python3 .github/scripts/check_source.py
 ```
 
-[Source guard](.github/workflows/source-guard.yml)
+[Source guard](.github/workflows/manual-source-guard.yml)

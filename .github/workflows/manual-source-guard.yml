@@ -1,0 +1,37 @@
+name: Source guard
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: Check for production configuration
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'swiftyspiffy/Mapsake' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      github.run_attempt == '1'
+    runs-on: [self-hosted, linux, x64, mapsake]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Manual dispatch has no push payload. Include changes reverted between checks.
+      - name: Check the history of the approved commit
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-list HEAD | jq -Rn '{commits: [inputs | {id: .}]}' > "$RUNNER_TEMP/snapshots.json"
+          python3 -I .github/scripts/check_source.py "$RUNNER_TEMP/snapshots.json"
+
+      - name: Test the guard
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py'
