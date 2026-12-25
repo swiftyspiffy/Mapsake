@@ -69,7 +69,7 @@ final class ReleaseUpgradeUITests: XCTestCase {
                 XCTAssertFalse(acknowledgedReleaseNotes, "Release notes must not reappear after acknowledgement")
                 usable(app.buttons["Continue"])
                 usable(app.staticTexts["Change of plans"])
-                for title in ["1.24.0", "Reschedule a trip"] {
+                for title in ["1.23.2", "Reschedule a trip"] {
                     XCTAssertTrue(app.staticTexts[title].exists, "Missing announcement: \(title)")
                 }
                 capture("Updated Release notes before acknowledgement")

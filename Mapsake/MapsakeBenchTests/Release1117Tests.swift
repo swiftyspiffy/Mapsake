@@ -112,7 +112,7 @@ final class Release1117Tests: XCTestCase {
     func testHostedCandidateUsesCurrentReleaseVersion() {
         XCTAssertEqual(
             Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
-            "1.24.0")
+            "1.23.2")
         XCTAssertEqual(
             Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String,
             Bundle(for: Self.self).object(forInfoDictionaryKey: "CFBundleVersion") as? String)

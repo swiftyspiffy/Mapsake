@@ -104,7 +104,7 @@ enum TripPlanLifecycle {
             if let dates = previous.nextDates {
                 guard tracked.contains(mark.id), mark.startDate == dates.start, mark.endDate == dates.end else { continue }
             } else {
-                // Pre-1.24 saves created manual rows immediately after writing the itinerary.
+                // Pre-1.23.2 saves created manual rows immediately after writing the itinerary.
                 // Require both the original date range and a creation/update in that save window.
                 guard legacy.contains(where: { schedule in
                     schedule.places.contains(placeID) && mark.startDate == schedule.range.start

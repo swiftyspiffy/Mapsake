@@ -496,7 +496,7 @@ final class TripPlanningTests: XCTestCase {
         let before = BackupService.MarkDTO(manual)
         try TripPlanStore.save(value, container: container, expected: PersonalizationRevision(nil))
         let controller = MarkController(); controller.configure(context: context, profile: nil)
-        // Reproduce the pre-1.24 two-step save without an ownership field.
+        // Reproduce the pre-1.23.2 two-step save without an ownership field.
         try controller.ensureMarkedAtomically(all: value.places, .next,
             dateRange: TripPlanLifecycle.nextDateRange(for: value), completionDate: nil)
         let mark = try XCTUnwrap(controller.mark(for: place, status: .next))

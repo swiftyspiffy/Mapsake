@@ -8,7 +8,7 @@ final class Release1111Tests: XCTestCase {
     func testWhatsNewAdds1111AboveTheComplete1110History() throws {
         let latest = try XCTUnwrap(WhatsNew.latest)
 
-        XCTAssertEqual(latest.id, "1.24")
+        XCTAssertEqual(latest.id, "1.23")
         let release1111 = try XCTUnwrap(
             WhatsNew.releases.first { $0.patchVersion == "1.11.1" })
         XCTAssertEqual(release1111.items.count, 5)
