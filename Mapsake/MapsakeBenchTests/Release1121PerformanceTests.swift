@@ -179,10 +179,12 @@ final class Release1121PerformanceTests: XCTestCase {
     }
 
     func testWhatsNewGroupsTheCurrentMinorReleaseAndRetainsPriorPatches() {
-        XCTAssertEqual(WhatsNew.latest?.patchVersion, "1.23.2")
-        XCTAssertEqual(WhatsNew.latest?.patches.compactMap(\.version), ["1.23.2", "1.23.1", "1.23.0"])
-        XCTAssertEqual(WhatsNew.latest?.headline, String(localized: "Change of plans"))
-        XCTAssertEqual(WhatsNew.latest?.patches.map { $0.items.map(\.title) },
+        XCTAssertEqual(WhatsNew.latest?.patchVersion, "1.24.0")
+        XCTAssertEqual(WhatsNew.latest?.patches.compactMap(\.version), ["1.24.0"])
+        XCTAssertEqual(WhatsNew.latest?.headline, String(localized: "Places and plans"))
+        let previousMinor = WhatsNew.releases.filter { $0.id == "1.23" }
+        XCTAssertEqual(previousMinor.compactMap(\.patchVersion), ["1.23.2", "1.23.1", "1.23.0"])
+        XCTAssertEqual(previousMinor.map { $0.items.map(\.title) },
                        [[String(localized: "Reschedule a trip")],
                         [String(localized: "Edit visit"), String(localized: "Developer")],
                         [String(localized: "View the app’s source code")]])

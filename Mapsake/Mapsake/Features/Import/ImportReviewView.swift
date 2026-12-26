@@ -7,12 +7,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ImportReviewView: View {
     @Bindable var model: ImportModel
     var onReveal: () -> Void
     var onClose: () -> Void
 
+    @Environment(\.modelContext) private var context
     @State private var editIndex: Int?
 
     var body: some View {
@@ -85,6 +87,9 @@ struct ImportReviewView: View {
                         if !model.tripItGroups.isEmpty {
                             TripItReview(groups: model.reviewedTripItGroups, skipped: model.tripItSkipped)
                         }
+                        if let log = model.flightLog, !log.stops.isEmpty {
+                            FlightStopReview(log: log, model: model)
+                        }
                         ForEach(Array(model.countryVisits.enumerated()), id: \.element.id) { index, visit in
                             CountryReviewRow(
                                 visit: visit,
@@ -110,13 +115,14 @@ struct ImportReviewView: View {
                     .background(.orange, in: Capsule())
                     .foregroundStyle(.black)
             }
-            .disabled(!model.tripItGroups.isEmpty && model.countryVisits.isEmpty)
+            .disabled(model.updatingFlights || (!model.tripItGroups.isEmpty && model.countryVisits.isEmpty))
             .accessibilityIdentifier("import.review.confirm")
             .buttonStyle(.pressableSoft)
             .mapsakeSensoryFeedback(.impact(weight: .medium), trigger: model.phase)
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
         }
+        .task { await model.restoreFlights(in: context) }
         .sheet(isPresented: Binding(get: { editIndex != nil }, set: { if !$0 { editIndex = nil } })) {
             if let i = editIndex, i < model.countryVisits.count {
                 EditDatesSheet(visit: $model.countryVisits[i])
@@ -272,5 +278,42 @@ private struct EditDatesSheet: View {
                 .overlay(Capsule().strokeBorder(selected ? .orange : .clear, lineWidth: 1.5))
                 .foregroundStyle(.white)
         }
+    }
+}
+
+private struct FlightStopReview: View {
+    let log: FlightLog
+    let model: ImportModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Flight connections", systemImage: "airplane").font(.headline)
+            Text("Connections add only the airport. Choose Visit if you left the airport.")
+                .font(.footnote).foregroundStyle(.secondary)
+            ForEach(log.stops) { stop in
+                Divider()
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text(stop.route).font(.headline)
+                        if let date = stop.inbound.arrival {
+                            Text(date, style: .date)
+                            if let times = stop.times { Text(times) }
+                        }
+                    }.font(.caption)
+                    Spacer()
+                    Picker("Stop", selection: Binding(get: { stop.choice }, set: { choice in
+                        var changed = log
+                        guard let i = changed.stops.firstIndex(where: { $0.id == stop.id }) else { return }
+                        changed.stops[i].choice = choice
+                        Task { await model.updateFlights(changed) }
+                    })) {
+                        ForEach(FlightLog.Choice.allCases, id: \.self) { Text($0.label).tag($0) }
+                    }.labelsHidden().tint(.orange)
+                }
+            }
+        }
+        .padding().background(.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 18))
+        .foregroundStyle(.white).environment(\.colorScheme, .dark)
+        .disabled(model.updatingFlights)
     }
 }

@@ -257,6 +257,38 @@ final class ImportModel {
     var scanTotal = 0 { didSet { publishActivitySnapshot() } }
     var detectedCountries: [String] = []   // ISO2, in reveal order — drives the popping flags
     var countryVisits: [CountryVisit] = []
+    var flightLog: FlightLog?
+    private(set) var updatingFlights = false
+    private var restoredFlights = false
+    private var excludedFlightCountries: Set<String> = []
+
+    func restoreFlights(in context: ModelContext) async {
+        guard !restoredFlights, var log = flightLog, !log.stops.isEmpty else { return }
+        restoredFlights = true
+        do {
+            try log.restore(in: context)
+            if log.stops.map(\.choice) != flightLog?.stops.map(\.choice) {
+                await updateFlights(log)
+            }
+        } catch {
+            errorText = error.localizedDescription
+            phase = .error
+        }
+    }
+
+    func updateFlights(_ log: FlightLog) async {
+        guard !updatingFlights else { return }
+        updatingFlights = true
+        defer { updatingFlights = false }
+        excludedFlightCountries.formUnion(Set(aggregate(resolved).map(\.iso2)).subtracting(countryVisits.map(\.iso2)))
+        let places = log.places
+        let updated = await Task.detached(priority: .userInitiated) { ImportEngine.resolve(places) }.value
+        flightLog = log
+        resolved = updated
+        lensLocales = [(.visited, updated)]
+        countryVisits = aggregate(updated).filter { !excludedFlightCountries.contains($0.iso2) }
+        detectedCountries = countryVisits.map(\.iso2)
+    }
     var errorText: String?
     /// When `phase == .empty` for a Photos import, true means every located photo was already
     /// imported (the incremental scan skipped them all) rather than the library having no
@@ -412,8 +444,11 @@ final class ImportModel {
         case .immich: await runImmich()
         case .visited(let url): phase = .importing; await finish(with: VisitedCSVParser.parse(url))
         case .been(let url): await runBeen(url)
-        case .flighty(let url): phase = .importing; await finish(with: FlightyCSVParser.parse(url))
-        case .flightRadar(let url): phase = .importing; await finish(with: FlightRadar24Parser.parse(url))
+        case .flighty(let url), .flightRadar(let url):
+            phase = .importing
+            let log = FlightLog(url, radar: source == .flightRadar(url))
+            flightLog = log
+            await finish(with: log.places)
         case .foreFlight(let url): phase = .importing; await finish(with: ForeFlightParser.parse(url))
         case .tripIt(let url): await runBackups([url])
         case .tripsy(let url):
@@ -1063,7 +1098,7 @@ final class ImportModel {
             detectedCountries.removeAll { !finalCountries.contains($0) }
         }
         Log.imports.info("Import finish: \(places.count) places → \(self.resolved.count) locales in \(self.countryVisits.count) countries")
-        guard !countryVisits.isEmpty else {
+        guard !countryVisits.isEmpty || (flightLog?.stops.isEmpty == false && !resolved.isEmpty) else {
             if case .airbnb = source {
                 errorText = String(localized: "No Airbnb stays could be located. Listings may be unavailable or your search history may have no matching dates.")
                 phase = .error
@@ -1127,7 +1162,7 @@ final class ImportModel {
         var completedPlanIDs = Set<UUID>()
         let historyTrips = SavedTripStore.shared.trips
         for group in groups {
-            let filtered = group.locales.filter { included.contains($0.countryISO2) }
+            let filtered = group.locales.filter { included.contains($0.countryISO2) || $0.airportOnly }
             guard !filtered.isEmpty else { continue }
             let groupKeys = Set(filtered.map {
                 "\($0.kind.rawValue):\($0.gazetteerID):\(group.status.rawValue)"
@@ -1159,6 +1194,7 @@ final class ImportModel {
         if appState.testImportsEnabled { TestImportStore.record(markIDs: batch.createdMarkIDs) }
         context.insert(batch)
         do {
+            if !appState.testImportsEnabled { try flightLog?.stage(in: context) }
             try context.save()
         } catch {
             context.rollback()
@@ -1385,6 +1421,7 @@ struct LocatedPoint: Sendable {
 /// A concrete gazetteer locale to commit as a mark (country / region / city / airport),
 /// with its hierarchy filled in and dates/photo counts merged across contributing places.
 struct ResolvedLocale: Sendable {
+    var airportOnly: Bool { kind == .airport && countryISO2.isEmpty }
     let kind: PlaceKind
     let gazetteerID: String
     let name: String
@@ -1423,6 +1460,7 @@ struct PhotoCluster: Sendable {
 
 struct InferredPlace: Identifiable, Sendable {
     let id = UUID()
+    var airportOnly = false
     let name: String, subtitle: String
     let kind: PlaceKind
     let countryISO2: String?

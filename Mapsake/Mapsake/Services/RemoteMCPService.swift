@@ -863,7 +863,7 @@ final class RemoteMCPService {
     private static func dto(_ locale: ResolvedLocale) -> BackupService.MarkDTO {
         var value = BackupService.MarkDTO(
             row: TravelStatus.visited.rawValue, kind: locale.kind.rawValue,
-            name: locale.name, subtitle: nil, countryISO2: locale.countryISO2,
+            name: locale.name, subtitle: nil, countryISO2: locale.airportOnly ? nil : locale.countryISO2,
             regionCode: locale.regionCode, continentCode: locale.continentCode,
             latitude: locale.lat, longitude: locale.lon,
             startDate: locale.firstDate, endDate: locale.lastDate, note: nil)

@@ -488149,6 +488149,462 @@
           }
         }
       }
+    },
+    "Flight connections": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flugverbindungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexiones de vuelos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondances aériennes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coincidenze aeree"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "飛行機の乗り継ぎ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "항공편 환승"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexões de voos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пересадки"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пересадки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "航班中转"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatkolennot"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полетни връзки"
+          }
+        }
+      }
+    },
+    "Visit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besuch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visita"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visite"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visita"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "訪問"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방문"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visita"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посещение"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відвідування"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "到访"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vierailu"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посещение"
+          }
+        }
+      }
+    },
+    "Places and plans": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orte und Pläne"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugares y planes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lieux et projets"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luoghi e programmi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "場所と計画"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "장소 및 계획"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lugares e planos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Места и планы"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Місця та плани"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地点与计划"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paikat ja suunnitelmat"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Места и планове"
+          }
+        }
+      }
+    },
+    "Connections add only the airport. Choose Visit if you left the airport.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei einem Umstieg wird nur der Flughafen hinzugefügt. Wähle Besuch, wenn du ihn verlassen hast."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una conexión solo añade el aeropuerto. Elige Visita si saliste de él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une correspondance ajoute seulement l’aéroport. Choisissez Visite si vous en êtes sorti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una coincidenza aggiunge solo l’aeroporto. Scegli Visita se ne sei uscito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "乗り継ぎでは空港だけが追加されます。空港の外に出た場合は「訪問」を選びます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "환승은 공항만 추가합니다. 공항을 벗어났다면 방문을 선택하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma conexão adiciona apenas o aeroporto. Escolha Visita se saiu dele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При пересадке добавляется только аэропорт. Если вы выходили из него, выберите «Посещение»."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Під час пересадки додається лише аеропорт. Якщо ви виходили з нього, виберіть «Відвідування»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中转只添加机场。若离开了机场，请选“到访”。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaihdosta lisätään vain lentoasema. Valitse Vierailu, jos poistuit asemalta."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При прекачване се добавя само летището. Изберете „Посещение“, ако сте излезли от него."
+          }
+        }
+      }
+    },
+    "Review possible connections in new Flighty and FlightRadar24 imports. Turn off to count every stop as a visit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe mögliche Umstiege bei neuen Importen aus Flighty und FlightRadar24. Deaktiviere dies, um jeden Stopp als Besuch zu zählen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa las posibles conexiones al importar de Flighty y FlightRadar24. Desactívalo para contar cada parada como visita."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez les correspondances possibles lors des imports Flighty et FlightRadar24. Désactivez pour compter chaque arrêt comme visite."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica le possibili coincidenze nei nuovi dati di Flighty e FlightRadar24. Disattiva per contare ogni scalo come visita."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flighty と FlightRadar24 の新規読み込み時に乗り継ぎ候補を確認します。オフにするとすべての経由地を訪問として数えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flighty 및 FlightRadar24에서 새로 가져올 때 환승 후보를 확인합니다. 끄면 모든 경유지를 방문으로 계산합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revise possíveis conexões ao importar do Flighty e FlightRadar24. Desative para contar cada parada como visita."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверяйте возможные пересадки при импорте из Flighty и FlightRadar24. Отключите, чтобы считать каждую остановку посещением."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевіряйте можливі пересадки під час імпорту з Flighty та FlightRadar24. Вимкніть, щоб рахувати кожну зупинку як відвідування."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入新的 Flighty 和 FlightRadar24 数据时检查可能的中转。关闭后每次停留都算作到访。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista mahdolliset vaihdot uusissa Flighty- ja FlightRadar24-tuonneissa. Poista käytöstä, jos jokainen pysähdys lasketaan vierailuksi."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преглед на възможните прекачвания при импорт от Flighty и FlightRadar24. Изключете, за да се брои всяка спирка за посещение."
+          }
+        }
+      }
+    },
+    "Review layovers in Flighty and FlightRadar24 imports. A connection adds the airport without counting a country visit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe Umstiege bei Importen aus Flighty und FlightRadar24. Ein Umstieg fügt den Flughafen hinzu, ohne das Land als besucht zu zählen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa las escalas de Flighty y FlightRadar24. Una conexión añade el aeropuerto sin contar una visita al país."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez les escales importées de Flighty et FlightRadar24. Une correspondance ajoute l’aéroport sans compter le pays comme visité."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla gli scali importati da Flighty e FlightRadar24. Una coincidenza aggiunge l’aeroporto senza contare una visita al Paese."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flighty と FlightRadar24 から読み込んだ経由地を確認できます。乗り継ぎでは空港を追加し、国の訪問数は変わりません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flighty 및 FlightRadar24에서 가져온 경유지를 확인하세요. 환승은 공항만 추가하고 방문 국가로 계산하지 않습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revise escalas importadas do Flighty e FlightRadar24. Uma conexão adiciona o aeroporto sem contar uma visita ao país."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверяйте пересадки из Flighty и FlightRadar24. Добавляется аэропорт, а страна не учитывается как посещённая."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переглядайте пересадки з Flighty і FlightRadar24. Додається аеропорт, а країна не зараховується як відвідана."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "核对从 Flighty 和 FlightRadar24 导入的经停。中转会添加机场，但不计为到访该国。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista Flightysta ja FlightRadar24:stä tuodut välilaskut. Vaihto lisää lentoaseman ilman maavierailua."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прегледайте прекачванията от Flighty и FlightRadar24. Добавя се летището, без да се отчита посещение на страната."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -175,7 +175,20 @@ enum ImportEngine {
                                             firstDate: first, lastDate: last, photoCount: photos, days: Set(days))
             }
         }
+        // A connection must not widen a separate stay at the same airport.
+        var transfers = [String: ResolvedLocale]()
         for p in places {
+            if p.airportOnly, let id = p.gazetteerID {
+                guard blacklist[RecordSettings.blacklistKey(.airport, id)] == nil else { continue }
+                var loc = transfers[id] ?? ResolvedLocale(kind: .airport, gazetteerID: id, name: p.name,
+                    countryISO2: "", regionCode: nil, continentCode: nil, lat: p.lat, lon: p.lon,
+                    firstDate: nil, lastDate: nil, photoCount: 0)
+                loc.days.formUnion(p.days)
+                loc.firstDate = loc.days.min()
+                loc.lastDate = loc.days.max()
+                transfers[id] = loc
+                continue
+            }
             // Bail out promptly if the enclosing sync task was cancelled (e.g. the app is being
             // backgrounded) so we don't hold the gazetteer SQLite lock across suspension.
             if Task.isCancelled { Log.imports.info("resolve cancelled mid-run (\(byKey.count, privacy: .public) locales so far)"); break }
@@ -272,6 +285,9 @@ enum ImportEngine {
                     continent: nil, lat: ap.latitude, lon: ap.longitude, p.firstDate, p.lastDate, p.photoCount, p.days)
             }
         }
+        for (id, transfer) in transfers where byKey["airport:" + id] == nil {
+            byKey["airport:" + id] = transfer
+        }
         let resolved = Array(byKey.values)
         Log.imports.info("Resolved \(places.count, privacy: .public) place(s) -> \(resolved.count, privacy: .public) gazetteer locale(s)")
         return resolved
@@ -350,7 +366,18 @@ enum ImportEngine {
         for loc in locales {
             let key = "\(loc.kind.rawValue):\(loc.gazetteerID):\(status.rawValue)"
             if let m = index[key] {
+                if loc.airportOnly, m.countryISO2 != nil || m.source != .imported || m.hasVisitRange { continue }
                 var changed = false
+                if m.kind == .airport, m.countryISO2 == nil, !loc.airportOnly {
+                    if m.source == .imported, !m.hasVisitRange, m.dayCountOverride == nil {
+                        m.presenceDays = []
+                        m.startDate = nil
+                        m.endDate = nil
+                    }
+                    m.countryISO2 = loc.countryISO2
+                    m.regionCode = loc.regionCode
+                    changed = true
+                }
                 // Keep the original evidence available for reset, without letting a rescan
                 // silently replace or widen a confirmed stay.
                 let pinned = m.hasVisitRange
@@ -385,7 +412,7 @@ enum ImportEngine {
             } else {
                 let mark = PlaceMark(
                     status: status, kind: loc.kind, gazetteerID: loc.gazetteerID, name: loc.name,
-                    latitude: loc.lat, longitude: loc.lon, countryISO2: loc.countryISO2,
+                    latitude: loc.lat, longitude: loc.lon, countryISO2: loc.airportOnly ? nil : loc.countryISO2,
                     regionCode: loc.regionCode, continentCode: loc.continentCode,
                     startDate: loc.firstDate, endDate: loc.lastDate,
                     presenceDays: Array(loc.days), photoCount: loc.photoCount, source: source)

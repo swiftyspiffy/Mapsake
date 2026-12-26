@@ -12,6 +12,7 @@ import OSLog
 
 struct FeatureSettingsView: View {
     @Environment(AppState.self) private var appState
+    @AppStorage(FlightLog.setting) private var reviewConnections = true
     @State private var digestFrequency = SyncSettings.atlasDigestFrequency
     @State private var constellationIndexing = SyncSettings.constellationIndexEnabled
     @AppStorage("travelGames.wikipediaTriviaEnabled") private var wikipediaTriviaEnabled = false
@@ -33,6 +34,13 @@ struct FeatureSettingsView: View {
                 }
             }
             #endif
+            Section {
+                Toggle(isOn: $reviewConnections) {
+                    Label("Flight connections", systemImage: "airplane")
+                }
+            } footer: {
+                Text("Review possible connections in new Flighty and FlightRadar24 imports. Turn off to count every stop as a visit.")
+            }
             passportSection
             placeInfoSection
             memoriesSection

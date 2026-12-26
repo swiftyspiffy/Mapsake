@@ -91,35 +91,7 @@ nonisolated enum VisitedCSVParser {
 nonisolated enum FlightyCSVParser {
     @MainActor
     static func parse(_ url: URL) -> [InferredPlace] {
-        guard let text = try? String(contentsOf: url, encoding: .utf8) else { return [] }
-        var lines = text.components(separatedBy: .newlines).filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        guard !lines.isEmpty else { return [] }
-        let header = CSV.fields(lines.removeFirst())
-        func idx(_ name: String) -> Int? { header.firstIndex(of: name) }
-        guard let fromI = idx("From"), let toI = idx("To") else { return [] }
-        let dateI = idx("Date")
-        let gaz = GazetteerService.shared
-        let iso = ISO8601DateFormatter()
-        let ymd = DateFormatter(); ymd.dateFormat = "yyyy-MM-dd"; ymd.timeZone = .gmt
-
-        var out: [InferredPlace] = []
-        for line in lines {
-            let f = CSV.fields(line)
-            guard f.count > max(fromI, toI) else { continue }
-            var date: Date?
-            if let dateI, f.count > dateI {
-                date = ymd.date(from: f[dateI]) ?? iso.date(from: f[dateI])
-            }
-            for code in [f[fromI], f[toI]] where code.count == 3 {
-                if let ap = gaz.airport(iata: code) {
-                    out.append(place(ap.name, kind: .airport, iso: ap.countryISO2,
-                                     lat: ap.latitude ?? 0, lon: ap.longitude ?? 0, start: date, end: date,
-                                     gazetteerID: ap.rawID))
-                }
-            }
-        }
-        Log.imports.info("Flighty CSV: parsed \(out.count) airport visits")
-        return out
+        FlightLog(url, radar: false).places
     }
 }
 
@@ -301,41 +273,7 @@ nonisolated enum SkratchParser {
 nonisolated enum FlightRadar24Parser {
     @MainActor
     static func parse(_ url: URL) -> [InferredPlace] {
-        guard let text = try? String(contentsOf: url, encoding: .utf8) else {
-            Log.imports.error("FlightRadar24: couldn't read file")
-            return []
-        }
-        let lines = text.components(separatedBy: .newlines)
-            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
-        // The export has a blank first line; find the real header row.
-        guard let headerIdx = lines.firstIndex(where: { $0.contains("From") && $0.contains("To") }) else {
-            Log.imports.error("FlightRadar24: no header row with From/To")
-            return []
-        }
-        let header = CSV.fields(lines[headerIdx])
-        func idx(_ name: String) -> Int? { header.firstIndex(of: name) }
-        guard let fromI = idx("From"), let toI = idx("To") else { return [] }
-        let dateI = idx("Date")
-        let gaz = GazetteerService.shared
-        let ymd = DateFormatter(); ymd.dateFormat = "yyyy-MM-dd"; ymd.timeZone = .gmt
-
-        var out: [InferredPlace] = []
-        for line in lines[(headerIdx + 1)...] {
-            let f = CSV.fields(line)
-            guard f.count > max(fromI, toI) else { continue }
-            var date: Date?
-            if let dateI, f.count > dateI {
-                date = ymd.date(from: f[dateI].trimmingCharacters(in: .whitespaces))
-            }
-            for field in [f[fromI], f[toI]] {
-                guard let iata = extractIATA(field), let ap = gaz.airport(iata: iata) else { continue }
-                out.append(place(ap.name, kind: .airport, iso: ap.countryISO2,
-                                 lat: ap.latitude ?? 0, lon: ap.longitude ?? 0, start: date, end: date,
-                                 gazetteerID: ap.rawID))
-            }
-        }
-        Log.imports.info("FlightRadar24: parsed \(out.count) airport visits from \(lines.count - headerIdx - 1) flights")
-        return out
+        FlightLog(url, radar: true).places
     }
 
     /// Pull the IATA code out of "City / Airport (IATA/ICAO)".
