@@ -80,6 +80,10 @@ struct ProfileView: View {
                         NavigationLink { LivedCalendar() } label: {
                             Label("Lived calendar", systemImage: "calendar").frame(maxWidth: .infinity)
                         }.buttonStyle(.bordered)
+                    } else if appState.currentStatus == .next {
+                        NavigationLink { DestinationLists() } label: {
+                            Label("Destination lists", systemImage: "list.bullet").frame(maxWidth: .infinity)
+                        }.buttonStyle(.bordered)
                     }
                     #endif
                     StatisticsSection().id("statistics")

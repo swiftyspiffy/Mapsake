@@ -664,17 +664,22 @@ final class MarkController {
         dateRange: MarkDateRange? = nil,
         existingDatePolicy: ExistingMarkDatePolicy = .preserveExisting,
         completionDate: Date? = .now,
-        tripPlanUpdate: TripPlanVisitUpdate? = nil
+        tripPlanUpdate: TripPlanVisitUpdate? = nil,
+        listUpdate: (key: String, payload: Data, expected: PersonalizationRevision)? = nil
     ) throws {
         guard let context else {
-            if tripPlanUpdate != nil { throw TripPlanStore.Failure.invalid }
+            if tripPlanUpdate != nil || listUpdate != nil { throw TripPlanStore.Failure.invalid }
             return
         }
         // Check the revision before touching any places, whether scheduling or recording a visit.
         var planRecord: SyncedConfigurationRecord?
         var planRecordBefore: (payload: Data?, updatedAt: Date, isDeleted: Bool)?
+        var configuration = listUpdate
         if let update = tripPlanUpdate {
-            let payload = try TripPlanStore.encoded(update.plan), key = TripPlanStore.key(update.plan.id)
+            configuration = (TripPlanStore.key(update.plan.id), try TripPlanStore.encoded(update.plan), update.expected)
+        }
+        if let update = configuration {
+            let payload = update.payload, key = update.key
             let rows = try context.fetch(FetchDescriptor<SyncedConfigurationRecord>(predicate: #Predicate { $0.key == key }))
             let previous = TravelPersonalization.winners(rows)[key]
             guard PersonalizationRevision(previous) == update.expected else { throw PersonalizationError.changedSinceEditing }
@@ -812,10 +817,12 @@ final class MarkController {
         if planRecord != nil {
             UserDefaults.standard.removeObject(forKey: "export.lastSignature")
         }
-        if status == .next, let planRecord, let update = tripPlanUpdate {
+        if status == .next, let planRecord, let update = configuration {
+            let title = listUpdate == nil ? String(localized: "Save trip plan") : String(localized: "Save list")
+            let additions = listUpdate == nil ? [] : inserted.map(BackupService.MarkDTO.init)
             TravelChangeHistoryStore.shared.record(TravelChangeHistory.Entry(
-                id: UUID(), date: .now, title: String(localized: "Save trip plan"),
-                before: originBeforeDates, after: changedDates.compactMap {
+                id: UUID(), date: .now, title: title,
+                before: originBeforeDates, after: additions + changedDates.compactMap {
                     insertedIDs.contains($0.mark.id) ? nil : BackupService.MarkDTO($0.mark)
                 }, tripsBefore: [], tripsAfter: [],
                 personalization: PersonalizationUndo(key: planRecord.key, before: update.expected.payload,

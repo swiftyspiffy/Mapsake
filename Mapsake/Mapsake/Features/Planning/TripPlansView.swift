@@ -18,6 +18,11 @@ struct TripPlansView: View {
         let shown = allPlans.filter { $0.archived == showArchived && (search.isEmpty || $0.title.localizedStandardContains(search)
             || $0.notes.localizedStandardContains(search) || $0.stops.contains { $0.title.localizedStandardContains(search) }) }
         List {
+            #if os(iOS) && !APPCLIP
+            NavigationLink { DestinationLists() } label: {
+                Label("Destination lists", systemImage: "list.bullet")
+            }
+            #endif
             Section {
                 Toggle("Archived plans", isOn: $showArchived)
                 if shown.isEmpty {

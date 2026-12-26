@@ -70,7 +70,8 @@ enum WhatsNew {
     static let releases: [WhatsNewRelease] = [
         WhatsNewRelease(id: "1.24", headline: String(localized: "Places and plans"), patchVersion: "1.24.0", items: [
             WhatsNewItem(icon: "airplane", title: String(localized: "Flight connections"), detail: String(localized: "Review layovers in Flighty and FlightRadar24 imports. A connection adds the airport without counting a country visit.")),
-            WhatsNewItem(icon: "calendar", title: String(localized: "Lived calendar"), detail: String(localized: "See recorded days and plans by country, preview a stay and export a day-by-day CSV."))
+            WhatsNewItem(icon: "calendar", title: String(localized: "Lived calendar"), detail: String(localized: "See recorded days and plans by country, preview a stay and export a day-by-day CSV.")),
+            WhatsNewItem(icon: "list.bullet", title: String(localized: "Destination lists"), detail: String(localized: "Organize places in Next into lists, see where you’ve saved the most and turn a list into a trip."))
         ]),
         WhatsNewRelease(id: "1.23", headline: String(localized: "Change of plans"), patchVersion: "1.23.2", items: [
             WhatsNewItem(icon: "calendar.badge.clock", title: String(localized: "Reschedule a trip"), detail: String(localized: "When you move an upcoming trip, dates set by the planner update in Next and Travel History. Completed visits and dates you edited stay the same."))

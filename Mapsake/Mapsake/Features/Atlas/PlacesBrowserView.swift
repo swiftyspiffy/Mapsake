@@ -99,6 +99,10 @@ struct PlacesBrowserView: View {
                         NavigationLink { LivedCalendar() } label: {
                             Label("Lived calendar", systemImage: "calendar").frame(maxWidth: .infinity)
                         }.buttonStyle(.bordered).tint(accent)
+                    } else if status == .next {
+                        NavigationLink { DestinationLists() } label: {
+                            Label("Destination lists", systemImage: "list.bullet").frame(maxWidth: .infinity)
+                        }.buttonStyle(.bordered)
                     }
                     #endif
                     KindPicker(kind: $kind, accent: accent)
