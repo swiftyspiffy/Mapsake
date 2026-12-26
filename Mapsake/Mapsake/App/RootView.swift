@@ -247,6 +247,10 @@ struct RootView: View {
     @State private var queuedReview: ReviewMilestone?
     @State private var showPhotoExplorer = false
     @State private var deepLinkImportSource: String?
+    #if targetEnvironment(macCatalyst)
+    @State private var showingWorkspace = false
+    @State private var workspaceImport: ImportSource?
+    #endif
     @State private var showPlatformFileImporter = false
     @State private var isFileDropTargeted = false
     @State private var syncStatus = DataSyncStatus.shared
@@ -870,6 +874,21 @@ struct RootView: View {
             #endif
             if !showLaunch { TripPlanLifecycleObserver().environment(marks) }
         }
+        #if targetEnvironment(macCatalyst)
+        .onReceive(NotificationCenter.default.publisher(for: .mapsakeWorkspace)) { _ in
+            if !showLaunch, !appLock.isLocked, !importer.presented { showingWorkspace = true }
+        }
+        .fullScreenCover(isPresented: $showingWorkspace, onDismiss: {
+            if let source = workspaceImport {
+                workspaceImport = nil
+                appState.pendingImport = source
+            }
+        }) {
+            TravelWorkspace { urls in
+                workspaceImport = urls.count == 1 ? .backup(urls[0]) : .backupBatch(urls)
+            }.environment(marks).environment(appState)
+        }
+        #endif
         .onReceive(NotificationCenter.default.publisher(for: .mapsakeOpenFiles)) { _ in
             showPlatformFileImporter = true
         }

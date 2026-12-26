@@ -111,10 +111,19 @@ struct BulkPlaceEditView: View {
     @State private var errorText: String?
     @State private var completedText: String?
 
+    /// An edit opened from a selection must stay within that selection, even after a search.
+    private let scope: Set<UUID>?
+
+    init(selectedIDs: Set<UUID>? = nil) {
+        scope = selectedIDs
+        _selectedIDs = State(initialValue: selectedIDs ?? [])
+    }
+
     private var shownMarks: [PlaceMark] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         return marks.marks.filter { mark in
-            query.isEmpty || mark.name.localizedCaseInsensitiveContains(query)
+            guard scope?.contains(mark.id) ?? true else { return false }
+            return query.isEmpty || mark.name.localizedCaseInsensitiveContains(query)
                 || (mark.subtitle?.localizedCaseInsensitiveContains(query) == true)
         }
     }
@@ -169,7 +178,7 @@ struct BulkPlaceEditView: View {
             }
 
             Section {
-                Button(selectedIDs.count == shownMarks.count && !shownMarks.isEmpty
+                Button(!shownMarks.isEmpty && shownMarks.allSatisfy { selectedIDs.contains($0.id) }
                        ? "Clear visible selection" : "Select all visible") {
                     let visible = Set(shownMarks.map(\.id))
                     if !visible.isEmpty, visible.isSubset(of: selectedIDs) {

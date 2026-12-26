@@ -489897,6 +489897,386 @@
           }
         }
       }
+    },
+    "Travel workspace": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiseübersicht"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio de viajes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace de voyage"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Area viaggi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行ワークスペース"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여행 작업 공간"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espaço de viagens"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обзор путешествий"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Огляд подорожей"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旅行工作区"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matkatyötila"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Работна област за пътувания"
+          }
+        }
+      }
+    },
+    "Export KML": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KML exportieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar KML"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter en KML"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esporta KML"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KMLを書き出す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KML 내보내기"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar KML"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспорт KML"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експорт KML"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出 KML"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vie KML"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Експортиране на KML"
+          }
+        }
+      }
+    },
+    "Drop files or a folder here. Review up to 25 CSV, Excel, JSON or HTML files at a time.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege Dateien oder einen Ordner hier ab. Prüfe bis zu 25 CSV-, Excel-, JSON- oder HTML-Dateien auf einmal."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suelta archivos o una carpeta aquí. Revisa hasta 25 archivos CSV, Excel, JSON o HTML a la vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déposez ici des fichiers ou un dossier. Vérifiez jusqu’à 25 fichiers CSV, Excel, JSON ou HTML à la fois."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina qui file o una cartella. Controlla fino a 25 file CSV, Excel, JSON o HTML alla volta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルかフォルダをここにドロップします。CSV、Excel、JSON、HTMLを一度に25件まで確認できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기에 파일 또는 폴더를 놓으세요. CSV, Excel, JSON 또는 HTML 파일을 한 번에 25개까지 검토할 수 있습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solte arquivos ou uma pasta aqui. Revise até 25 arquivos CSV, Excel, JSON ou HTML por vez."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетащите сюда файлы или папку. Проверяйте до 25 файлов CSV, Excel, JSON или HTML за раз."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетягніть сюди файли або папку. Перевіряйте до 25 файлів CSV, Excel, JSON чи HTML за раз."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将文件或文件夹拖放到此处。一次可检查最多 25 个 CSV、Excel、JSON 或 HTML 文件。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pudota tiedostot tai kansio tähän. Tarkista kerralla enintään 25 CSV-, Excel-, JSON- tai HTML-tiedostoa."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пуснете файлове или папка тук. Прегледайте до 25 файла CSV, Excel, JSON или HTML наведнъж."
+          }
+        }
+      }
+    },
+    "Select rows to locate them. Review includes every row in the checked files.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle Zeilen aus, um sie auf der Karte zu sehen. Geprüft werden alle Zeilen der markierten Dateien."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecciona filas para ubicarlas. La revisión incluye todas las filas de los archivos marcados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez des lignes pour les situer. Toutes les lignes des fichiers cochés seront vérifiées."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona le righe per localizzarle. La verifica include tutte le righe dei file selezionati."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "行を選ぶと地図に表示します。チェックしたファイルの全行が確認対象です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "행을 선택하면 지도에 표시됩니다. 선택한 파일의 모든 행이 검토에 포함됩니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selecione linhas para localizá-las. A revisão inclui todas as linhas dos arquivos marcados."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите строки для показа на карте. Проверяются все строки отмеченных файлов."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть рядки для показу на карті. Перевіряються всі рядки позначених файлів."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择行以在地图上定位。检查范围包括所选文件的全部行。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse rivit nähdäksesi ne kartalla. Tarkistus sisältää valittujen tiedostojen kaikki rivit."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изберете редове, за да ги видите на картата. Прегледът включва всички редове в отметнатите файлове."
+          }
+        }
+      }
+    },
+    "On Mac, press ⇧⌘L to review files beside a map, edit places together and export selected pins as KML.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drücke auf dem Mac ⇧⌘L, um Dateien neben einer Karte zu prüfen, Orte gemeinsam zu bearbeiten und ausgewählte Stecknadeln als KML zu exportieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el Mac, pulsa ⇧⌘L para revisar archivos junto al mapa, editar lugares en grupo y exportar los puntos seleccionados en KML."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur Mac, appuyez sur ⇧⌘L pour vérifier les fichiers à côté de la carte, modifier plusieurs lieux et exporter les repères sélectionnés en KML."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su Mac premi ⇧⌘L per controllare i file accanto alla mappa, modificare più luoghi ed esportare i segnaposti selezionati in KML."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macでは⇧⌘Lで地図とファイルを並べて確認し、場所の一括編集や選択したピンのKML出力ができます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac에서 ⇧⌘L을 눌러 지도 옆에서 파일을 검토하고 여러 장소를 편집하거나 선택한 핀을 KML로 내보내세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Mac, pressione ⇧⌘L para revisar arquivos ao lado do mapa, editar lugares em grupo e exportar os pontos selecionados em KML."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На Mac нажмите ⇧⌘L, чтобы проверить файлы рядом с картой, изменить несколько мест и экспортировать выбранные метки в KML."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На Mac натисніть ⇧⌘L, щоб переглянути файли поруч із картою, змінити кілька місць і експортувати вибрані позначки у KML."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Mac 上按 ⇧⌘L 可对照地图查看文件、批量编辑地点并将选中的标记导出为 KML。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paina Macissa ⇧⌘L, niin voit tarkistaa tiedostot kartan vieressä, muokata kohteita yhdessä ja viedä valitut nastat KML-muodossa."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На Mac натиснете ⇧⌘L, за да прегледате файловете до картата, да редактирате няколко места и да експортирате избраните карфици като KML."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

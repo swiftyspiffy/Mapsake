@@ -73,6 +73,11 @@ struct ProfileView: View {
                     header
                         .tourAnchor(.profile).id("header")
                     QuickAccessView(open: openQuickAccess).id("quickAccess")
+                    #if targetEnvironment(macCatalyst)
+                    Button { PlatformCommand.post(.mapsakeWorkspace) } label: {
+                        Label("Travel workspace", systemImage: "rectangle.split.2x1").frame(maxWidth: .infinity)
+                    }.buttonStyle(.bordered)
+                    #endif
                     featureGrid.id("features")
                     inventorySection.id("inventory")
                     #if os(iOS) && !APPCLIP

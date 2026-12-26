@@ -17,6 +17,7 @@ enum PlatformCommand {
 extension Notification.Name {
     static let mapsakeSelectTab = Notification.Name("mapsake.command.selectTab")
     static let mapsakeOpenRecord = Notification.Name("mapsake.command.openRecord")
+    static let mapsakeWorkspace = Notification.Name("mapsake.command.workspace")
     static let mapsakeOpenFiles = Notification.Name("mapsake.command.openFiles")
     static let mapsakeAtlasMode = Notification.Name("mapsake.command.atlasMode")
 }
@@ -26,7 +27,10 @@ struct MapsakeCommands: Commands {
         CommandGroup(after: .newItem) {
             Button("Add a place") { PlatformCommand.post(.mapsakeOpenRecord) }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
-            #if !targetEnvironment(macCatalyst)
+            #if targetEnvironment(macCatalyst)
+            Button("Travel workspace") { PlatformCommand.post(.mapsakeWorkspace) }
+                .keyboardShortcut("l", modifiers: [.command, .shift])
+            #else
             // AppDelegate replaces Catalyst's reserved Open menu command.
             Button("Review travel files…") { PlatformCommand.post(.mapsakeOpenFiles) }
                 .keyboardShortcut("o", modifiers: .command)
