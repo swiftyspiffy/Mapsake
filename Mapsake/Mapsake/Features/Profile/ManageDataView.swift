@@ -199,7 +199,7 @@ struct ManageDataView: View {
         }
         .sheet(item: $pendingExport, onDismiss: finishAuthorizedExport) { format in
             ExportPINAuthorizationView(
-                format: format,
+                format: format.rawValue,
                 appLock: AppLockController.shared,
                 onAuthorized: {
                     authorizedExport = format
@@ -547,8 +547,8 @@ private struct PDFExportOptionsView: View {
     }
 }
 
-private struct ExportPINAuthorizationView: View {
-    let format: DataExportFormat
+struct ExportPINAuthorizationView: View {
+    let format: String
     let appLock: AppLockController
     let onAuthorized: () -> Void
     @Environment(\.dismiss) private var dismiss
@@ -559,7 +559,7 @@ private struct ExportPINAuthorizationView: View {
             AppLockPINPad(
                 pin: $pin,
                 title: Text("Authorize export"),
-                detail: Text("Enter your Mapsake PIN before creating the \(format.rawValue) export."),
+                detail: Text("Enter your Mapsake PIN before creating the \(format) export."),
                 actionTitle: "Export",
                 action: verify)
                 .overlay(alignment: .bottom) {
@@ -674,7 +674,7 @@ struct DuplicatePlaceRepairView: View {
         .sheet(item: $backupFile) { ActivityView(items: [$0.url]) }
         .sheet(isPresented: $authorizeBackupExport, onDismiss: finishAuthorizedBackupExport) {
             ExportPINAuthorizationView(
-                format: .json,
+                format: DataExportFormat.json.rawValue,
                 appLock: AppLockController.shared,
                 onAuthorized: {
                     backupExportAuthorized = true

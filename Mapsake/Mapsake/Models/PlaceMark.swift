@@ -182,6 +182,15 @@ struct VisitDuration {
     static func visits(_ marks: [PlaceMark], within window: DateInterval?, calendar: Calendar) -> Self {
         var result = Self()
         var previousDay: Date?
+        // Foundation can return a UTC day ordinal for a local date. Normalize each
+        // instant with its own offset so late evenings and DST boundaries stay local.
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = .gmt
+        let zone = calendar.timeZone
+        func dayIndex(_ date: Date) -> Int? {
+            let local = date.addingTimeInterval(TimeInterval(zone.secondsFromGMT(for: date)))
+            return utc.ordinality(of: .day, in: .era, for: local)
+        }
         for mark in marks {
             if let override = mark.dayCountOverride {
                 // A count can only be assigned to a particular year when the visit fits in it.
@@ -199,17 +208,17 @@ struct VisitDuration {
                 let end = max(start, mark.endDate ?? start)
                 let lower = max(start, window?.start ?? start)
                 let upper = min(end, window?.end.addingTimeInterval(-1) ?? end)
-                guard lower <= upper, let first = calendar.ordinality(of: .day, in: .era, for: lower) else { continue }
+                guard lower <= upper, let first = dayIndex(lower) else { continue }
                 if lower == upper {
                     result.dates.insert(first)
-                } else if let last = calendar.ordinality(of: .day, in: .era, for: upper), first <= last {
+                } else if let last = dayIndex(upper), first <= last {
                     result.dates.insert(integersIn: first...last)
                 }
             } else {
                 for day in mark.presenceDays where day != previousDay {
                     previousDay = day
                     if let window, day < window.start || day >= window.end { continue }
-                    if let value = calendar.ordinality(of: .day, in: .era, for: day) {
+                    if let value = dayIndex(day) {
                         result.dates.insert(value)
                     }
                 }

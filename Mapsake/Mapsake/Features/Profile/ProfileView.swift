@@ -75,6 +75,13 @@ struct ProfileView: View {
                     QuickAccessView(open: openQuickAccess).id("quickAccess")
                     featureGrid.id("features")
                     inventorySection.id("inventory")
+                    #if os(iOS) && !APPCLIP
+                    if appState.currentStatus == .lived {
+                        NavigationLink { LivedCalendar() } label: {
+                            Label("Lived calendar", systemImage: "calendar").frame(maxWidth: .infinity)
+                        }.buttonStyle(.bordered)
+                    }
+                    #endif
                     StatisticsSection().id("statistics")
                 }
                 .scrollTargetLayout()

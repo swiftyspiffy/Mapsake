@@ -94,6 +94,13 @@ struct PlacesBrowserView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
+                    #if os(iOS) && !APPCLIP
+                    if status == .lived {
+                        NavigationLink { LivedCalendar() } label: {
+                            Label("Lived calendar", systemImage: "calendar").frame(maxWidth: .infinity)
+                        }.buttonStyle(.bordered).tint(accent)
+                    }
+                    #endif
                     KindPicker(kind: $kind, accent: accent)
                     if kind == .country { countryControls }
                     sortBar
