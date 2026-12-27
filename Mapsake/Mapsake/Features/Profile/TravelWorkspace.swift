@@ -178,7 +178,10 @@ private struct WorkspacePlaces: View {
                     type: UTType(filenameExtension: "kml") ?? .xml) { WorkspaceRow.kml(points) }
                     .disabled(chosen.isEmpty || points.isEmpty)
                 Button { editing = true } label: { Label("Bulk edit places", systemImage: "pencil") }
-                    .buttonStyle(.borderedProminent).disabled(chosen.isEmpty)
+                    .buttonStyle(.borderedProminent)
+                    .tint(Theme.controlTint)
+                    .foregroundStyle(Theme.controlForeground)
+                    .disabled(chosen.isEmpty)
                     .keyboardShortcut("e", modifiers: [.command, .shift])
             }.padding()
         }
@@ -261,7 +264,11 @@ private struct WorkspaceFileReview: View {
                     .font(.callout).foregroundStyle(.secondary)
                 Spacer()
                 Text(verbatim: "\(included.count) / \(files.count)").monospacedDigit()
-                Button("Review") { review(included) }.buttonStyle(.borderedProminent).disabled(included.isEmpty)
+                Button("Review") { review(included) }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Theme.controlTint)
+                    .foregroundStyle(Theme.controlForeground)
+                    .disabled(included.isEmpty)
             }.padding()
         }
     }

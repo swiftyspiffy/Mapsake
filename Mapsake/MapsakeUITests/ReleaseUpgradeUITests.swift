@@ -68,8 +68,8 @@ final class ReleaseUpgradeUITests: XCTestCase {
                 XCTAssertTrue(expectsAnnouncement, "A maintenance update must not repeat the previous announcement")
                 XCTAssertFalse(acknowledgedReleaseNotes, "Release notes must not reappear after acknowledgement")
                 usable(app.buttons["Continue"])
-                usable(app.staticTexts["Change of plans"])
-                for title in ["1.23.2", "Reschedule a trip"] {
+                usable(app.staticTexts["Places and plans"])
+                for title in ["1.24.0", "Flight connections", "Lived calendar", "Destination lists", "Travel workspace"] {
                     XCTAssertTrue(app.staticTexts[title].exists, "Missing announcement: \(title)")
                 }
                 capture("Updated Release notes before acknowledgement")

@@ -366,7 +366,7 @@ final class Release11110Tests: XCTestCase {
             )
         }
 
-        XCTAssertEqual(prominentButtons, 19,
+        XCTAssertEqual(prominentButtons, 21,
                        "Review the global contrast audit whenever a prominent button is added.")
         XCTAssertEqual(opaqueNeutralFills, 16,
                        "Review the global contrast audit whenever an opaque neutral control is added.")
