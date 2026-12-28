@@ -55,6 +55,46 @@ struct InviteResult: Identifiable {
     let message: String
 }
 
+/// Keep the displayed alert stable when a second result arrives during a transition.
+struct RootPrompts {
+    enum Prompt {
+        case result(InviteResult)
+        case checkpoint(ImportCheckpointManifest)
+
+        var title: String {
+            switch self {
+            case .result(let result): result.title
+            case .checkpoint(let checkpoint):
+                switch checkpoint.kind {
+                case .photos: String(localized: "Continue mapping your photos?")
+                case .immich: String(localized: "Continue mapping your Immich library?")
+                case .yandex: String(localized: "Continue mapping your Yandex Disk folder?")
+                }
+            }
+        }
+    }
+
+    var result: InviteResult?
+    var checkpoint: ImportCheckpointManifest?
+    var presented: Prompt?
+    var resume: (checkpoint: ImportCheckpointManifest, startOver: Bool)?
+
+    var isWaiting: Bool {
+        presented == nil && (resume != nil || result != nil || checkpoint != nil)
+    }
+
+    mutating func presentNext() {
+        guard isWaiting, resume == nil else { return }
+        if let result {
+            presented = .result(result)
+            self.result = nil
+        } else if let checkpoint {
+            presented = .checkpoint(checkpoint)
+            self.checkpoint = nil
+        }
+    }
+}
+
 /// App-wide NotificationCenter observers, bundled into one modifier so RootView's body stays within
 /// the SwiftUI type-checker's complexity budget.
 private struct AppNotificationObservers: ViewModifier {
@@ -217,11 +257,7 @@ struct RootView: View {
     // user's finger. Keeping a separate origin prevents cumulative translation drift.
     @State private var bubbleOffset: CGSize = .zero
     @State private var bubbleDragOrigin: CGSize?
-    @State private var pendingImportCheckpoint: ImportCheckpointManifest?
-
-    // Friends universal link: user-visible result of opening an invite link (success or error),
-    // shown as an alert instead of the old silent swallow.
-    @State private var inviteResult: InviteResult?
+    @State private var prompts = RootPrompts()
     @State private var acceptingInvite = false
 
     // New-user guided tour: nil = not running, else the current step index into `tourSteps`.
@@ -984,26 +1020,28 @@ struct RootView: View {
             onConfigurationApplied: { scheduleExport() },
             onReviewMilestone: { requestReviewIfEligible($0) })))
         return navigation
-        .alert(item: $inviteResult) { result in
-            Alert(
-                title: Text(result.title),
-                message: Text(result.message),
-                dismissButton: .default(Text("OK")))
-        }
-        .alert(checkpointPromptTitle, isPresented: Binding(
-            get: { !showLaunch && hasOnboarded && pendingImportCheckpoint != nil },
-            set: { if !$0 { pendingImportCheckpoint = nil } }
-        )) {
-            Button("Continue") { resumeCheckpoint(startOver: false) }
-            Button("Start over", role: .destructive) { resumeCheckpoint(startOver: true) }
-            Button("Not now", role: .cancel) { pendingImportCheckpoint = nil }
-        } message: {
-            if let checkpoint = pendingImportCheckpoint {
+        .alert(prompts.presented?.title ?? "", isPresented: Binding(
+            get: { prompts.presented != nil },
+            set: { if !$0 { prompts.presented = nil } }
+        ), presenting: prompts.presented) { prompt in
+            switch prompt {
+            case .result:
+                Button("OK", role: .cancel) {}
+            case .checkpoint(let checkpoint):
+                Button("Continue") { prompts.resume = (checkpoint, false) }
+                Button("Start over", role: .destructive) { prompts.resume = (checkpoint, true) }
+                Button("Not now", role: .cancel) {}
+            }
+        } message: { prompt in
+            switch prompt {
+            case .result(let result):
+                Text(result.message)
+            case .checkpoint(let checkpoint):
                 Text("Mapsake saved progress at \(checkpoint.processed.formatted()) of \(checkpoint.total.formatted()) items. Continue where you left off?")
             }
         }
-        // A celebratory tap when a friend invite resolves (added/your link/error all surface here).
-        .mapsakeSensoryFeedback(.success, trigger: inviteResult?.id)
+        .task(id: canPresentPrompt) { await presentNextPrompt() }
+        .mapsakeSensoryFeedback(.success, trigger: prompts.result?.id)
         // Start the new-user tour at the right moment (launch finished, import done, armed, or requested).
         .onChange(of: showLaunch) { _, showing in
             startTourIfReady()
@@ -1019,7 +1057,7 @@ struct RootView: View {
                         ImportCheckpointRepository.shared.pending
                     }.value
                     guard importer.model == nil else { return }
-                    pendingImportCheckpoint = checkpoint
+                    prompts.checkpoint = checkpoint
                 }
                 #if DEBUG || BENCH
                 let benchQuietInteraction = BenchMode.suppressBackgroundWork
@@ -1411,7 +1449,7 @@ struct RootView: View {
         }
         if !toMark.isEmpty {
             marks.ensureMarked(all: toMark, .visited)
-            inviteResult = InviteResult(title: "Added \(toMark.count) place\(toMark.count == 1 ? "" : "s")", message: "From what you shared.")
+            prompts.result = InviteResult(title: "Added \(toMark.count) place\(toMark.count == 1 ? "" : "s")", message: "From what you shared.")
         }
     }
 
@@ -1422,12 +1460,12 @@ struct RootView: View {
         guard let q = comps?.queryItems?.first(where: { $0.name == "q" })?.value, !q.isEmpty else { return }
         let status = TravelStatus(rawValue: comps?.queryItems?.first { $0.name == "status" }?.value ?? "visited") ?? .visited
         guard let place = GazetteerService.shared.search(q, limit: 1).first else {
-            inviteResult = InviteResult(title: "Couldn't find that place", message: "No match for \"\(q)\".")
+            prompts.result = InviteResult(title: "Couldn't find that place", message: "No match for \"\(q)\".")
             Log.imports.error("Mark intent: no gazetteer match for \(q, privacy: .public)")
             return
         }
         if !marks.isMarked(place, status) { marks.toggle(place, status) }
-        inviteResult = InviteResult(title: "Marked \(place.localizedName)", message: "Added to \(status.title).")
+        prompts.result = InviteResult(title: "Marked \(place.localizedName)", message: "Added to \(status.title).")
         Log.imports.info("Mark intent: \(place.name, privacy: .public) as \(status.rawValue, privacy: .public)")
     }
 
@@ -1444,13 +1482,13 @@ struct RootView: View {
         // 0. Resolve the token to the owner's share code. A missing Invite means the link was deleted
         // or was never valid.
         guard let owner = await FriendShareService.shared.fetchInvite(token: token) else {
-            inviteResult = InviteResult(title: String(localized: "Link not found"),
+            prompts.result = InviteResult(title: String(localized: "Link not found"),
                                         message: String(localized: "This invite link is no longer valid. Ask your friend to send you a new one."))
             return
         }
         // Invites are time-limited (legacy invites have no expiry → always valid).
         if let expires = owner.expiresAt, expires < Date() {
-            inviteResult = InviteResult(title: String(localized: "Link expired"),
+            prompts.result = InviteResult(title: String(localized: "Link expired"),
                                         message: String(localized: "This invite link has expired. Ask your friend to send you a new one."))
             return
         }
@@ -1458,7 +1496,7 @@ struct RootView: View {
 
         // Opening your own link shouldn't add yourself.
         if let mine = marks.profile?.shareCode, mine == ownerCode {
-            inviteResult = InviteResult(
+            prompts.result = InviteResult(
                 title: String(localized: "This is your link. Take it back."),
                 message: String(localized: "Send this link to anyone. When they open it, you'll both become friends: they'll see your map and you'll see theirs."))
             return
@@ -1470,7 +1508,7 @@ struct RootView: View {
             sender = try await FriendShareService.shared.fetchSharedMap(code: ownerCode)
         } catch {
             Log.sync.error("Accept invite fetch failed")
-            inviteResult = InviteResult(
+            prompts.result = InviteResult(
                 title: String(localized: "Couldn't reach iCloud"),
                 message: (error as? FriendShareError)?.errorDescription
                     ?? String(localized: "That invite link's map couldn't be found. Ask your friend to share again."))
@@ -1484,7 +1522,7 @@ struct RootView: View {
         // Back up the roster now so a just-added friend survives even before the next refresh.
         FriendRoster.save(((try? context.fetch(FetchDescriptor<Friend>())) ?? []).filter(\.isIncoming))
         Log.sync.info("Added friend from invite:")
-        inviteResult = InviteResult(
+        prompts.result = InviteResult(
             title: String(localized: "Added. Find them in your Friends list."),
             message: String(localized: "Friends share their maps with you over iCloud. Tap one to explore their globe, passport, and achievements."))
         openFriend(friendID)
@@ -1567,8 +1605,17 @@ struct RootView: View {
               hasOnboarded, tourStep == nil, !appState.tourPending, !appState.startTourRequested,
               !appLock.isLocked, !showAchievementCelebration, whatsNewRelease == nil,
               !awaitingFirstSave, !showPassportSuggestion, !showReturnSuggestion else { return false }
-        let windows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
-        return !windows.isEmpty && windows.allSatisfy { $0.rootViewController?.presentedViewController == nil }
+        return !prompts.isWaiting && prompts.presented == nil && presenterAvailable
+    }
+
+    private var presenterAvailable: Bool {
+        let windows = UIApplication.shared.connectedScenes
+            .filter { $0.activationState == .foregroundActive }
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+        return !windows.isEmpty && windows.allSatisfy { window in
+            guard let root = window.rootViewController else { return false }
+            return root.presentedViewController == nil && root.transitionCoordinator == nil
+        }
     }
 
     private func requestReviewIfEligible(_ milestone: ReviewMilestone) {
@@ -1906,30 +1953,48 @@ struct RootView: View {
         Log.app.info("Bootstrap complete: \(marks.marks.count) marks loaded")
     }
 
-    private var checkpointPromptTitle: String {
-        switch pendingImportCheckpoint?.kind {
-        case .photos: String(localized: "Continue mapping your photos?")
-        case .immich: String(localized: "Continue mapping your Immich library?")
-        case .yandex: String(localized: "Continue mapping your Yandex Disk folder?")
-        case nil: String(localized: "Continue mapping locations?")
-        }
+    private var canPresentPrompt: Bool {
+        prompts.isWaiting && scenePhase == .active && !showLaunch && hasOnboarded
+            && !appLock.isLocked && whatsNewRelease == nil && !showAchievementCelebration
+            && tourStep == nil && !importer.presented
     }
 
-    private func resumeCheckpoint(startOver: Bool) {
-        guard let checkpoint = pendingImportCheckpoint else { return }
+    private func presentNextPrompt() async {
+        guard canPresentPrompt else { return }
+        // SwiftUI resets the alert binding before UIKit finishes dismissing it.
+        // Wait for the presenter before opening another alert or the import cover.
+        repeat {
+            do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
+            guard !Task.isCancelled, canPresentPrompt else { return }
+        } while !presenterAvailable
+
+        if let request = prompts.resume {
+            prompts.resume = nil
+            if importer.model == nil, resumeCheckpoint(request.checkpoint, startOver: request.startOver) { return }
+        }
+        if importer.model != nil { prompts.checkpoint = nil }
+        prompts.presentNext()
+    }
+
+    private func resumeCheckpoint(_ checkpoint: ImportCheckpointManifest, startOver: Bool) -> Bool {
         let kind = checkpoint.kind
         let source: ImportSource
         switch kind {
         case .photos: source = .photos
         case .immich: source = .immich
         case .yandex:
-            guard let selection = try? JSONDecoder().decode(YandexDiskSelection.self, from: Data(checkpoint.sourceIdentity.utf8)) else { return }
+            guard let selection = try? JSONDecoder().decode(YandexDiskSelection.self, from: Data(checkpoint.sourceIdentity.utf8)) else { return false }
             source = .yandexDisk(selection)
         }
-        if startOver { ImportCheckpointRepository.shared.clear() }
-        pendingImportCheckpoint = nil
+        let repository = ImportCheckpointRepository.shared
+        if startOver {
+            guard repository.clear(ifMatching: checkpoint) else { return false }
+        } else {
+            guard repository.pending == checkpoint else { return false }
+        }
         importer.start(source)
         Log.imports.info("Import checkpoint prompt: \(startOver ? "start over" : "continue", privacy: .public) \(kind.rawValue, privacy: .public)")
+        return true
     }
 
     /// Snapshot of data-scale counts for the performance dataset (the inputs that drive render +

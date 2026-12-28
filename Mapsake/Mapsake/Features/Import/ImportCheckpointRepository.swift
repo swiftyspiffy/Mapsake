@@ -178,6 +178,15 @@ nonisolated final class ImportCheckpointRepository: @unchecked Sendable {
         lock.withLock { clearLocked() }
     }
 
+    /// A recovery alert can outlive the import it describes.
+    func clear(ifMatching checkpoint: ImportCheckpointManifest) -> Bool {
+        lock.withLock {
+            guard readManifest() == checkpoint else { return false }
+            clearLocked()
+            return true
+        }
+    }
+
     private func append<T: Encodable>(_ value: T, prefix: String, processed: Int, total: Int,
                                       nextPage: Int?, downloadComplete: Bool?, sourceIdentity: String? = nil) {
         lock.withLock {
