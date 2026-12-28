@@ -12,6 +12,19 @@ import XCTest
 @testable import Mapsake
 
 final class PhotoMetaBench: XCTestCase {
+    func testPhotoPlaceExclusionsCombineCityAndCountryRules() {
+        let places = [
+            "city:1": ConstellationPlace(key: "city:1", name: "A", countryISO2: "FR", lat: 1, lon: 1),
+            "city:2": ConstellationPlace(key: "city:2", name: "B", countryISO2: "FR", lat: 2, lon: 2),
+            "city:3": ConstellationPlace(key: "city:3", name: "C", countryISO2: "DE", lat: 3, lon: 3),
+            "city:4": ConstellationPlace(key: "city:4", name: "D", countryISO2: "DE", lat: 4, lon: 4)
+        ]
+        let rules = ["country:fr": "France", "city:3": "C", "invalid": "Ignored"]
+        XCTAssertEqual(PhotoIndexCoordinator.excludedPlaceKeys(in: places, by: rules),
+                       ["city:1", "city:2", "city:3"])
+        XCTAssertTrue(PhotoIndexCoordinator.excludedPlaceKeys(in: places, by: [:]).isEmpty)
+    }
+
     func testUnchangedImmichSnapshotKeepsMetadataTimestamp() throws {
         try XCTSkipUnless(Bench.allowsPersistentStores)
         PhotoMetadataStore.reset()

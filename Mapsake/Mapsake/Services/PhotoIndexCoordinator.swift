@@ -75,15 +75,22 @@ nonisolated enum PhotoIndexCoordinator {
         var disallowed = Set(assets.keys).subtracting(PhotoMetadataStore.sharedFilteredSpots().map(\.id))
         let blacklist = RecordSettings.blacklist
         if !blacklist.isEmpty {
-            let places = ConstellationIndex.loadPlaces()
-            for (assetID, asset) in assets {
-                guard let place = places[asset.placeKey], isExcluded(place, by: blacklist) else { continue }
+            let excluded = excludedPlaceKeys(in: ConstellationIndex.loadPlaces(), by: blacklist)
+            for (assetID, asset) in assets where excluded.contains(asset.placeKey) {
                 disallowed.insert(assetID)
             }
         }
         ConstellationIndex.remove(disallowed)
         Log.imports.info("Photo filters changed: \(disallowed.count, privacy: .public) visual asset(s) removed, reason=\(reason, privacy: .public)")
         NotificationCenter.default.post(name: .photoIndexDidChange, object: nil)
+    }
+
+    /// Photos at the same place share all exclusion checks, including region geometry.
+    static func excludedPlaceKeys(in places: [String: ConstellationPlace],
+                                  by blacklist: [String: String]) -> Set<String> {
+        Set(places.compactMap { key, place in
+            isExcluded(place, by: blacklist) ? key : nil
+        })
     }
 
     private static func isExcluded(_ place: ConstellationPlace, by blacklist: [String: String]) -> Bool {
