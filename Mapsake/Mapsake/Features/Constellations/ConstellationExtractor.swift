@@ -76,6 +76,7 @@ nonisolated enum ConstellationExtractor {
                                     onAsset: (@Sendable (String, ConstellationIndex.IndexedAsset) -> Void)? = nil) async -> BatchResult {
         var result = BatchResult()
         let revision = printRevision
+        ConstellationIndex.prepareForExtraction(printRevision: revision)
         let unknown = ConstellationMotif.unknownLabelIDs()
         if !unknown.isEmpty {
             Log.constellations.error("Motif labels missing from this OS taxonomy: \(unknown.joined(separator: ", "), privacy: .public)")
@@ -86,7 +87,8 @@ nonisolated enum ConstellationExtractor {
         var pendingPlaces: [String: ConstellationPlace] = [:]
         func commit() {
             guard !pendingAssets.isEmpty else { return }
-            ConstellationIndex.merge(assets: pendingAssets, places: pendingPlaces, printRevision: revision)
+            ConstellationIndex.merge(assets: pendingAssets, places: pendingPlaces,
+                                     printRevision: revision, asCheckpoint: true)
             pendingAssets = [:]; pendingPlaces = [:]
         }
 
@@ -127,6 +129,7 @@ nonisolated enum ConstellationExtractor {
             onProgress?(i + 1, planned.count)
         }
         commit()
+        ConstellationIndex.compact()
         Log.constellations.info("Extractor done: \(result.indexed) indexed, \(result.cloudMisses.count) cloud misses, \(result.failed) failed")
         return result
     }

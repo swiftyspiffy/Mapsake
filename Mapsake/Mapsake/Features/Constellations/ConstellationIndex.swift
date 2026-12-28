@@ -30,6 +30,26 @@ nonisolated extension ConstellationIndex {
         var indexedAt: Date?
         var assets: [String: IndexedAsset]
         var places: [String: ConstellationPlace]
+        // Older snapshots have no generation. Their first update writes a new snapshot.
+        var generation: UUID?
+
+        func accepts(printRevision revision: Int) -> Bool {
+            version == ConstellationIndex.schemaVersion && (printRevision == 0 || printRevision == revision)
+        }
+
+        mutating func apply(_ batch: Cache) {
+            assets.merge(batch.assets) { _, new in new }
+            places.merge(batch.places) { old, _ in old }
+            indexedAt = batch.indexedAt
+        }
+    }
+
+    private static var batchesDirectory: URL? {
+        directory?.appendingPathComponent("batches", isDirectory: true)
+    }
+
+    private static func batchURL(in directory: URL, generation: UUID, number: Int) -> URL {
+        directory.appendingPathComponent("\(generation.uuidString)-\(number).json")
     }
 
     nonisolated private static var directory: URL? {
@@ -47,8 +67,9 @@ nonisolated extension ConstellationIndex {
         return dir
     }
 
-    nonisolated(unsafe) private static let memoLock = NSLock()
+    private static let memoLock = NSLock()
     nonisolated(unsafe) private static var memoized: Cache?
+    nonisolated(unsafe) private static var pendingBatches = 0
 
     nonisolated static func loadAssets() -> [String: IndexedAsset] { loadCache().assets }
     nonisolated static func loadPlaces() -> [String: ConstellationPlace] { loadCache().places }
@@ -61,7 +82,13 @@ nonisolated extension ConstellationIndex {
 
     nonisolated private static func loadCache() -> Cache {
         memoLock.lock(); defer { memoLock.unlock() }
+        return loadLocked()
+    }
+
+    /// Hold memoLock across each read-modify-write so compaction cannot race an exclusion.
+    private static func loadLocked() -> Cache {
         if let m = memoized { return m }
+        pendingBatches = 0
         let result = decodeFromDisk()
         memoized = result
         return result
@@ -73,23 +100,72 @@ nonisolated extension ConstellationIndex {
                 return Cache(version: schemaVersion, printRevision: 0, indexedAt: nil, assets: [:], places: [:])
             }
             StoragePolicy.excludeFromBackup(url)
-            PerfStore.shared.updateDataCounts(["constellationIndexKB": data.count / 1024])
-            if let c = try? JSONDecoder().decode(Cache.self, from: data) { return c }
-            Log.constellations.error("Constellation index failed to decode; starting fresh")
-            return Cache(version: schemaVersion, printRevision: 0, indexedAt: nil, assets: [:], places: [:])
+            let decoder = JSONDecoder()
+            guard var cache = try? decoder.decode(Cache.self, from: data) else {
+                Log.constellations.error("Could not decode the constellation index")
+                return Cache(version: schemaVersion, printRevision: 0, indexedAt: nil, assets: [:], places: [:])
+            }
+            var bytes = data.count
+            if let generation = cache.generation, let dir = batchesDirectory {
+                // A suspended run may have stopped between any two atomic batch writes.
+                while true {
+                    let file = batchURL(in: dir, generation: generation, number: pendingBatches + 1)
+                    guard let data = try? Data(contentsOf: file),
+                          let batch = try? decoder.decode(Cache.self, from: data),
+                          batch.version == cache.version, batch.printRevision == cache.printRevision else { break }
+                    cache.apply(batch)
+                    pendingBatches += 1
+                    bytes += data.count
+                }
+            }
+            PerfStore.shared.updateDataCounts(["constellationIndexKB": bytes / 1024])
+            return cache
         }
     }
 
-    nonisolated private static func save(_ cache: Cache) {
+    private static func checkpointLocked(_ batch: Cache, generation: UUID) -> Bool {
+        guard let dir = batchesDirectory else { return false }
+        do {
+            if pendingBatches == 0 {
+                try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+                StoragePolicy.excludeFromBackup(dir)
+            }
+            let file = batchURL(in: dir, generation: generation, number: pendingBatches + 1)
+            try JSONEncoder().encode(batch).write(to: file, options: .atomic)
+            pendingBatches += 1
+            return true
+        } catch {
+            Log.constellations.error("Falling back to a full snapshot after a checkpoint failure")
+            return false
+        }
+    }
+
+    /// Switch generations atomically before retiring old batches. If interrupted during
+    /// cleanup, a subsequent load cannot replay them over a newer snapshot or removal.
+    private static func saveLocked(_ cache: Cache) {
         guard let url = indexURL else { return }
         Log.measure("constellation.index.save") {
-            guard let data = try? JSONEncoder().encode(cache) else { return }
-            try? data.write(to: url, options: .atomic)
-            StoragePolicy.excludeFromBackup(url)
-            PerfStore.shared.updateDataCounts(["constellationIndexKB": data.count / 1024,
-                                               "constellationAssets": cache.assets.count])
-            memoLock.lock(); memoized = cache; memoLock.unlock()
+            var snapshot = cache
+            snapshot.generation = UUID()
+            do {
+                let data = try JSONEncoder().encode(snapshot)
+                try data.write(to: url, options: .atomic)
+                StoragePolicy.excludeFromBackup(url)
+                memoized = snapshot
+                pendingBatches = 0
+                if let dir = batchesDirectory { try? FileManager.default.removeItem(at: dir) }
+                PerfStore.shared.updateDataCounts(["constellationIndexKB": data.count / 1024,
+                                                   "constellationAssets": snapshot.assets.count])
+            } catch {
+                Log.constellations.error("Keeping checkpoints after a constellation snapshot failure")
+            }
         }
+    }
+
+    static func compact() {
+        memoLock.lock(); defer { memoLock.unlock() }
+        let cache = loadLocked()
+        if pendingBatches > 0 { saveLocked(cache) }
     }
 
     /// Asset keys already indexed at the CURRENT schema + print revision (the watermark).
@@ -102,45 +178,70 @@ nonisolated extension ConstellationIndex {
         return Set(c.assets.keys)
     }
 
-    /// Merge one completed extractor batch (assets + the places that anchor them). The batch's
-    /// print files must already be on disk: attributes are the commit point, so a killed run
-    /// leaves only harmless orphan prints that the retry reuses.
+    /// Clear incompatible prints before the extractor writes the first new one.
+    static func prepareForExtraction(printRevision: Int) {
+        memoLock.lock(); defer { memoLock.unlock() }
+        let cache = loadLocked()
+        if !cache.accepts(printRevision: printRevision) { resetLocked() }
+    }
+
+    /// Print files are already on disk. Only a durable batch advances the watermark.
     static func merge(assets new: [String: IndexedAsset], places newPlaces: [String: ConstellationPlace],
-                      printRevision: Int) {
-        var c = loadCache()
-        if c.printRevision != 0 && c.printRevision != printRevision {
-            // Revision changed under us (OS update mid-index): drop the stale index first.
-            Log.constellations.error("Print revision changed (\(c.printRevision) -> \(printRevision)); resetting index")
-            removeAllPrints()
-            c = Cache(version: schemaVersion, printRevision: 0, indexedAt: nil, assets: [:], places: [:])
+                      printRevision: Int, asCheckpoint: Bool = false) {
+        memoLock.lock(); defer { memoLock.unlock() }
+        var cache = loadLocked()
+        let batch = Cache(version: schemaVersion, printRevision: printRevision, indexedAt: Date(),
+                          assets: new, places: newPlaces)
+        if !cache.accepts(printRevision: printRevision) {
+            saveLocked(batch)
+            return
         }
-        for (k, v) in new { c.assets[k] = v }
-        for (k, v) in newPlaces where c.places[k] == nil { c.places[k] = v }
-        c.printRevision = printRevision
-        c.version = schemaVersion
-        c.indexedAt = Date()
-        save(c)
-        Log.constellations.info("Constellation index now holds \(c.assets.count) assets across \(c.places.count) places")
+        if cache.printRevision != printRevision {
+            cache.printRevision = printRevision
+            cache.generation = nil
+        }
+        memoized = nil  // Allow in-place dictionary updates when no reader holds the previous values.
+        cache.apply(batch)
+        if asCheckpoint, let generation = cache.generation, checkpointLocked(batch, generation: generation) {
+            memoized = cache
+        } else {
+            saveLocked(cache)
+        }
     }
 
     /// Remove specific assets (e.g. after a photo exclusion) so they can never thread.
     static func remove(_ keys: Set<String>) {
         guard !keys.isEmpty else { return }
-        var c = loadCache()
+        memoLock.lock(); defer { memoLock.unlock() }
+        var c = loadLocked()
+        memoized = nil
         for k in keys {
             c.assets.removeValue(forKey: k)
             if let url = printURL(for: k) { try? FileManager.default.removeItem(at: url) }
         }
         let usedPlaces = Set(c.assets.values.map(\.placeKey))
         c.places = c.places.filter { usedPlaces.contains($0.key) }
-        save(c)
+        saveLocked(c)
+        if memoized == nil {
+            // Keep exclusions effective in memory after a failed write. Force another full
+            // snapshot before accepting any further incremental checkpoints.
+            c.generation = nil
+            memoized = c
+        }
         Log.constellations.info("Removed \(keys.count, privacy: .public) asset(s) from the constellation index")
     }
 
     static func reset() {
+        memoLock.lock(); defer { memoLock.unlock() }
+        resetLocked()
+    }
+
+    private static func resetLocked() {
         if let url = indexURL { try? FileManager.default.removeItem(at: url) }
+        if let dir = batchesDirectory { try? FileManager.default.removeItem(at: dir) }
         removeAllPrints()
-        memoLock.lock(); memoized = nil; memoLock.unlock()
+        memoized = nil
+        pendingBatches = 0
         Log.constellations.info("Constellation index reset")
     }
 

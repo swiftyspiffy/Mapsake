@@ -116,6 +116,56 @@ final class ConstellationEngineBench: XCTestCase {
 
     // MARK: Scenarios
 
+    func testCheckpointsResumeAndCompactWithoutRestoringRemovedAssets() throws {
+        try XCTSkipUnless(Bench.allowsPersistentStores)
+        ConstellationIndex.reset()
+        defer { ConstellationIndex.reset() }
+        let place = ConstellationPlace(key: "city:1", name: "Example", countryISO2: "US", lat: 1, lon: 2)
+        func commit(_ id: String, _ light: LightClass) {
+            let asset = ConstellationIndex.IndexedAsset(placeKey: place.key, date: nil, labels: [],
+                                                         palette: [], light: light, hasPrint: false)
+            ConstellationIndex.merge(assets: [id: asset], places: [place.key: place],
+                                     printRevision: 1, asCheckpoint: true)
+        }
+        let directory = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                                    appropriateFor: nil, create: true)
+            .appendingPathComponent("constellation")
+        let snapshot = directory.appendingPathComponent("index.json")
+        let batches = directory.appendingPathComponent("batches")
+        commit("first", .day)
+        let original = try Data(contentsOf: snapshot)
+        commit("second", .night)
+        commit("second", .blueHour)
+        XCTAssertEqual(try Data(contentsOf: snapshot), original)
+
+        ConstellationIndex.releaseMemoryCaches()
+        XCTAssertEqual(ConstellationIndex.indexedAssetKeys(currentPrintRevision: 1), ["first", "second"])
+        XCTAssertEqual(ConstellationIndex.loadAssets()["second"]?.light, .blueHour)
+        XCTAssertEqual(ConstellationIndex.loadPlaces()[place.key], place)
+        let files = try FileManager.default.contentsOfDirectory(at: batches, includingPropertiesForKeys: nil)
+        let leftovers = try files.map { ($0, try Data(contentsOf: $0)) }
+        ConstellationIndex.remove(["second"])
+        // Simulate termination after replacing the snapshot, before retiring its batches.
+        try FileManager.default.createDirectory(at: batches, withIntermediateDirectories: true)
+        for (url, data) in leftovers { try data.write(to: url) }
+        ConstellationIndex.releaseMemoryCaches()
+        XCTAssertEqual(ConstellationIndex.indexedAssetKeys(currentPrintRevision: 1), ["first"])
+
+        commit("third", .day)
+        ConstellationIndex.compact()
+        ConstellationIndex.releaseMemoryCaches()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: batches.path))
+        XCTAssertEqual(ConstellationIndex.indexedAssetKeys(currentPrintRevision: 1), ["first", "third"])
+
+        commit("fourth", .day)
+        ConstellationIndex.writePrint([1, 2], for: "first", revision: 1)
+        ConstellationIndex.prepareForExtraction(printRevision: 2)
+        ConstellationIndex.releaseMemoryCaches()
+        XCTAssertTrue(ConstellationIndex.loadAssets().isEmpty)
+        XCTAssertNil(ConstellationIndex.printVector(for: "first"))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: batches.path))
+    }
+
     /// The index codec round trip: merge (encode + atomic write) and cold decode of a synthetic
     /// medium index through the real on-disk store, so the file is reset before and after.
     func test_codec() throws {
