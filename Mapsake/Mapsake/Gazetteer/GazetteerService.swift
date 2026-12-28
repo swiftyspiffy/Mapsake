@@ -1022,18 +1022,50 @@ nonisolated final class GazetteerService: @unchecked Sendable {
             conditions += " AND c.country_iso2 = ?"
             parameters.append(normalizedISO2(iso2))
         }
-        return db.query("""
+        parameters.append(String(bounded))
+
+        func sql(from source: String) -> String {
+            """
             SELECT c.id, c.name, c.country_iso2, c.region_code, c.lat, c.lon,
                    r.name, k.name, t.time_zone, c.population
-            FROM city c
+            FROM \(source)
             JOIN city_timezone t ON t.id = c.id
             LEFT JOIN region r ON r.id = c.region_code
             LEFT JOIN country k ON k.iso2 = c.country_iso2
             WHERE \(conditions) AND c.lat IS NOT NULL AND c.lon IS NOT NULL
                   AND t.time_zone != ''
             ORDER BY c.population DESC, c.name COLLATE NOCASE, CAST(c.id AS TEXT)
-            LIMIT \(bounded)
-        """, parameters) { Self.clockCity(from: $0) }
+            LIMIT ?
+            """
+        }
+
+        // Candidate IDs only. Keep the escaped LIKE checks for literal substring semantics,
+        // including matches that span words and queries containing FTS operators.
+        if let match = Self.clockTrigrams(query) {
+            let candidates = """
+                (SELECT rowid AS city_id FROM clock_trigram WHERE clock_trigram MATCH ?
+                 UNION
+                 SELECT id FROM city WHERE country_iso2 IN
+                    (SELECT iso2 FROM country WHERE name LIKE ? ESCAPE '\\' COLLATE NOCASE)
+                ) AS hits CROSS JOIN city c ON c.id = hits.city_id
+                """
+            if let rows = db.queryIfAvailable(sql(from: candidates), [match, "%\(escaped)%"] + parameters,
+                                              Self.clockCity(from:)) {
+                return rows
+            }
+        }
+        return db.query(sql(from: "city c"), parameters, Self.clockCity(from:))
+    }
+
+    private static func clockTrigrams(_ query: String) -> String? {
+        // The compact FTS index stores no positions. Intersect up to 32 quoted three-scalar
+        // tokens and let LIKE verify their order and the rest of long queries.
+        let scalars = Array(query.unicodeScalars.prefix(34))
+        guard scalars.count >= 3, !scalars.contains("\0") else { return nil }
+        return (0..<(scalars.count - 2)).map { i in
+            let token = String(String.UnicodeScalarView(scalars[i..<(i + 3)]))
+            return "\"" + token.replacingOccurrences(of: "\"", with: "\"\"") + "\""
+        }.joined(separator: " AND ")
     }
 
     private static func clockCity(from row: SQLiteDatabase.Row) -> GazetteerClockCity {

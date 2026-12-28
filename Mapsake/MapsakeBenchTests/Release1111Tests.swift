@@ -58,6 +58,20 @@ final class Release1111Tests: XCTestCase {
         XCTAssertTrue(deutschland.allSatisfy { $0.place.countryISO2 == "DE" })
     }
 
+    func testClockCatalogSearchKeepsLiteralSubstringsAndCountryScope() {
+        let gazetteer = GazetteerService.shared
+        let berlin = gazetteer.searchClockCities("ERL", inCountry: "de")
+        XCTAssertTrue(berlin.contains { $0.place.name == "Berlin" })
+        XCTAssertTrue(berlin.allSatisfy { $0.place.countryISO2 == "DE" })
+        let germany = gazetteer.searchClockCities("GeRmAnY", limit: 10)
+        XCTAssertEqual(germany.count, 10)
+        XCTAssertTrue(germany.allSatisfy { $0.place.countryISO2 == "DE" })
+        XCTAssertTrue(gazetteer.searchClockCities("Pa", inCountry: "FR").contains { $0.place.name == "Paris" })
+        for literal in ["Pa_is", "Pa%is", "Pa\"is", "Pa\\is"] {
+            XCTAssertFalse(gazetteer.searchClockCities(literal).contains { $0.place.name == "Paris" })
+        }
+    }
+
     func testAtlasTimeZoneCountryPagesAreStableCompleteAndNonOverlapping() {
         let gazetteer = GazetteerService.shared
         let total = gazetteer.clockCityCount(inCountry: "US")

@@ -497,6 +497,20 @@ def build_clock_catalog(db):
     """)
 
 
+def build_clock_search(db):
+    """Use numeric GeoNames IDs so city candidates survive a table rebuild or VACUUM."""
+    db.execute("DROP TABLE IF EXISTS clock_trigram")
+    db.execute("""
+        CREATE VIRTUAL TABLE clock_trigram USING fts5(
+            name, tokenize='trigram', content='', detail=none, columnsize=0)
+    """)
+    db.execute("""
+        INSERT INTO clock_trigram(rowid, name)
+        SELECT id, name FROM city ORDER BY id
+    """)
+    db.execute("INSERT INTO clock_trigram(clock_trigram) VALUES('optimize')")
+
+
 def build():
     os.makedirs(RES, exist_ok=True)
     for name in SOURCES:
@@ -779,6 +793,7 @@ def build():
     db.execute("INSERT INTO search(search) VALUES('optimize')")
     build_prefix_results(db)
     build_clock_catalog(db)
+    build_clock_search(db)
     db.commit()
     db.isolation_level = None  # autocommit, so VACUUM is not inside a transaction
     db.execute("VACUUM")

@@ -21,6 +21,15 @@ class ClockCatalogTests(unittest.TestCase):
             INSERT INTO city_timezone VALUES (7, '');
         """)
 
+    def test_trigram_matches_stable_city_ids_after_compaction(self):
+        self.db.execute("INSERT INTO city VALUES ('1234', 'München', 'DE', 1, 1, 1)")
+        gazetteer.build_clock_search(self.db)
+        self.db.commit()
+        self.db.execute("VACUUM")
+        hits = self.db.execute("SELECT rowid FROM clock_trigram WHERE clock_trigram MATCH ?",
+                               ('"ünc" AND "nch"',))
+        self.assertEqual(hits.fetchall(), [(1234,)])
+
     def test_rank_counts_and_eligibility(self):
         gazetteer.build_clock_catalog(self.db)
         self.assertEqual(self.db.execute("SELECT city_id FROM clock_first ORDER BY rank").fetchall(),

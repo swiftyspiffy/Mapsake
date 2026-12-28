@@ -64,6 +64,12 @@ nonisolated final class SQLiteDatabase: @unchecked Sendable {
 
     /// Prepares (or reuses) `sql`, binds `params` as text in order, and maps each result row.
     func query<T>(_ sql: String, _ params: [String] = [], _ map: (Row) -> T) -> [T] {
+        queryIfAvailable(sql, params, map) ?? []
+    }
+
+    /// An optional index may be absent or unsupported on this SQLite build. Distinguish
+    /// query failure from a valid empty result so callers can fall back only on failure.
+    func queryIfAvailable<T>(_ sql: String, _ params: [String], _ map: (Row) -> T) -> [T]? {
         lock.lock(); defer { lock.unlock() }
         if let rows = execute(sql, params, map) { return rows }
 
@@ -73,10 +79,10 @@ nonisolated final class SQLiteDatabase: @unchecked Sendable {
               sqlite3_errcode(handle) == SQLITE_IOERR ||
                 (sqlite3_errcode(handle) == SQLITE_ERROR &&
                  String(cString: sqlite3_errmsg(handle)).hasPrefix("vtable constructor failed")),
-              let replacement = Self.open(bundleURI, flags: Self.bundleFlags) else { return [] }
+              let replacement = Self.open(bundleURI, flags: Self.bundleFlags) else { return nil }
         close()
         handle = replacement
-        return execute(sql, params, map) ?? []
+        return execute(sql, params, map)
     }
 
     private func execute<T>(_ sql: String, _ params: [String], _ map: (Row) -> T) -> [T]? {
