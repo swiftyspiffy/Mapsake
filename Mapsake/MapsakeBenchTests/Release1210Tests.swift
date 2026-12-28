@@ -30,6 +30,15 @@ final class Release1210Tests: XCTestCase {
         XCTAssertEqual(RewindTimeline.build(records: [span], year: 2025, calendar: cal).days, 365)
     }
 
+    func testCancelledRewindSkipsPhotoScan() async {
+        let request = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            return await RewindTimeline.loadPhotoStats(year: 2026)
+        }
+        let stats = await request.value
+        XCTAssertNil(stats)
+    }
+
     func testYearReelCanBeDecoded() async throws {
         let cal = Calendar.current
         let itinerary = [("US", 2025), ("JP", 2026), ("AU", 2026), ("FR", 2026), ("DE", 2026), ("JP", 2026), ("US", 2026)]

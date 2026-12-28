@@ -157,14 +157,8 @@ struct RewindView: View {
                 progress = 1
             }
             if let year, !timeline.isEmpty {
-                let worker = Task.detached(priority: .utility) {
-                    let photos = PhotoMetadataStore.viewableSpots(PhotoMetadataStore.load())
-                    let excluded = AtlasPhotoExclusionCoverage.issues(photos: photos, blacklist: RecordSettings.blacklist)
-                        .reduce(into: Set<String>()) { $0.formUnion($1.photoIDs) }
-                    return RewindTimeline.photoStats(photos.filter { !excluded.contains($0.id) }.map(\.meta), year: year)
-                }
-                let stats = await worker.value
-                guard !Task.isCancelled else { return }
+                guard let stats = await RewindTimeline.loadPhotoStats(year: year),
+                      !Task.isCancelled else { return }
                 timeline.photoCount = stats.count
                 timeline.photoDistance = stats.metres
             }
@@ -328,8 +322,22 @@ nonisolated extension RewindTimeline {
         return parts.joined(separator: " · ")
     }
 
+    static func loadPhotoStats(year: Int) async -> (count: Int, metres: Double)? {
+        await CancellableImportWork.run {
+            guard !Task.isCancelled else { return nil }
+            let photos = PhotoMetadataStore.viewableSpots(PhotoMetadataStore.load())
+            guard !Task.isCancelled else { return nil }
+            let excluded = AtlasPhotoExclusionCoverage.issues(photos: photos, blacklist: RecordSettings.blacklist)
+                .reduce(into: Set<String>()) { $0.formUnion($1.photoIDs) }
+            guard !Task.isCancelled else { return nil }
+            let visible = photos.compactMap { excluded.contains($0.id) ? nil : $0.meta }
+            return photoStats(visible, year: year)
+        }
+    }
+
     static func photoStats(_ photos: [PhotoMeta], year: Int, calendar: Calendar = .current) -> (count: Int, metres: Double) {
-        guard let day = calendar.date(from: DateComponents(year: year, month: 1, day: 1)),
+        guard !Task.isCancelled,
+              let day = calendar.date(from: DateComponents(year: year, month: 1, day: 1)),
               let interval = calendar.dateInterval(of: .year, for: day) else { return (0, 0) }
         let dated = photos.compactMap { photo -> (Date, CLLocationCoordinate2D)? in
             guard let date = photo.date, date >= interval.start, date < interval.end else { return nil }
@@ -339,6 +347,7 @@ nonisolated extension RewindTimeline {
         var previous: CLLocation?
         var distance = 0.0
         for (_, point) in dated {
+            guard !Task.isCancelled else { return (0, 0) }
             let current = CLLocation(latitude: point.latitude, longitude: point.longitude)
             if let previous { distance += current.distance(from: previous) }
             previous = current
