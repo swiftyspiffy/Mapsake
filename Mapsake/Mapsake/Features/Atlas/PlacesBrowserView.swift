@@ -324,16 +324,28 @@ struct PlacesBrowserView: View {
                 } ?? false)
             }
         }
-        return items.sorted(by: leafSort)
+        switch sort {
+        case .days:
+            return Self.sortedByDays(items)
+        case .photos:
+            return items.sorted { a, b in
+                a.photoCount != b.photoCount ? a.photoCount > b.photoCount
+                    : a.localizedName.localizedCaseInsensitiveCompare(b.localizedName) == .orderedAscending
+            }
+        case .recent:
+            return items.sorted { ($0.endDate ?? $0.startDate ?? $0.updatedAt) > ($1.endDate ?? $1.startDate ?? $1.updatedAt) }
+        case .name:
+            return items.sorted { $0.localizedName.localizedCaseInsensitiveCompare($1.localizedName) == .orderedAscending }
+        }
     }
 
-    private func leafSort(_ a: PlaceMark, _ b: PlaceMark) -> Bool {
-        switch sort {
-        case .photos: a.photoCount != b.photoCount ? a.photoCount > b.photoCount : a.localizedName.localizedCaseInsensitiveCompare(b.localizedName) == .orderedAscending
-        case .days: a.daysSpent != b.daysSpent ? a.daysSpent > b.daysSpent : a.localizedName.localizedCaseInsensitiveCompare(b.localizedName) == .orderedAscending
-        case .recent: (a.endDate ?? a.startDate ?? a.updatedAt) > (b.endDate ?? b.startDate ?? b.updatedAt)
-        case .name: a.localizedName.localizedCaseInsensitiveCompare(b.localizedName) == .orderedAscending
-        }
+    static func sortedByDays(_ items: [PlaceMark]) -> [PlaceMark] {
+        // Imported visits may need a calendar conversion for every evidence date.
+        let rows = items.map { (mark: $0, days: $0.daysSpent) }
+        return rows.sorted { a, b in
+            if a.days != b.days { return a.days > b.days }
+            return a.mark.localizedName.localizedCaseInsensitiveCompare(b.mark.localizedName) == .orderedAscending
+        }.map { $0.mark }
     }
 
     private func filteredCountries() -> [CountryInventoryEntry] {

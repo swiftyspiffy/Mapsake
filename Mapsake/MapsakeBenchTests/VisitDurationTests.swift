@@ -13,6 +13,18 @@ final class VisitDurationTests: XCTestCase {
                   name: "Test", countryISO2: "DE", startDate: first, endDate: last)
     }
 
+    func testMostDaysSortUsesDistinctEvidenceOverridesAndNameTies() {
+        let first = date(2026, 1, 1), last = date(2026, 1, 3)
+        let sparse = PlaceMark(status: .visited, kind: .city, name: "Bravo",
+                               presenceDays: [first, date(2026, 1, 1, 15), last], source: .photo)
+        let range = PlaceMark(status: .visited, kind: .city, name: "Delta", startDate: first, endDate: last)
+        let corrected = PlaceMark(status: .visited, kind: .city, name: "Alpha")
+        corrected.dayCountOverride = 2
+
+        let sorted = PlacesBrowserView.sortedByDays([sparse, range, corrected])
+        XCTAssertEqual(sorted.map(\.id), [range.id, corrected.id, sparse.id])
+    }
+
     func testInclusiveCalendarDaysAcrossClockChangesAndLeapDay() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!
