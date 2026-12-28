@@ -584,7 +584,7 @@ final class JournalService {
         var request = URLRequest(url: baseURL)
         request.cachePolicy = .returnCacheDataElseLoad
         request.setValue("Mapsake iOS Journal", forHTTPHeaderField: "User-Agent")
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await URLSession.httpsDownloads.data(for: request)
         try Self.validate(response)
         return try JSONDecoder.mapsakeJournal.decode(JournalListResponse.self, from: data).posts
     }
@@ -594,7 +594,7 @@ final class JournalService {
         var request = URLRequest(url: baseURL.appendingPathComponent(safeSlug))
         request.cachePolicy = .returnCacheDataElseLoad
         request.setValue("Mapsake iOS Journal", forHTTPHeaderField: "User-Agent")
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await URLSession.httpsDownloads.data(for: request)
         try Self.validate(response)
         return try JSONDecoder.mapsakeJournal.decode(JournalPost.self, from: data)
     }

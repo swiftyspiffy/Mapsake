@@ -282,7 +282,7 @@ nonisolated final class PublicShareService: @unchecked Sendable {
             return SlugCheck(valid: false, available: false, reclaimable: false, reason: nil)
         }
         do {
-            let (data, resp) = try await URLSession.shared.data(from: url)
+            let (data, resp) = try await URLSession.sameOriginHTTPS.data(from: url)
             guard let http = resp as? HTTPURLResponse, (200...299).contains(http.statusCode),
                   let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
                 return SlugCheck(valid: false, available: false, reclaimable: false, reason: nil)
@@ -332,7 +332,7 @@ nonisolated final class PublicShareService: @unchecked Sendable {
         }
         let (data, response): (Data, URLResponse)
         do {
-            (data, response) = try await URLSession.shared.data(for: req)
+            (data, response) = try await URLSession.sameOriginHTTPS.data(for: req)
         } catch {
             Log.sync.error("Public share API \(method, privacy: .public) failed")
             throw PublicShareError.badResponse

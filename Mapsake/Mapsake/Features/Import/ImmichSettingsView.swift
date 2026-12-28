@@ -15,6 +15,7 @@ struct ImmichSettingsView: View {
     @Environment(ImportCoordinator.self) private var importer
     @State private var url = ImmichConfig.urlString
     @State private var apiKey = ImmichConfig.apiKey
+    @State private var hasSavedServer = !ImmichConfig.urlString.isEmpty
     @State private var testing = false
     @State private var result: String?
     @State private var ok = false
@@ -34,8 +35,9 @@ struct ImmichSettingsView: View {
             } header: {
                 Text("Server")
             } footer: {
-                Text("Create an API key in Immich → Account Settings → API Keys. Your URL and key stay on this device (the key is kept in the Keychain). Nothing about your travels is sent to Immich. We only read your photos' locations.")
+                Text("Use HTTPS, even on your local network. Create an API key in Immich → Account Settings → API Keys. Mapsake stores the key in Keychain and uses it to read photo locations, dates, and thumbnails.")
             }
+            .disabled(testing)
 
             Section {
                 Button(action: test) {
@@ -57,15 +59,18 @@ struct ImmichSettingsView: View {
                 }
             }
 
-            if configured {
+            if hasSavedServer {
                 Section {
-                    Button { importer.start(.immich) } label: {
-                        Label("Import from Immich", systemImage: "square.and.arrow.down")
+                    if configured {
+                        Button { importer.start(.immich) } label: {
+                            Label("Import from Immich", systemImage: "square.and.arrow.down")
+                        }
                     }
                     Button(role: .destructive) { forget() } label: {
                         Label("Forget this server", systemImage: "trash")
                     }
                 }
+                .disabled(testing)
             }
         }
         .navigationTitle("Immich")
@@ -73,32 +78,27 @@ struct ImmichSettingsView: View {
     }
 
     private func test() {
-        // Save first (so it persists even before a successful test), then verify.
-        ImmichConfig.urlString = url
-        ImmichConfig.apiKey = apiKey
-        guard let client = ImmichConfig.client() else {
-            result = "Enter a valid server URL and API key."; ok = false
-            Log.immich.error("Test aborted: invalid URL/key after save")
+        guard let client = ImmichClient(urlString: url, apiKey: apiKey) else {
+            result = ImmichError.badConfig.localizedDescription
+            ok = false
             return
         }
         testing = true
         result = nil
-        Log.immich.info("Testing Immich connection to \(url, privacy: .public)")
         Task {
             do {
                 let markers = try await client.mapMarkers()
-                // Confirm the values actually round-tripped through storage.
+                ok = ImmichConfig.save(client)
                 configured = ImmichConfig.isConfigured
-                ok = configured
-                result = configured
-                    ? "Connected and saved. \(markers.count) located assets."
-                    : "Connected, but couldn't save the credentials on this device."
-                Log.immich.info("Immich connected: \(markers.count) markers, saved=\(self.configured)")
+                hasSavedServer = !ImmichConfig.urlString.isEmpty
+                result = ok
+                    ? String(localized: "Connected and saved. \(markers.count) located assets.")
+                    : String(localized: "Connected, but couldn't save the credentials on this device.")
             } catch {
                 result = (error as? LocalizedError)?.errorDescription
                     ?? String(localized: "Couldn't read the response from Immich.")
                 ok = false
-                Log.immich.error("Immich test failed: \(self.result ?? "", privacy: .public)")
+                Log.immich.error("Immich connection test failed")
             }
             testing = false
         }
@@ -107,7 +107,7 @@ struct ImmichSettingsView: View {
     private func forget() {
         ImmichConfig.urlString = ""
         ImmichConfig.apiKey = ""
-        url = ""; apiKey = ""; configured = false; result = nil
+        url = ""; apiKey = ""; configured = false; hasSavedServer = false; result = nil
         Log.immich.info("Immich server forgotten")
     }
 }

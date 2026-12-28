@@ -640,6 +640,13 @@ final class Release11116Build80Tests: XCTestCase {
         XCTAssertEqual(response.posts.first?.url.host, "mapsake.app")
     }
 
+    func testJournalMarkdownDoesNotLoadCleartextImages() {
+        for source in ["http://images.test/image.jpg", "file:///tmp/image.jpg"] {
+            let blocks = JournalMarkdownParser.parse("![Sample](\(source))")
+            XCTAssertFalse(blocks.contains { if case .image = $0 { return true }; return false })
+        }
+    }
+
     func testJournalMarkdownPreservesBlocksLinksListsAndRelativeImages() {
         let markdown = """
         ## A useful heading

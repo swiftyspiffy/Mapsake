@@ -201,7 +201,7 @@ final class GoogleAuth: NSObject {
         req.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
         req.httpBody = fields.map { "\($0.key)=\(Self.formEncode($0.value))" }.joined(separator: "&").data(using: .utf8)
         req.timeoutInterval = 60
-        let (data, resp) = try await URLSession.shared.data(for: req)
+        let (data, resp) = try await URLSession.sameOriginHTTPS.data(for: req)
         guard let http = resp as? HTTPURLResponse, http.statusCode == 200, data.count <= 1_000_000 else {
             Log.feature("drive.tokenExchange", "failed", status: (resp as? HTTPURLResponse)?.statusCode ?? -1)
             throw AuthError.tokenExchange("\((resp as? HTTPURLResponse)?.statusCode ?? -1)")

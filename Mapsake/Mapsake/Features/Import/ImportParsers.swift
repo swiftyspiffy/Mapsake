@@ -177,15 +177,15 @@ nonisolated enum NomadListParser {
         guard !clean.isEmpty, let url = URL(string: "https://nomads.com/@\(clean).json") else {
             throw FetchError.invalidUser
         }
-        Log.network.info("Nomads fetch: @\(clean, privacy: .public)")
-        guard let (data, resp) = try? await URLSession.shared.data(from: url),
+        Log.network.info("Fetching Nomads trips")
+        guard let (data, resp) = try? await URLSession.httpsDownloads.data(from: url),
               (resp as? HTTPURLResponse)?.statusCode == 200 else {
-            Log.network.error("Nomads fetch failed for @\(clean, privacy: .public)")
+            Log.network.error("Nomads fetch failed")
             throw FetchError.unavailable
         }
         do { return try parse(data) }
         catch {
-            Log.network.error("Nomads response decode failed for @\(clean, privacy: .public)")
+            Log.network.error("Nomads response decode failed")
             throw FetchError.unavailable
         }
     }
@@ -229,7 +229,8 @@ nonisolated enum SkratchParser {
     static func code(from raw: String) -> String? {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
-        if let comps = URLComponents(string: trimmed.hasPrefix("http") ? trimmed : "https://\(trimmed)"),
+        if let comps = URLComponents(string: trimmed.contains("://") ? trimmed : "https://\(trimmed)"),
+           comps.url?.isHTTPS == true,
            comps.host?.contains("skratch") == true,
            let first = comps.path.split(separator: "/").first.map(String.init), !first.isEmpty {
             return first
@@ -244,8 +245,8 @@ nonisolated enum SkratchParser {
             Log.imports.error("Skratch: couldn't parse a share code from the pasted link")
             return nil
         }
-        Log.network.info("Skratch fetch: code=\(code, privacy: .public)")
-        guard let (data, resp) = try? await URLSession.shared.data(from: url),
+        Log.network.info("Fetching shared Skratch map")
+        guard let (data, resp) = try? await URLSession.httpsDownloads.data(from: url),
               (resp as? HTTPURLResponse)?.statusCode == 200,
               let r = try? parse(data) else {
             Log.network.error("Skratch fetch failed for code \(code, privacy: .public)")

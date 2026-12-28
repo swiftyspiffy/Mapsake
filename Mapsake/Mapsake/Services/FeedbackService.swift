@@ -50,7 +50,8 @@ nonisolated enum SupportPrivacy {
 enum FeedbackService {
     static let endpoint = URL(string: "https://\(FriendLink.host)/api/feedback")!
     static let sessionsEndpoint = endpoint.appendingPathComponent("sessions")
-    static var transportSession = URLSession.shared
+    static var testSession: URLSession?
+    private static var transportSession: URLSession { testSession ?? .sameOriginHTTPS }
     static var retryDelay: @Sendable (Int) async throws -> Void = { attempt in
         try await Task.sleep(for: .seconds(1 << attempt))
     }
@@ -167,7 +168,7 @@ enum FeedbackService {
         id: UUID, origin: FeedbackDiagnosticOrigin = .standard, allowMovementData: Bool = false,
         onProgress: @escaping @MainActor (Double) -> Void = { _ in }
     ) async -> Outcome {
-        guard HostedServices.enabled || transportSession !== URLSession.shared else { return .serverError }
+        guard HostedServices.enabled || testSession != nil else { return .serverError }
         guard let stored = loadPendingUploads().first(where: { $0.upload.localID == id }) else {
             return .serverError
         }
@@ -206,7 +207,7 @@ enum FeedbackService {
                        allowMovementData: Bool = false,
                        origin: FeedbackDiagnosticOrigin = .standard,
                        onProgress: @escaping @MainActor (Double) -> Void = { _ in }) async -> Outcome {
-        guard HostedServices.enabled || transportSession !== URLSession.shared else { return .serverError }
+        guard HostedServices.enabled || testSession != nil else { return .serverError }
         guard movementDiagnostics == nil || allowMovementData else {
             Log.network.error("Detailed Movement feedback refused without explicit consent")
             return .serverError
@@ -663,6 +664,12 @@ enum FeedbackService {
     private final class UploadProgressDelegate: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
         private let report: @Sendable (Double) -> Void
         init(_ report: @escaping @Sendable (Double) -> Void) { self.report = report }
+        func urlSession(_ session: URLSession, task: URLSessionTask,
+                        willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+                        completionHandler: @escaping (URLRequest?) -> Void) {
+            // Never replay feedback bodies or attachments to a redirect target.
+            completionHandler(nil)
+        }
         func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
                         totalBytesSent: Int64, totalBytesExpectedToSend total: Int64) {
             guard total > 0 else { return }

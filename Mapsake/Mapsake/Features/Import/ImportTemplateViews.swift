@@ -80,7 +80,7 @@ struct ImportTemplateFlowView: View {
             } header: {
                 Text("Source file")
             } footer: {
-                Text("Files can come from this device, iCloud Drive, or another Files provider. Web addresses may use HTTP, HTTPS, or no scheme and are limited to 25 MB.")
+                Text("Files can come from this device, iCloud Drive, or another Files provider. Remote downloads must use HTTPS and are limited to 25 MB.")
             }
 
             Section {

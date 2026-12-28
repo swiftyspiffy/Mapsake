@@ -316,7 +316,8 @@ private struct TripPlanStopEditor: View {
         })
     }
     private var validInput: Bool {
-        stop.isValid && (amount.isEmpty || TripPlanCost.parse(amount, currency: currency) != nil)
+        stop.isValid && (stop.link.isEmpty || stop.safeURL != nil)
+            && (amount.isEmpty || TripPlanCost.parse(amount, currency: currency) != nil)
             && ((latitude.isEmpty && longitude.isEmpty) || (Double(latitude) != nil && Double(longitude) != nil && stop.coordinate != nil))
     }
     private var timeSelection: Binding<Date> {
@@ -342,6 +343,9 @@ private struct TripPlanStopEditor: View {
                         .accessibilityIdentifier("tripPlans.stopNotes")
                     TextField("Website or booking link", text: $stop.link).textInputAutocapitalization(.never).autocorrectionDisabled()
                         .accessibilityIdentifier("tripPlans.stopLink")
+                    if !stop.link.isEmpty && stop.safeURL == nil {
+                        Text("HTTPS URL").font(.caption).foregroundStyle(.secondary)
+                    }
                 }
                 Section {
                     if let place = stop.place {

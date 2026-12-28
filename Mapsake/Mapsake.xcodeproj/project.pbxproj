@@ -227,6 +227,7 @@
 				Services/Log.swift,
 				Services/TravelGames.swift,
 				Services/PhotoMeta.swift,
+				Services/HTTPSRedirectPolicy.swift,
 				Services/ImmichClient.swift,
 				Services/Keychain.swift,
 				Services/PhotoSearchEngine.swift,

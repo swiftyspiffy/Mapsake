@@ -1,8 +1,7 @@
 import XCTest
 import Darwin
-import Network
 
-/// Real Release journeys, without BENCH flags or fixtures. The shell owns a disposable
+/// Release journeys without BENCH flags. Remote imports use synthetic responses. The shell owns a disposable
 /// simulator; Mac execution requires an explicitly designated, signed-out test account.
 /// Never launch these mutations against the owner's existing Mac/iCloud store.
 final class PlatformExperienceUITests: XCTestCase {
@@ -242,12 +241,8 @@ final class PlatformExperienceUITests: XCTestCase {
         "Rijksmuseum","Museumstraat 1, 1071 XX Amsterdam",Amsterdam,Netherlands,52.359998,4.885219,2020-03-02,5,Museum
 
         """
-        let server = try LoopbackFileServer(fileName: "tripadvisor-sample.csv",
-                                            contentType: "text/csv; charset=utf-8", body: Data(csv.utf8))
-        let port = try server.start()
-        defer { server.stop() }
-        let source = "http://127.0.0.1:\(port)/tripadvisor-sample.csv"
-        let app = launch()
+        let source = "https://import.invalid/tripadvisor-sample.csv"
+        let app = launch(importFixture: csv)
         defer { app.terminate() }
 
         NativeNavigation.tab("Atlas", in: app).tap()
@@ -283,10 +278,7 @@ final class PlatformExperienceUITests: XCTestCase {
           {"TripData":{"id":"new","display_name":"Japan by rail","primary_location":"Tokyo, JP","start_date":"2090-03-02","end_date":"2090-03-06"}}
         ]}
         """#
-        let server = try LoopbackFileServer(fileName: "history.json", contentType: "application/json", body: Data(json.utf8))
-        let port = try server.start()
-        defer { server.stop() }
-        let app = launch()
+        let app = launch(importFixture: json)
         defer { app.terminate() }
         NativeNavigation.tab("Atlas", in: app).tap()
         NativeNavigation.usable(app.buttons["atlas.recordButton"])
@@ -306,7 +298,7 @@ final class PlatformExperienceUITests: XCTestCase {
         let files = app.buttons["record.batchImport"]
         revealImportControl(files, in: app, towardsBottom: false)
         files.tap()
-        reviewFixtureBatch("http://127.0.0.1:\(port)/history.json", in: app, entry: "TripIt")
+        reviewFixtureBatch("https://import.invalid/history.json", in: app, entry: "TripIt")
     }
 
     private func reviewFixtureBatch(_ source: String, in app: XCUIApplication, entry: String) {
@@ -484,8 +476,9 @@ final class PlatformExperienceUITests: XCTestCase {
         #endif
     }
 
-    private func launch() -> XCUIApplication {
+    private func launch(importFixture: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchEnvironment["MAPSAKE_IMPORT_FIXTURE"] = importFixture
         app.launchArguments = ["-labs.movement", "YES", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         if let theme = ProcessInfo.processInfo.environment["MAPSAKE_TEST_THEME"],
            ["light", "dark"].contains(theme) {
@@ -775,69 +768,4 @@ final class PlatformExperienceUITests: XCTestCase {
     }
     #endif
 
-}
-
-/// Serves one in-memory file over loopback HTTP so a UI test can drive the shipping web-source
-/// import without network access, Files pickers or a separately started fixture server.
-/// The runner is unsandboxed on Simulator and Mac; the app already has the network client entitlement.
-nonisolated final class LoopbackFileServer: @unchecked Sendable {
-    private let listener: NWListener
-    private let response: Data
-    private let queue = DispatchQueue(label: "mapsake.uitests.loopback")
-    private let lock = NSLock()
-    private var readyPort: UInt16?
-    private var startError: NWError?
-
-    init(fileName: String, contentType: String, body: Data) throws {
-        var header = "HTTP/1.1 200 OK\r\n"
-        header += "Content-Type: \(contentType)\r\n"
-        header += "Content-Disposition: attachment; filename=\"\(fileName)\"\r\n"
-        header += "Content-Length: \(body.count)\r\nConnection: close\r\n\r\n"
-        response = Data(header.utf8) + body
-        let parameters = NWParameters.tcp
-        parameters.requiredLocalEndpoint = .hostPort(host: .ipv4(.loopback), port: .any)
-        listener = try NWListener(using: parameters)
-    }
-
-    /// Starts listening and returns the bound loopback port.
-    func start(timeout: TimeInterval = 10) throws -> UInt16 {
-        let ready = DispatchSemaphore(value: 0)
-        listener.stateUpdateHandler = { [weak self] state in
-            guard let self else { return }
-            switch state {
-            case .ready:
-                lock.lock(); readyPort = listener.port?.rawValue; lock.unlock()
-                ready.signal()
-            case .failed(let error):
-                lock.lock(); startError = error; lock.unlock()
-                ready.signal()
-            default:
-                break
-            }
-        }
-        listener.newConnectionHandler = { [response, queue] connection in
-            connection.start(queue: queue)
-            // Any request receives the file. The importer issues a single GET.
-            connection.receive(minimumIncompleteLength: 1, maximumLength: 65_536) { _, _, _, _ in
-                connection.send(content: response, completion: .contentProcessed { _ in connection.cancel() })
-            }
-        }
-        listener.start(queue: queue)
-        guard ready.wait(timeout: .now() + timeout) == .success else {
-            throw LoopbackFileServerError.timedOut
-        }
-        lock.lock(); defer { lock.unlock() }
-        if let startError { throw startError }
-        guard let readyPort, readyPort > 0 else { throw LoopbackFileServerError.noPort }
-        return readyPort
-    }
-
-    func stop() {
-        listener.cancel()
-    }
-}
-
-nonisolated enum LoopbackFileServerError: Error {
-    case timedOut
-    case noPort
 }

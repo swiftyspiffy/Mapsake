@@ -158,13 +158,18 @@ struct TripPlanStop: Codable, Identifiable, Equatable, Sendable {
         return (lat, lon)
     }
     var safeURL: URL? {
-        guard let url = URL(string: link), let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme),
-              url.host?.isEmpty == false, url.user == nil, url.password == nil else { return nil }
+        guard let url = URL(string: link), url.isHTTPS else { return nil }
         return url
+    }
+
+    // Keep older plans readable without turning a saved HTTP string into a tappable link.
+    private var hasLegacyLink: Bool {
+        guard let url = URL(string: link), url.scheme?.lowercased() == "http" else { return false }
+        return url.host?.isEmpty == false && url.user == nil && url.password == nil
     }
     var isValid: Bool {
         !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && title.count <= 200
-            && notes.count <= 8_000 && link.count <= 2_048 && (link.isEmpty || safeURL != nil)
+            && notes.count <= 8_000 && link.count <= 2_048 && (link.isEmpty || safeURL != nil || hasLegacyLink)
             && (minuteOfDay.map { (0..<1440).contains($0) } ?? true)
             && (cost?.isValid ?? true)
             && ((latitude == nil && longitude == nil) || (latitude != nil && longitude != nil && coordinate != nil))

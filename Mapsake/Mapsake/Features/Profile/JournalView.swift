@@ -31,7 +31,7 @@ struct JournalView: View {
                         JournalPostView(summary: post)
                     } label: {
                         VStack(alignment: .leading, spacing: 7) {
-                            if let hero = post.heroImageURL {
+                            if let hero = post.heroImageURL, hero.isHTTPS {
                                 AsyncImage(url: hero) { image in
                                     image.resizable().scaledToFill()
                                 } placeholder: {
@@ -85,7 +85,7 @@ private struct JournalPostView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                if let hero = (post?.heroImageURL ?? summary.heroImageURL) {
+                if let hero = (post?.heroImageURL ?? summary.heroImageURL), hero.isHTTPS {
                     AsyncImage(url: hero) { image in
                         image.resizable().scaledToFill()
                     } placeholder: {
@@ -122,6 +122,7 @@ private struct JournalPostView: View {
             .padding()
             .frame(maxWidth: .infinity)
         }
+        .environment(\.openURL, OpenURLAction { $0.isHTTPS ? .systemAction : .discarded })
         .navigationTitle("Journal")
         .navigationBarTitleDisplayMode(.inline)
         .task { await load() }
@@ -259,7 +260,7 @@ enum JournalMarkdownParser {
         }
         let alt = String(line[line.index(line.startIndex, offsetBy: 2)..<middle.lowerBound])
         let rawURL = String(line[middle.upperBound..<line.index(before: line.endIndex)])
-        guard let url = URL(string: rawURL, relativeTo: siteURL)?.absoluteURL else { return nil }
+        guard let url = URL(string: rawURL, relativeTo: siteURL)?.absoluteURL, url.isHTTPS else { return nil }
         return .image(alt: alt, url: url)
     }
 

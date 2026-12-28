@@ -631,7 +631,8 @@ enum ICloudSyncDiagnostics {
         config.timeoutIntervalForRequest = 12
         config.timeoutIntervalForResource = 15
         config.waitsForConnectivity = false
-        let session = URLSession(configuration: config)
+        let session = URLSession(configuration: config, delegate: HTTPSRedirectPolicy.download, delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
         var request = URLRequest(url: url)
         request.httpMethod = "HEAD"
         request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData

@@ -14,7 +14,7 @@ struct GoogleDriveClient {
     private let token: String
     private let session: URLSession
 
-    init(token: String, session: URLSession = .shared) { self.token = token; self.session = session }
+    init(token: String, session: URLSession = .sameOriginHTTPS) { self.token = token; self.session = session }
 
     /// Fetch exactly the selected file IDs. No listing, folder traversal, thumbnails or alt=media.
     func locatedPhotos(fileIDs: [String], onProgress: @MainActor (Int) -> Void = { _ in }) async throws -> [DrivePhoto] {

@@ -213,7 +213,7 @@ enum OECService {
         request.timeoutInterval = 12
         Log.network.info("OEC request: \(cube, privacy: .public) / \(drilldowns, privacy: .public)")
         do {
-            let (data, response) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await URLSession.httpsDownloads.data(for: request)
             guard (response as? HTTPURLResponse)?.statusCode == 200, data.count <= 2_000_000 else {
                 Log.network.debug("OEC request returned no usable data")
                 return nil

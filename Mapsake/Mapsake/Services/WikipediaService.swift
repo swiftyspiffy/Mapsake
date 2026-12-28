@@ -109,7 +109,7 @@ enum WikipediaService {
         var request = URLRequest(url: url)
         request.setValue("Mapsake/1.12 (https://mapsake.app)", forHTTPHeaderField: "User-Agent")
         request.timeoutInterval = 12
-        guard let (data, response) = try? await URLSession.shared.data(for: request),
+        guard let (data, response) = try? await URLSession.httpsDownloads.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200,
               let result = try? JSONDecoder().decode(SearchResponse.self, from: data) else { return nil }
         return result.query?.search.first?.title
@@ -126,20 +126,22 @@ enum WikipediaService {
         req.setValue("Mapsake/1.12 (https://mapsake.app)", forHTTPHeaderField: "User-Agent")
         req.timeoutInterval = 12
         Log.network.info("Wikipedia summary (\(lang, privacy: .public)): \(title, privacy: .public)")
-        guard let (data, resp) = try? await URLSession.shared.data(for: req),
+        guard let (data, resp) = try? await URLSession.httpsDownloads.data(for: req),
               (resp as? HTTPURLResponse)?.statusCode == 200,
               let r = try? JSONDecoder().decode(Response.self, from: data),
               let extract = r.extract, !extract.isEmpty else {
             Log.network.debug("Wikipedia: no \(lang, privacy: .public) summary for \(title, privacy: .public)")
             return nil
         }
+        let thumbnail = r.thumbnail?.source.flatMap(URL.init(string:)).flatMap { $0.isHTTPS ? $0 : nil }
+        let page = r.content_urls?.desktop?.page.flatMap(URL.init(string:)).flatMap { $0.isHTTPS ? $0 : nil }
         return WikiSummary(
             title: r.title ?? title, description: r.description, extract: extract,
-            thumbnailURL: r.thumbnail?.source.flatMap(URL.init(string:)),
+            thumbnailURL: thumbnail,
             // The summary thumbnail is intentionally used for the banner instead of Wikipedia's
             // unbounded original image. It is ample for the 190-point header and avoids decoding a
             // multi-megapixel file while the Atlas remains mounted behind this detail sheet.
-            bannerURL: r.thumbnail?.source.flatMap(URL.init(string:)),
-            pageURL: r.content_urls?.desktop?.page.flatMap(URL.init(string:)))
+            bannerURL: thumbnail,
+            pageURL: page)
     }
 }

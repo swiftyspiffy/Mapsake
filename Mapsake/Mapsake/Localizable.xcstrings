@@ -70434,6 +70434,158 @@
         }
       }
     },
+    "Connected and saved. %lld located assets.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbunden und gespeichert. Medien mit Standortangabe: %lld."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión guardada. Elementos con ubicación: %lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion établie et enregistrée. Éléments géolocalisés : %lld."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione stabilita e salvata. Elementi con posizione: %lld."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続して保存しました。位置情報付きの項目は %lld 件です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결을 저장했습니다. 위치 정보가 있는 항목은 %lld개입니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexão estabelecida e salva. Itens com localização: %lld."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключение установлено и сохранено. Объектов с геоданными: %lld."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З’єднання встановлено та збережено. Об’єктів із геоданими: %lld."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接并保存。含位置信息的项目有 %lld 个。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteys muodostettu ja tallennettu. Sijaintitietoja sisältäviä kohteita on %lld."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Връзката е установена и запазена. Елементи с местоположение: %lld."
+          }
+        }
+      }
+    },
+    "Connected, but couldn't save the credentials on this device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbindung hergestellt, aber die Zugangsdaten konnten auf diesem Gerät nicht gespeichert werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se estableció la conexión, pero no se pudieron guardar las credenciales en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion établie, mais impossible d’enregistrer les identifiants sur cet appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione stabilita, ma non è stato possibile salvare le credenziali su questo dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続しましたが、このデバイスに認証情報を保存できませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연결했지만 이 기기에 인증 정보를 저장할 수 없습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexão estabelecida, mas não foi possível salvar as credenciais neste dispositivo."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключение установлено, но сохранить учётные данные на этом устройстве не удалось."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З’єднання встановлено, але не вдалося зберегти облікові дані на цьому пристрої."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接，但无法在此设备上保存凭据。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhteys muodostettiin, mutta tunnistetietoja ei voitu tallentaa tälle laitteelle."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Връзката е установена, но данните за вход не можаха да се запазят на това устройство."
+          }
+        }
+      }
+    },
     "CONSTELLATIONS": {
       "localizations": {
         "de": {
@@ -83645,82 +83797,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Изберете места, които вече са на вашата карта. Тези дати се отнасят само за новото пътуване; съществуващите ви места и други пътувания остават непроменени. Добавете ново място от \"Запис\" първо, ако е необходимо."
-          }
-        }
-      }
-    },
-    "Choose several files at once. Enter one web address per line; HTTP, HTTPS, and addresses without a scheme are supported. Each source is limited to 25 MB.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wählen Sie mehrere Dateien gleichzeitig aus. Geben Sie pro Zeile eine Webadresse ein. HTTP, HTTPS und Adressen ohne Schema werden unterstützt. Jede Quelle ist auf 25 MB begrenzt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seleccione varios archivos a la vez. Ingrese una dirección web por línea. Se admiten HTTP, HTTPS y direcciones sin esquema. Cada fuente está limitada a 25 MB."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sélectionnez plusieurs fichiers à la fois. Saisissez une adresse web par ligne. HTTP, HTTPS et les adresses sans schéma sont pris en charge. Chaque source est limitée à 25 Mo."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli più file contemporaneamente. Inserisci un indirizzo web per riga; sono supportati HTTP, HTTPS e indirizzi senza schema. Ogni fonte è limitata a 25 MB."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "複数のファイルを一度に選択できます。1行に1つのウェブアドレスを入力します。HTTP、HTTPS、およびスキームのないアドレスがサポートされています。各ソースは25MBまでです。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "여러 파일을 한 번에 선택할 수 있습니다. 한 줄에 하나의 웹 주소를 입력하세요. HTTP, HTTPS 및 스키마가 없는 주소를 지원합니다. 각 소스는 최대 25MB입니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Selecione vários arquivos de uma só vez. Digite um endereço da web por linha. HTTP, HTTPS e endereços sem esquema são aceitos. Cada fonte é limitada a 25 MB."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выберите несколько файлов одновременно. Введите один веб-адрес в строке; поддерживаются HTTP, HTTPS и адреса без схемы. Для каждого источника действует ограничение в 25 МБ."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Оберіть важливі відкриття на карті, щотижневий огляд спогадів або щоденні спогади"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一次选择多个文件。每行输入一个网页地址；支持 HTTP、HTTPS 以及不带协议的地址。每个来源的限制为 25 MB。"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valitse useita tiedostoja kerralla. Kirjoita yksi verkkosivuosoite per rivi; tuetaan HTTP-, HTTPS-osoitteita sekä osoitteita, joissa ei ole järjestelmää. Jokainen lähde on rajoitettu 25 MB:iin."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Изберете няколко файла наведнъж. Въведете един уеб адрес на ред; поддържат се HTTP, HTTPS и адреси без схема. Всеки източник е ограничен до 25 MB."
           }
         }
       }
@@ -108095,82 +108171,6 @@
         }
       }
     },
-    "Create an API key in Immich → Account Settings → API Keys. Your URL and key stay on this device (the key is kept in the Keychain). Nothing about your travels is sent to Immich. We only read your photos' locations.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erstelle einen API-Schlüssel in Immich → Kontoeinstellungen → API-Schlüssel. Deine URL und dein Schlüssel bleiben auf diesem Gerät (der Schlüssel wird im Schlüsselbund gespeichert). Nichts über deine Reisen wird an Immich gesendet. Wir lesen nur die Orte deiner Fotos."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea una clave de API en Immich → Ajustes de cuenta → Claves de API. Tu URL y clave permanecen en este dispositivo (la clave se guarda en el Llavero). No se envía nada sobre tus viajes a Immich. Solo leemos la ubicación de tus fotos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crée une clé API dans Immich → Réglages du compte → Clés API. Ton URL et ta clé restent sur cet appareil (la clé est conservée dans le trousseau). Rien sur tes voyages n'est envoyé à Immich. Nous lisons seulement les lieux de tes photos."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crea una chiave API in Immich → Impostazioni account → Chiavi API. Il tuo URL e la tua chiave rimangono su questo dispositivo (la chiave viene conservata nel Keychain). Nessuna informazione sui tuoi viaggi viene inviata a Immich. Leggiamo solo le posizioni delle tue foto."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Immichの「アカウント設定」→「APIキー」でAPIキーを作成します。あなたのURLとキーは、このデバイスにのみ保存されます（キーはKeychainに保存されます）。あなたの旅行に関する情報は、Immichに送信されません。私たちは、あなたの写真の場所データのみを読み取ります。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Immich의 '계정 설정' → 'API 키'에서 API 키를 생성합니다. 당신의 URL과 키는 이 장치에만 저장됩니다 (키는 Keychain에 보관됩니다). 당신의 여행 정보는 Immich로 전송되지 않습니다. 우리는 당신의 사진의 위치 정보만 읽습니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cria uma chave de API no Immich → Definições da conta → Chaves de API. O teu URL e chave permanecem neste dispositivo (a chave fica no Porta-chaves). Nada sobre as tuas viagens é enviado ao Immich. Lemos apenas a localização das tuas fotos."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "и"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "та"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Immich 的“帐户设置”→“API 密钥”中创建 API 密钥。您的 URL 和密钥将保留在此设备上（密钥存储在密钥链中）。您的旅行信息不会发送到 Immich。我们只读取您照片的位置信息。"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Luo API-avain Immichissä kohdassa Tiliasetukset → API-avaimet. URL-osoitteesi ja avain pysyvät tällä laitteella (avain tallennetaan avainnippuuun). Matkoistasi ei lähetetä mitään Immichiin. Luemme vain valokuviesi sijaintitiedot."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Създайте API ключ в Immich → Настройки на акаунта → API ключове. Вашият URL и ключ остават на това устройство (ключът се съхранява в Keychain). Нищо от вашите пътувания не се изпраща до Immich. Ние само четем местоположенията на вашите снимки."
-          }
-        }
-      }
-    },
     "Create an album in Photos, then return here to select it.": {
       "localizations": {
         "de": {
@@ -131423,6 +131423,82 @@
         }
       }
     },
+    "Enter a valid HTTPS server URL and API key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib eine gültige HTTPS-Serveradresse und einen API-Schlüssel ein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce una URL HTTPS válida del servidor y una clave de API."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisis une URL de serveur HTTPS valide et une clé API."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci un URL HTTPS valido per il server e una chiave API."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有効な HTTPS サーバーの URL と API キーを入力してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "유효한 HTTPS 서버 URL과 API 키를 입력하세요."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insira uma URL HTTPS válida do servidor e uma chave de API."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите корректный HTTPS-адрес сервера и ключ API."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введіть дійсну HTTPS-адресу сервера та ключ API."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的 HTTPS 服务器地址和 API 密钥。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna kelvollinen palvelimen HTTPS-osoite ja API-avain."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Въведете валиден HTTPS адрес на сървъра и API ключ."
+          }
+        }
+      }
+    },
     "Enter PIN": {
       "extractionState": "manual",
       "localizations": {
@@ -131800,82 +131876,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Въведете валиден минимум и максимум."
-          }
-        }
-      }
-    },
-    "Enter a valid server URL and API key.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geben Sie eine gültige Server-URL und einen API-Schlüssel ein."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Introduzca una URL de servidor y una clave API válidas."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entrez une URL de serveur et une clé API valides."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inserisci un URL del server e una chiave API validi."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有効なサーバーURLとAPIキーを入力してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "유효한 서버 URL과 API 키를 입력하세요."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Insira uma URL de servidor e uma chave de API válidas."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Введите допустимый URL-адрес сервера и ключ API."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Введіть дійсний URL-адресу сервера та ключ API."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请输入有效的服务器 URL 和 API 密钥。"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Syötä kelvollinen palvelimen osoite ja API-avain."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Въведете валиден URL адрес на сървър и API ключ."
           }
         }
       }
@@ -145203,82 +145203,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Файловете могат да идват от това устройство, iCloud Drive или друг файлов доставчик. Изтеглянията от разстояние трябва да използват HTTPS и са ограничени до 25 MB."
-          }
-        }
-      }
-    },
-    "Files can come from this device, iCloud Drive, or another Files provider. Web addresses may use HTTP, HTTPS, or no scheme and are limited to 25 MB.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dateien können von diesem Gerät, aus iCloud Drive oder von einem anderen Dateien-Anbieter stammen. Webadressen können HTTP, HTTPS oder kein Schema verwenden und sind auf 25 MB begrenzt."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los archivos pueden provenir de este dispositivo, iCloud Drive u otro proveedor de Archivos. Las direcciones web pueden usar HTTP, HTTPS o no incluir esquema y están limitadas a 25 MB."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les fichiers peuvent provenir de cet appareil, d’iCloud Drive ou d’un autre fournisseur de fichiers. Les adresses web peuvent utiliser HTTP, HTTPS ou aucun schéma et sont limitées à 25 Mo."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I file possono provenire da questo dispositivo, da iCloud Drive o da un altro provider di file. Gli indirizzi web possono utilizzare HTTP, HTTPS o nessun protocollo e sono limitati a 25 MB."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ファイルは、このデバイス、iCloud Drive、または別のファイルプロバイダーから取得できます。Webアドレスは、HTTP、HTTPS、またはプロトコルなしで利用でき、最大25MBまでです。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "파일은 이 장치, iCloud Drive 또는 다른 파일 제공업체에서 가져올 수 있습니다. 웹 주소는 HTTP, HTTPS 또는 프로토콜 없이 사용할 수 있으며 최대 25MB로 제한됩니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os arquivos podem vir deste dispositivo, do iCloud Drive ou de outro provedor de arquivos. Os endereços da web podem usar HTTP, HTTPS ou nenhum esquema e são limitados a 25 MB."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Файлы могут быть получены с этого устройства, iCloud Drive или другого файлового хранилища. Веб-адреса могут использовать HTTP, HTTPS или не иметь схемы и ограничены 25 МБ."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Файли можуть бути отримані з цього пристрою, iCloud Drive або іншого сховища файлів. Веб-адреси можуть використовувати HTTP, HTTPS або не мати схеми і обмежені 25 МБ."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "文件可以来自此设备、iCloud Drive 或其他文件提供商。网页地址可以使用 HTTP、HTTPS 或不带任何协议，且大小限制为 25MB。"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tiedostot voivat olla tämän laitteen, iCloud Drivin tai muun tiedostopalvelun tiedostoja. Verkkosivujen osoitteet voivat käyttää HTTP:tä, HTTPS:ää tai protokollaa, ja niiden koko on rajoitettu 25 MB:iin."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Файловете могат да идват от това устройство, iCloud Drive или друг файлов доставчик. Уеб адресите могат да използват HTTP, HTTPS или без схема и са ограничени до 25 MB."
           }
         }
       }
@@ -297513,82 +297437,6 @@
         }
       }
     },
-    "Remote imports require an HTTP or HTTPS URL.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remote-Importe erfordern eine HTTP- oder HTTPS-URL."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las importaciones remotas requieren una URL HTTP o HTTPS."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les importations distantes nécessitent une URL HTTP ou HTTPS."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le importazioni remote richiedono un URL HTTP o HTTPS."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "リモートインポートには、HTTPまたはHTTPSのURLが必要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "원격 가져오기에는 HTTP 또는 HTTPS URL이 필요합니다."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As importações remotas exigem uma URL HTTP ou HTTPS."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для удаленной загрузки требуется HTTP- или HTTPS-URL."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для віддаленого імпорту потрібен HTTP- або HTTPS-URL."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "远程导入需要HTTP或HTTPS URL。"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etätuonnit vaativat HTTP- tai HTTPS-osoitteen."
-          }
-        },
-        "bg": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Дистанционните импорти изискват HTTP или HTTPS URL."
-          }
-        }
-      }
-    },
     "Remote imports require an HTTPS URL.": {
       "localizations": {
         "de": {
@@ -400314,6 +400162,82 @@
           "stringUnit": {
             "state": "translated",
             "value": "Щати на САЩ"
+          }
+        }
+      }
+    },
+    "Use HTTPS, even on your local network. Create an API key in Immich → Account Settings → API Keys. Mapsake stores the key in Keychain and uses it to read photo locations, dates, and thumbnails.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende auch im lokalen Netzwerk HTTPS. Erstelle einen API-Schlüssel unter Immich → Kontoeinstellungen → API-Schlüssel. Mapsake speichert ihn im Schlüsselbund und ruft damit Aufnahmeorte, Aufnahmedaten und Vorschaubilder ab."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa HTTPS incluso en tu red local. Crea una clave de API en Immich → Ajustes de cuenta → Claves de API. Mapsake la guarda en el Llavero y la usa para consultar las ubicaciones, fechas y miniaturas de tus fotos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise HTTPS même sur ton réseau local. Crée une clé API dans Immich → Réglages du compte → Clés API. Mapsake conserve la clé dans le trousseau et l’utilise pour lire les lieux, les dates et les vignettes des photos."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa HTTPS anche sulla rete locale. Crea una chiave API in Immich → Impostazioni account → Chiavi API. Mapsake la salva nel Portachiavi e la usa per leggere luoghi, date e miniature delle foto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローカルネットワークでも HTTPS を使用してください。Immich → アカウント設定 → API キーで API キーを作成します。Mapsake はキーをキーチェーンに保存し、写真の撮影場所、撮影日、サムネイルの取得に使用します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로컬 네트워크에서도 HTTPS를 사용하세요. Immich → 계정 설정 → API 키에서 API 키를 만드세요. Mapsake는 키체인에 키를 저장하고 사진의 촬영 위치, 날짜 및 썸네일을 불러오는 데 사용합니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use HTTPS mesmo na rede local. Crie uma chave de API em Immich → Configurações da conta → Chaves de API. O Mapsake armazena a chave no Keychain e a usa para ler locais, datas e miniaturas das fotos."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте HTTPS даже в локальной сети. Создайте ключ API в Immich → Настройки учётной записи → Ключи API. Mapsake сохраняет ключ в Связке ключей и использует его для получения мест и дат съёмки, а также миниатюр фотографий."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовуйте HTTPS навіть у локальній мережі. Створіть ключ API в Immich → Параметри облікового запису → Ключі API. Mapsake зберігає ключ у В’язці ключів і використовує його для отримання місць і дат зйомки та мініатюр фотографій."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "即使在局域网内也请使用 HTTPS。请在 Immich → 帐户设置 → API 密钥中创建 API 密钥。Mapsake 将密钥存储在钥匙串中，并用它读取照片的拍摄地点、日期和缩略图。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä HTTPS-yhteyttä myös lähiverkossa. Luo API-avain kohdassa Immich → Tiliasetukset → API-avaimet. Mapsake tallentaa avaimen avainnippuun ja käyttää sitä kuvien sijaintien, kuvauspäivien ja pikkukuvien hakemiseen."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Използвайте HTTPS дори в локалната мрежа. Създайте API ключ в Immich → Настройки на акаунта → API ключове. Mapsake запазва ключа в Keychain и го използва за четене на местата и датите на заснемане и миниатюрите на снимките."
           }
         }
       }

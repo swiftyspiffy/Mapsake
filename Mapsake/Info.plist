@@ -25,14 +25,6 @@
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
 	</dict>
-	<!-- Allow connecting to user-configured self-hosted servers (Immich) over HTTP
-	     as well as HTTPS — e.g. a LAN or private IP. The user points this at their
-	     own server; no third-party traffic. -->
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
 	<!-- Save shareable passport / map cards, and scanned passport stamps, to Photos. -->
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves your shareable passport and map cards, and the passport stamps you scan, to your photo library.</string>

@@ -540,40 +540,96 @@ final class ImportTemplateTests: XCTestCase {
         }
     }
 
-    func test_remoteLoaderNormalizesExplicitAndSchemeFreeAddresses() throws {
-        XCTAssertEqual(
-            try ImportRemoteFileLoader.candidateURLs("https://example.com/travels.csv").map(\.absoluteString),
-            ["https://example.com/travels.csv"]
-        )
-        XCTAssertEqual(
-            try ImportRemoteFileLoader.candidateURLs("http://localhost:8080/travels.csv").map(\.absoluteString),
-            ["http://localhost:8080/travels.csv"]
-        )
-        XCTAssertEqual(
-            try ImportRemoteFileLoader.candidateURLs("mapsake.test/travels.json").map(\.absoluteString),
-            ["https://mapsake.test/travels.json", "http://mapsake.test/travels.json"]
-        )
-        XCTAssertEqual(
-            try ImportRemoteFileLoader.candidateURLs("localhost:8080/travels.xlsx").map(\.absoluteString),
-            ["https://localhost:8080/travels.xlsx", "http://localhost:8080/travels.xlsx"]
-        )
+    func test_remoteLoaderResolvesOnlyHTTPS() throws {
+        for (input, expected) in [
+            (" https://files.test/travels.csv ", "https://files.test/travels.csv"),
+            ("files.test/travels.json", "https://files.test/travels.json"),
+            ("localhost:8080/travels.xlsx", "https://localhost:8080/travels.xlsx"),
+            ("[::1]:8443/visits.csv?q=1", "https://[::1]:8443/visits.csv?q=1")
+        ] {
+            XCTAssertEqual(try ImportRemoteFileLoader.resolvedURL(input).absoluteString, expected)
+        }
+        XCTAssertEqual(try ImportRemoteFileLoader.resolvedURL("HTTPS://files.test/a").host, "files.test")
     }
 
     func test_remoteLoaderRejectsUnsupportedAndMalformedAddresses() {
-        XCTAssertThrowsError(try ImportRemoteFileLoader.candidateURLs("ftp://example.com/travels.csv")) {
-            XCTAssertEqual($0 as? ImportTemplateEngineError, .unsupportedURLScheme)
+        for value in ["http://localhost:8080/a", " HTTP://192.0.2.1/b ", "http://files.test/c",
+                      "ftp://files.test/d", "file:///tmp/example.csv"] {
+            XCTAssertThrowsError(try ImportRemoteFileLoader.resolvedURL(value)) {
+                XCTAssertEqual($0 as? ImportTemplateEngineError, .unsupportedURLScheme, value)
+            }
         }
-        for value in ["", "not a URL", "://broken"] {
-            XCTAssertThrowsError(try ImportRemoteFileLoader.candidateURLs(value)) {
-                XCTAssertEqual($0 as? ImportTemplateEngineError, .invalidURL)
+        for value in ["", "not a URL", "://broken", "http:/files.test", "https:///a",
+                      "https://user:pass@files.test/a", "files.test:65536/a"] {
+            XCTAssertThrowsError(try ImportRemoteFileLoader.resolvedURL(value)) {
+                XCTAssertEqual($0 as? ImportTemplateEngineError, .invalidURL, value)
             }
         }
     }
 
+    func test_immichRequiresAnHTTPSBaseURLAndKey() throws {
+        for value in ["", "photos.test", "http://photos.test", "hTtP://immich.local:2283",
+                      "http://127.0.0.1", "http://[::1]", "file:///tmp/photos", "https:///api",
+                      "https://user:pass@photos.test", "https://photos.test/?key=example",
+                      "https://photos.test/#fragment", "https://photos.test:0"] {
+            XCTAssertNil(ImmichClient(urlString: value, apiKey: "fixture"), value)
+        }
+        XCTAssertNil(ImmichClient(urlString: "https://photos.test", apiKey: "  "))
+        let client = try XCTUnwrap(ImmichClient(urlString: " HTTPS://immich.local:2283/photos/// ", apiKey: " fixture "))
+        XCTAssertEqual(client.baseURL.host, "immich.local")
+        XCTAssertEqual(client.baseURL.port, 2283)
+        XCTAssertEqual(client.baseURL.path, "/photos")
+        XCTAssertEqual(client.apiKey, "fixture")
+    }
+
+    func test_networkSessionsEnforceTheirRedirectPolicies() {
+        XCTAssertTrue(URLSession.sameOriginHTTPS.delegate === HTTPSRedirectPolicy.sameOrigin)
+        XCTAssertTrue(URLSession.httpsDownloads.delegate === HTTPSRedirectPolicy.download)
+    }
+
+    func test_skratchLinksRequireHTTPSButBareCodesStillWork() {
+        XCTAssertNil(SkratchParser.code(from: "http://share.skratch.world/SAMPLE123"))
+        XCTAssertEqual(SkratchParser.code(from: "https://share.skratch.world/SAMPLE123"), "SAMPLE123")
+        XCTAssertEqual(SkratchParser.code(from: "SAMPLE123"), "SAMPLE123")
+    }
+
+    func test_redirectsRejectDowngradesAndKeepCredentialsOnOrigin() throws {
+        let session = URLSession(configuration: .ephemeral)
+        defer { session.invalidateAndCancel() }
+        let origin = try XCTUnwrap(URL(string: "https://photos.test/api"))
+        let response = try XCTUnwrap(HTTPURLResponse(url: origin, statusCode: 307, httpVersion: nil, headerFields: nil))
+        func accepted(_ policy: HTTPSRedirectPolicy, _ destination: String) throws -> Bool {
+            var original = URLRequest(url: origin)
+            if policy === HTTPSRedirectPolicy.sameOrigin {
+                original.setValue("fixture", forHTTPHeaderField: "x-api-key")
+            }
+            let task = session.dataTask(with: original)
+            let request = URLRequest(url: try XCTUnwrap(URL(string: destination)))
+            var called = false
+            var accepted = false
+            policy.urlSession(session, task: task, willPerformHTTPRedirection: response, newRequest: request) {
+                called = true
+                accepted = $0 != nil
+            }
+            XCTAssertTrue(called)
+            return accepted
+        }
+        for policy in [HTTPSRedirectPolicy.sameOrigin, .download] {
+            XCTAssertFalse(try accepted(policy, "http://photos.test/next"))
+            XCTAssertFalse(try accepted(policy, "http://127.0.0.1/next"))
+            XCTAssertFalse(try accepted(policy, "file:///tmp/next"))
+            XCTAssertFalse(try accepted(policy, "https://user@photos.test/next"))
+            XCTAssertTrue(try accepted(policy, "https://PHOTOS.test:443/next"))
+        }
+        XCTAssertFalse(try accepted(.sameOrigin, "https://photos.test:8443/next"))
+        XCTAssertFalse(try accepted(.sameOrigin, "https://files.test/next"))
+        XCTAssertTrue(try accepted(.download, "https://files.test/next"))
+    }
+
     func test_batchInputAcceptsMultipleLinesAndMixedOrigins() throws {
         XCTAssertEqual(
-            BatchImportInput.URLs(in: " example.com/a.csv\n\nhttp://localhost/b.json\r\nhttps://host/c.xlsx "),
-            ["example.com/a.csv", "http://localhost/b.json", "https://host/c.xlsx"]
+            BatchImportInput.URLs(in: " example.com/a.csv\n\nhttps://localhost/b.json\r\nhttps://host/c.xlsx "),
+            ["example.com/a.csv", "https://localhost/b.json", "https://host/c.xlsx"]
         )
         XCTAssertEqual(BatchImportInput.maximumSources, 25)
 

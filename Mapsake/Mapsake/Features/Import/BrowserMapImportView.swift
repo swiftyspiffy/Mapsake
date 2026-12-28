@@ -76,9 +76,9 @@ struct BrowserMapImportView: View {
             let url = URL(string: "https://mapsake.app/s/\(id)/data")!
             var request = URLRequest(url: url)
             request.timeoutInterval = 30
-            let (bytes, response) = try await URLSession.shared.bytes(for: request)
+            let (bytes, response) = try await URLSession.sameOriginHTTPS.bytes(for: request)
             guard let response = response as? HTTPURLResponse, response.statusCode == 200,
-                  response.url?.host == "mapsake.app", response.expectedContentLength <= 512_000 else {
+                  response.url?.isHTTPS == true, response.url?.host == "mapsake.app", response.expectedContentLength <= 512_000 else {
                 throw ImportTemplateEngineError.unreadableFile
             }
             var data = Data()

@@ -52,7 +52,7 @@ enum ImportTemplateEngineError: LocalizedError, Sendable, Equatable {
         case .unsupportedFormat: String(localized: "That file does not match the selected format.")
         case .invalidJSON: String(localized: "The file is not valid JSON.")
         case .noTable: String(localized: "Mapsake couldn't find a table in that file.")
-        case .unsupportedURLScheme: String(localized: "Remote imports require an HTTP or HTTPS URL.")
+        case .unsupportedURLScheme: String(localized: "Remote imports require an HTTPS URL.")
         case .invalidURL: String(localized: "Enter a valid file URL.")
         case .serverStatus(let status): String(localized: "The server returned HTTP \(status).")
         case .emptyDownload: String(localized: "The downloaded file was empty.")
@@ -951,72 +951,45 @@ nonisolated private final class ImportTemplateDateParser {
 }
 
 enum ImportRemoteFileLoader {
-    /// Resolve a user-entered address. Explicit HTTP/HTTPS is preserved. With no scheme Mapsake
-    /// tries HTTPS first, then HTTP so ordinary domains, LAN hosts, and internal names all work.
-    nonisolated static func candidateURLs(_ value: String) throws -> [URL] {
+    /// A bare host (including host:port) implies HTTPS. Never retry over cleartext.
+    nonisolated static func resolvedURL(_ value: String) throws -> URL {
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { throw ImportTemplateEngineError.invalidURL }
-
+        guard !trimmed.isEmpty, !trimmed.hasPrefix("://") else { throw ImportTemplateEngineError.invalidURL }
+        let address: String
         if let separator = trimmed.range(of: "://") {
-            let scheme = trimmed[..<separator.lowerBound].lowercased()
-            guard !scheme.isEmpty else { throw ImportTemplateEngineError.invalidURL }
-            guard scheme == "http" || scheme == "https" else {
+            guard trimmed[..<separator.lowerBound].lowercased() == "https" else {
                 throw ImportTemplateEngineError.unsupportedURLScheme
             }
-            guard let url = usableURL(trimmed) else { throw ImportTemplateEngineError.invalidURL }
-            return [url]
+            address = trimmed
+        } else {
+            guard !trimmed.lowercased().hasPrefix("http:"),
+                  !trimmed.lowercased().hasPrefix("https:") else { throw ImportTemplateEngineError.invalidURL }
+            address = "https://\(trimmed)"
         }
-        guard let https = usableURL("https://\(trimmed)"),
-              let http = usableURL("http://\(trimmed)") else {
-            throw ImportTemplateEngineError.invalidURL
-        }
-        return [https, http]
+        guard let url = URL(string: address), url.isHTTPS else { throw ImportTemplateEngineError.invalidURL }
+        return url
     }
 
     nonisolated static func fetch(
         _ value: String, fileType: ImportTemplateFileType? = nil
     ) async throws -> URL {
-        let candidates = try candidateURLs(value)
-        var lastError: Error = ImportTemplateEngineError.unreadableFile
-        for (index, url) in candidates.enumerated() {
-            do {
-                return try await fetch(url, fileType: fileType)
-            } catch {
-                lastError = error
-                guard index + 1 < candidates.count else { break }
-                Log.imports.info("HTTPS import attempt failed; trying HTTP for the scheme-free address")
-            }
-        }
-        throw lastError
-    }
-
-    private nonisolated static func usableURL(_ value: String) -> URL? {
-        guard let components = URLComponents(string: value),
-              let scheme = components.scheme?.lowercased(), scheme == "http" || scheme == "https",
-              let host = components.host, !host.isEmpty,
-              !host.contains(where: { $0.isWhitespace }),
-              let url = components.url else { return nil }
-        return url
-    }
-
-    private nonisolated static func fetch(
-        _ url: URL, fileType: ImportTemplateFileType?
-    ) async throws -> URL {
-
+        let url = try resolvedURL(value)
         var request = URLRequest(url: url)
         request.timeoutInterval = 30
         request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 30
         configuration.timeoutIntervalForResource = 60
-        let session = URLSession(configuration: configuration)
+        #if RELEASE_LAUNCH_TEST
+        configuration.protocolClasses = [ImportFixtureProtocol.self] + (configuration.protocolClasses ?? [])
+        #endif
+        let session = URLSession(configuration: configuration, delegate: HTTPSRedirectPolicy.download, delegateQueue: nil)
         defer { session.invalidateAndCancel() }
 
         let (bytes, response) = try await session.bytes(for: request)
         guard let http = response as? HTTPURLResponse else { throw ImportTemplateEngineError.unreadableFile }
         guard (200...299).contains(http.statusCode) else { throw ImportTemplateEngineError.serverStatus(http.statusCode) }
-        guard let finalScheme = response.url?.scheme?.lowercased(),
-              finalScheme == "http" || finalScheme == "https" else {
+        guard response.url?.isHTTPS == true else {
             throw ImportTemplateEngineError.unsupportedURLScheme
         }
         if http.expectedContentLength > Int64(ImportTemplateEngine.maximumFileBytes) {
@@ -1042,7 +1015,7 @@ enum ImportRemoteFileLoader {
         }
         let destination = TemporaryFileStore.makeURL(fileName: fileName)
         try data.write(to: destination, options: .atomic)
-        Log.imports.info("Downloaded remote import file: \(data.count) byte(s), name=\(fileName, privacy: .public)")
+        Log.imports.info("Downloaded remote import file: \(data.count) byte(s)")
         return destination
     }
 

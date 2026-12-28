@@ -45,7 +45,7 @@ enum ImmichError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badConfig: String(localized: "Enter a valid server URL and API key.")
+        case .badConfig: String(localized: "Enter a valid HTTPS server URL and API key.")
         case .http(401), .http(403): String(localized: "The API key was rejected.")
         case .http(let code): String(localized: "Server returned HTTP \(code).")
         case .decode: String(localized: "Couldn't read the response from Immich.")
@@ -70,7 +70,8 @@ nonisolated struct ImmichClient {
         var s = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
         while s.hasSuffix("/") { s.removeLast() }
         let key = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !s.isEmpty, !key.isEmpty, let url = URL(string: s), url.scheme != nil else { return nil }
+        guard !key.isEmpty, let url = URL(string: s), url.isHTTPS,
+              url.query == nil, url.fragment == nil else { return nil }
         baseURL = url
         self.apiKey = key
     }
@@ -85,8 +86,8 @@ nonisolated struct ImmichClient {
 
     /// Fetches all located assets. One request; can be a few MB for large libraries.
     func mapMarkers() async throws -> [ImmichMarker] {
-        Log.immich.info("GET map/markers from \(self.baseURL.host ?? "server", privacy: .public)")
-        let (data, response) = try await URLSession.shared.data(for: request("api/map/markers"))
+        Log.immich.info("GET map/markers from Immich")
+        let (data, response) = try await URLSession.sameOriginHTTPS.data(for: request("api/map/markers"))
         guard let http = response as? HTTPURLResponse else {
             Log.immich.error("map/markers: no HTTP response"); throw ImmichError.http(-1)
         }
@@ -125,7 +126,7 @@ nonisolated struct ImmichClient {
         req.setValue(apiKey, forHTTPHeaderField: "x-api-key")
         req.setValue("image/*", forHTTPHeaderField: "Accept")
         req.timeoutInterval = 30
-        guard let (data, resp) = try? await URLSession.shared.data(for: req),
+        guard let (data, resp) = try? await URLSession.sameOriginHTTPS.data(for: req),
               (resp as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty else {
             Log.immich.debug("thumbnail fetch failed for an asset"); return nil
         }
@@ -152,7 +153,7 @@ nonisolated struct ImmichClient {
                                    accumulated: [ImmichLocatedAsset],
                                    progress: ((Int, Int) -> Void)? = nil,
                                    onPage: (([ImmichLocatedAsset], Int, Int, Int, Bool) -> Void)? = nil) async throws -> [ImmichLocatedAsset] {
-        Log.immich.info("POST search/metadata (paged) from \(self.baseURL.host ?? "server", privacy: .public)")
+        Log.immich.info("POST search/metadata (paged) from Immich")
         var out = accumulated
         let withFraction = ISO8601DateFormatter()
         withFraction.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
@@ -166,7 +167,7 @@ nonisolated struct ImmichClient {
             req.httpMethod = "POST"
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try? JSONSerialization.data(withJSONObject: ["page": page, "size": size, "withExif": true])
-            let (data, response) = try await URLSession.shared.data(for: req)
+            let (data, response) = try await URLSession.sameOriginHTTPS.data(for: req)
             guard let http = response as? HTTPURLResponse else {
                 Log.immich.error("search/metadata page \(page, privacy: .public): no HTTP response"); throw ImmichError.http(-1)
             }
@@ -221,7 +222,13 @@ enum ImmichConfig {
         set { Keychain.set(newValue, for: keyKey) }
     }
 
-    static var isConfigured: Bool { !urlString.isEmpty && !apiKey.isEmpty }
+    static var isConfigured: Bool { client() != nil }
+
+    static func save(_ client: ImmichClient) -> Bool {
+        guard Keychain.set(client.apiKey, for: keyKey) else { return false }
+        urlString = client.baseURL.absoluteString
+        return true
+    }
 
     static func client() -> ImmichClient? { ImmichClient(urlString: urlString, apiKey: apiKey) }
 }

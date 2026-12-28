@@ -686,7 +686,7 @@ final class FeatureSurfaceBench: XCTestCase {
         XCTAssertTrue(app.navigationBars["Import files and URLs"].waitForExistence(timeout: 10))
 
         addBatchURL("example.com/travels.csv", to: app)
-        addBatchURL("http://localhost:8080/backup.json", to: app)
+        addBatchURL("https://localhost:8080/backup.json", to: app)
 
         let sourceCount = app.staticTexts["batchImport.sourceCount"]
         XCTAssertTrue(sourceCount.waitForExistence(timeout: 10))

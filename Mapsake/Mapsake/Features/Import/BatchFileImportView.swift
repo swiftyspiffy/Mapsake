@@ -41,8 +41,7 @@ nonisolated struct BatchImportItem: Identifiable, Equatable, Sendable {
     }
 
     nonisolated static func remote(_ value: String) -> Self {
-        let candidates = try? ImportRemoteFileLoader.candidateURLs(value)
-        let candidate = candidates?.first
+        let candidate = try? ImportRemoteFileLoader.resolvedURL(value)
         let path = candidate?.lastPathComponent ?? ""
         let name = !path.isEmpty ? path : (candidate?.host ?? value)
         return Self(origin: .remote(value), displayName: name,
@@ -195,7 +194,7 @@ struct BatchFileImportView: View {
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Files can come from this device, iCloud Drive, or another Files provider. Web addresses may use HTTP, HTTPS, or no scheme and are limited to 25 MB.")
+                    Text("Files can come from this device, iCloud Drive, or another Files provider. Remote downloads must use HTTPS and are limited to 25 MB.")
                     Text("Sources are processed in this order. If several lossless backups include settings, the last source wins.")
                 }
             }
@@ -523,7 +522,7 @@ struct BatchFileImportView: View {
 
     private func generateTemplateFromURL() {
         guard let value = BatchImportInput.URLs(in: templateURLInput).first else { return }
-        let remoteName = (try? ImportRemoteFileLoader.candidateURLs(value).first?.lastPathComponent)
+        let remoteName = (try? ImportRemoteFileLoader.resolvedURL(value).lastPathComponent)
             .flatMap { $0.isEmpty ? nil : $0 }
         templateURLInput = ""
         isGeneratingTemplate = true
@@ -585,8 +584,10 @@ struct BatchFileImportView: View {
         var exceededLimit = false
         let capacity = remainingCapacity
         for value in entered {
-            guard (try? ImportRemoteFileLoader.candidateURLs(value)) != nil else {
-                invalid.append(value)
+            do {
+                _ = try ImportRemoteFileLoader.resolvedURL(value)
+            } catch {
+                invalid.append(error.localizedDescription)
                 continue
             }
             guard !items.contains(where: {

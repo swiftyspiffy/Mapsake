@@ -124,7 +124,7 @@ nonisolated enum TravelCurrencyRates {
         do {
             var request = URLRequest(url: TravelCurrencyRates.endpoint)
             request.timeoutInterval = 20
-            let session = URLSession(configuration: .ephemeral)
+            let session = URLSession(configuration: .ephemeral, delegate: HTTPSRedirectPolicy.download, delegateQueue: nil)
             defer { session.finishTasksAndInvalidate() }
             let (data, response) = try await session.data(for: request)
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw TravelCurrencyRates.RateError.unavailable }

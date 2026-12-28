@@ -95,14 +95,14 @@ final class FeedbackServiceTests: XCTestCase {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [FeedbackURLProtocol.self]
         session = URLSession(configuration: configuration)
-        FeedbackService.transportSession = session
+        FeedbackService.testSession = session
         FeedbackService.retryDelay = { _ in }
         FeedbackService.discardPendingUploadsForTesting()
     }
 
     override func tearDown() {
         FeedbackService.discardPendingUploadsForTesting()
-        FeedbackService.transportSession = .shared
+        FeedbackService.testSession = nil
         FeedbackService.retryDelay = { attempt in
             try await Task.sleep(for: .seconds(1 << attempt))
         }

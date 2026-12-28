@@ -73,6 +73,15 @@ final class TripPlanningTests: XCTestCase {
         XCTAssertNil(TripPlanCost.parse("2", currency: "INVALID"))
         XCTAssertNil(TripPlanCost.parse("1.200", currency: "EUR", locale: Locale(identifier: "de_DE")))
     }
+    func testLegacyHTTPLinkDoesNotHideThePlanOrOpenASite() {
+        var plan = plan(), stop = stop()
+        stop.link = "http://booking.test/trip"
+        plan.days[0].stops = [stop]
+        XCTAssertTrue(plan.isValid)
+        XCTAssertNil(stop.safeURL)
+        stop.link = "https://booking.test/trip"
+        XCTAssertEqual(stop.safeURL?.host, "booking.test")
+    }
     func testInvalidLinksAndCoordinatesCannotBeSaved() {
         var stop = stop()
         for link in ["javascript:alert(1)", "file:///tmp/private", "https://user:password@example.org", "not a URL"] {
