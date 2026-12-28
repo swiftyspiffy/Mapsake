@@ -154,6 +154,25 @@ final class FeatureSurfaceBench: XCTestCase {
         app.terminate()
     }
 
+    func test_firstMapAutomationOpensPhotoScope() {
+        let app = XCUIApplication()
+        BenchUI.launch(app, scenario: "settings.firstMapPhotoScope@small",
+                       additionalArguments: ["-hasOnboarded", "YES", "-firstMap.savedAt", "86400", "-sync.photos", "YES"],
+                       fixtureTierOverride: "small")
+        defer { app.terminate() }
+
+        let more = app.buttons["firstMap.more"]
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        app.buttons["Automatic updates"].tap()
+        XCTAssertTrue(app.navigationBars["Automation"].waitForExistence(timeout: 10))
+        let scope = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Photos to include")).firstMatch
+        XCTAssertTrue(scope.waitForExistence(timeout: 5))
+        scope.tap()
+        XCTAssertTrue(app.navigationBars["Photos"].waitForExistence(timeout: 10))
+        BenchUI.flush(app)
+    }
+
     func test_photoLibraryScopePrimaryActionIsVisibleAndUsable() {
         XCUIDevice.shared.orientation = .portrait
         addTeardownBlock { XCUIDevice.shared.orientation = .portrait }

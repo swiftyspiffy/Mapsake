@@ -296,12 +296,6 @@ struct RootView: View {
             // Buttons stay neutral, while switches keep the familiar high-contrast system-green
             // on state instead of inheriting the white/black control tint into their tracks.
             .toggleStyle(SwitchToggleStyle(tint: .green))
-            .environment(appState)
-            .environment(marks)
-            .environment(pro)
-            .environment(importer)
-            .environment(dna)
-            .environment(constellations)
             .preferredColorScheme(appState.themeMode.colorScheme)
             .contrast(accessibilityHighContrast ? 1.15 : 1)
             .controlSize(accessibilityLargerControls ? .large : .regular)
@@ -1079,6 +1073,13 @@ struct RootView: View {
             AchievementsCelebrationView(newAchievements: newAchievements)
                 .environment(appState).environment(marks)
         }
+        // Sheets and their navigation destinations need the same models as the tabs.
+        .environment(appState)
+        .environment(marks)
+        .environment(pro)
+        .environment(importer)
+        .environment(dna)
+        .environment(constellations)
     }
 
     private var deepLinkImportPresented: Binding<Bool> {
@@ -1553,6 +1554,7 @@ struct RootView: View {
                 Button("Take the tour") { dismissSuggestion(); appState.startTourRequested = true }
                 Button("Automatic updates") { dismissSuggestion(); showFirstMapSync = true }
             } label: { Image(systemName: "ellipsis.circle").frame(width: 44, height: 44) }
+            .accessibilityIdentifier("firstMap.more")
             Button { dismissSuggestion() } label: {
                 Image(systemName: "xmark").frame(width: 44, height: 44)
             }.accessibilityLabel("Close")
