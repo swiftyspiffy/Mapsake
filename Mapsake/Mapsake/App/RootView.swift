@@ -32,8 +32,8 @@ enum AppTab: String, Hashable {
 }
 
 nonisolated enum ExportPipelinePolicy {
-    static func shouldRun(signature: String, lastStartedSignature: String) -> Bool {
-        signature != lastStartedSignature
+    static func shouldRun(signature: String, lastCompletedSignature: String, isActive: Bool) -> Bool {
+        isActive && signature != lastCompletedSignature
     }
 }
 
@@ -193,13 +193,9 @@ struct RootView: View {
     // until they scratch off a NEW one — only a genuine in-session scratch-off triggers the review.
     @State private var reviewBaselineCountries = 0
 
-    // Cross-process export pipeline (widget / watch / Spotlight / badge / perf counts): the last
-    // signature actually exported, plus the debounce task. Guards the cold-launch double run
-    // (bootstrap exports explicitly, then onChange fired again for the same 0→N transition) and
-    // coalesces high-frequency triggers like a Settings ColorPicker drag (which fires per tick).
+    // Cancelled projections stay eligible for the next foreground pass.
     @State private var lastExportedSignature = ""
     @State private var exportTask: Task<Void, Never>?
-    @State private var exportProjectionTask: Task<Void, Never>?
     @State private var cloudImportRefreshTask: Task<Void, Never>?
 
     // Newly-unlocked-but-unseen achievements: badge the tab + celebrate on first open.
@@ -714,6 +710,7 @@ struct RootView: View {
                 // network/SwiftData maintenance out of the splash prevents it from starving the
                 // first visible display-link frames.
                 if !showLaunch {
+                    scheduleExport()
                     Task { await syncStatus.refreshIfStale() }
                     PhotoLibraryAccessMonitor.shared.startAndRefresh()
                     Task {
@@ -730,27 +727,17 @@ struct RootView: View {
                 recordMeaningfulReturn()
             } else {
                 testPurgeTask?.cancel()
-                syncTask?.cancel()   // stop any in-flight sync so it releases the gazetteer DB lock before suspension
-                // Flush a pending (debounced) export so the widget/watch never go stale across a suspension.
-                if widgetSignature != lastExportedSignature {
-                    exportTask?.cancel()
-                    runExportPipeline()
-                }
+                syncTask?.cancel()
+                exportTask?.cancel()
                 BackgroundSyncService.shared.schedule()
                 ConfigurationSyncCoordinator.shared.flush()
             }
         }
-        .onChange(of: widgetSignature) { _, sig in
+        .onChange(of: widgetSignature) { _, _ in
             updateFirstMapSuggestion()
             maybeRequestReviewAfterScratchOff()   // marks.count is part of widgetSignature
             RemoteMCPService.shared.scheduleSnapshotRefresh()
-            guard sig != lastExportedSignature else { return }
-            exportTask?.cancel()
-            exportTask = Task { @MainActor in
-                try? await Task.sleep(for: .seconds(1))
-                guard !Task.isCancelled else { return }
-                runExportPipeline()
-            }
+            scheduleExport(after: .seconds(1))
         }
         .onChange(of: appState.syncedSettingsSignature) { _, _ in
             ConfigurationSyncCoordinator.shared.scheduleCapture()
@@ -986,19 +973,17 @@ struct RootView: View {
                 }
             },
             onRemoteMCPDataChange: { marks.reload() },
-            onAchievementDiscovery: { runExportPipeline() },
+            onAchievementDiscovery: { scheduleExport() },
             onCloudKitImport: {
                 scheduleCloudImportRefresh()
             },
-            onConfigurationChange: { ConfigurationSyncCoordinator.shared.scheduleCapture(immediately: $0) },
-            onConfigurationApplied: {
-                // Portable widget changes invalidate the persisted signature. An unrelated
-                // CloudKit import must not force another full Watch/widget/Spotlight export.
+            onConfigurationChange: {
+                ConfigurationSyncCoordinator.shared.scheduleCapture(immediately: $0)
                 if UserDefaults.standard.string(forKey: "export.lastSignature") == nil {
-                    lastExportedSignature = ""
+                    scheduleExport(after: .seconds(1))
                 }
-                runExportPipeline()
             },
+            onConfigurationApplied: { scheduleExport() },
             onReviewMilestone: { requestReviewIfEligible($0) })))
         return navigation
         .alert(item: $inviteResult) { result in
@@ -1025,6 +1010,7 @@ struct RootView: View {
         .onChange(of: showLaunch) { _, showing in
             startTourIfReady()
             if !showing {
+                scheduleExport(after: .seconds(2))
                 recordMeaningfulReturn()
                 PhotoLibraryAccessMonitor.shared.startAndRefresh()
                 // Checkpoint discovery touches Application Support. Keep that filesystem work out
@@ -1114,78 +1100,66 @@ struct RootView: View {
         if tourStep == nil, !newAchievements.isEmpty { showAchievementCelebration = true }
     }
 
-    /// Recompute and export everything other processes read (widget snapshot, watch payload,
-    /// Spotlight index) plus the achievement badge and perf data counts. The achievement catalog
-    /// is computed ONCE and threaded through; it used to be recomputed three times per fire.
-    /// The cross-process exports are all persistent, so they are SKIPPED entirely when nothing
-    /// changed since the last successful run (covers the every-launch re-export of an unchanged map).
-    private func runExportPipeline() {
-        // Achievement/widget/watch/Spotlight work is not needed to draw launch. CloudKit and
-        // Maplight can request another export while the splash is fading; coalesce those requests
-        // until after the splash has left the hierarchy so they cannot steal one of its frames.
-        if showLaunch {
-            exportTask?.cancel()
-            exportTask = Task { @MainActor in
-                while showLaunch, !Task.isCancelled {
-                    try? await Task.sleep(for: .milliseconds(50))
-                }
-                // Companion projection is bounded but can still consume ~65 ms with the stress
-                // fixture. Leave the first interactive Atlas and splash-removal frames fully idle;
-                // a real user keeps the app open, while suspension below still flushes immediately.
-                try? await Task.sleep(for: .seconds(2))
-                guard !Task.isCancelled else { return }
-                runExportPipeline()
-            }
-            Log.app.debug("Export pipeline deferred until after launch")
-            return
-        }
-
+    /// Own the debounce and both projections as one cancellable foreground operation.
+    private func scheduleExport(after delay: Duration = .zero) {
+        exportTask?.cancel()
+        guard !showLaunch, scenePhase == .active else { return }
+        // Local and synced widget preferences invalidate the persisted receipt.
+        let defaults = UserDefaults.standard
+        if defaults.string(forKey: "export.lastSignature") == nil { lastExportedSignature = "" }
         let signature = widgetSignature
         guard ExportPipelinePolicy.shouldRun(
-            signature: signature, lastStartedSignature: lastExportedSignature
-        ) else {
-            Log.app.debug("Export pipeline: duplicate in-process request skipped")
-            return
-        }
-        lastExportedSignature = signature
-        let achievements = Achievements.forUser(marks, appState)
-        refreshAchievementBadge(precomputed: achievements)
-        PerfStore.shared.updateDataCounts(Self.dataCounts(marks: marks))
-        let defaults = UserDefaults.standard
-        guard defaults.string(forKey: "export.lastSignature") != signature else {
-            Log.app.debug("Export pipeline: snapshots already current, exports skipped")
-            return
-        }
-        let savedJourneys = savedTrips.trips
-        exportProjectionTask?.cancel()
-        exportProjectionTask = Task { @MainActor in
+            signature: signature, lastCompletedSignature: lastExportedSignature,
+            isActive: UIApplication.shared.applicationState == .active
+        ) else { return }
+
+        exportTask = Task { @MainActor in
+            if delay > .zero { try? await Task.sleep(for: delay) }
+            guard canExport(signature) else { return }
+            let achievements = Achievements.forUser(marks, appState)
+            refreshAchievementBadge(precomputed: achievements)
+            PerfStore.shared.updateDataCounts(Self.dataCounts(marks: marks))
+            if defaults.string(forKey: "export.lastSignature") == signature {
+                lastExportedSignature = signature
+                return
+            }
+            let savedJourneys = savedTrips.trips
+            let photoRevision = PhotoMetadataStore.projectionFingerprint
             await Log.measure("snapshot.exportPipeline") {
-                // Building 44,000 TripPhotoAsset values on the main actor caused a visible hitch
-                // each time a companion snapshot changed. The metadata store already exposes an
-                // immutable, privacy-filtered snapshot, so copy that disposable projection on a
-                // utility executor and return only Sendable value types.
-                let photoAssets = await Task.detached(priority: .utility) {
-                    PhotoMetadataStore.sharedViewableSpots().map {
+                let photoAssets = await CancellableImportWork.run { () -> [TripPhotoAsset] in
+                    guard !Task.isCancelled else { return [] }
+                    return PhotoMetadataStore.sharedViewableSpots().map {
                         TripPhotoAsset(id: $0.id, date: $0.meta.date)
                     }
-                }.value
-                guard !Task.isCancelled, widgetSignature == signature else { return }
+                }
+                guard canExport(signature) else { return }
                 let projected = CrossPlatformExperienceProjection.phoneSnapshot(
                     from: marks.marks, savedTrips: savedJourneys)
-                let companion = await Task.detached(priority: .utility) {
+                let companion = await CancellableImportWork.run {
                     projected.countingPhotos(photoAssets)
-                }.value
-                guard !Task.isCancelled, widgetSignature == signature else { return }
-                WidgetExport.update(
+                }
+                guard canExport(signature) else { return }
+                guard savedJourneys == savedTrips.trips,
+                      photoRevision == PhotoMetadataStore.projectionFingerprint else {
+                    scheduleExport(after: .seconds(1))
+                    return
+                }
+                let written = WidgetExport.update(
                     marks: marks, appState: appState, achievements: achievements,
                     companion: companion)
                 WatchSync.shared.update(
                     marks: marks, appState: appState, achievements: achievements)
                 SpotlightIndexer.reindex(
                     marks: marks, appState: appState, achievements: achievements)
+                guard written else { return }
                 defaults.set(signature, forKey: "export.lastSignature")
+                lastExportedSignature = signature
             }
         }
+    }
+
+    private func canExport(_ signature: String) -> Bool {
+        !Task.isCancelled && UIApplication.shared.applicationState == .active && widgetSignature == signature
     }
 
     private func scheduleCloudImportRefresh() {
@@ -1890,10 +1864,7 @@ struct RootView: View {
         Friend.dedupe(in: context)   // clean up any duplicate friend rows from an add/poll race
         CountryGeometryStore.shared.loadIfNeeded()
         PerfStore.shared.markLaunch("geometryLoaded")
-        // One explicit export pass (widget / watch / Spotlight / badge / perf counts). Sets
-        // lastExportedSignature so the onChange(of: widgetSignature) fired by marks going 0→N
-        // during this same bootstrap doesn't immediately repeat the identical work.
-        runExportPipeline()
+        // The splash completion schedules the first companion export.
         drainShareInbox()
         MetricsService.shared.start()
         PerformanceMonitor.shared.start()
@@ -2004,7 +1975,7 @@ struct RootView: View {
                 origins: origins, generationID: generation, radius: radius)
         }.value
         MaplightSnapshotStore.save(snapshot)
-        runExportPipeline()
+        scheduleExport()
     }
 
     /// Resolve the user's one established identity after CloudKit imports profiles created on

@@ -17,13 +17,15 @@ final class Release1121Build91Tests: XCTestCase {
         XCTAssertFalse(callback.contains("CrossPlatformExperienceProjection.snapshot("))
         XCTAssertTrue(callback.contains("removeObject(forKey: \"export.lastSignature\")"),
                       "A terminated background refresh must be retried on the next launch")
-        XCTAssertTrue(source.contains("widgetExportTask?.cancel()"))
-        XCTAssertTrue(source.contains("Task.detached(priority: .utility)"))
-        XCTAssertTrue(source.contains("projected.countingPhotos(photoAssets)"),
-                      "Use the existing, equivalence-tested worker photo-count projection")
-        XCTAssertTrue(source.contains("marksRevision == marks.revision"))
-        XCTAssertTrue(source.contains("savedTrips == SavedTripStore.shared.trips"))
-        XCTAssertTrue(source.contains("photoRevision == PhotoMetadataStore.projectionFingerprint"))
+        XCTAssertTrue(callback.contains("ConfigurationSyncSignal.changed()"))
+        XCTAssertFalse(source.contains("WidgetExport.update("), "Use the app's single foreground exporter")
+        let root = try String(contentsOf: repository.appendingPathComponent("Mapsake/App/RootView.swift"), encoding: .utf8)
+        XCTAssertTrue(root.contains("exportTask?.cancel()"))
+        XCTAssertTrue(root.contains("CancellableImportWork.run"))
+        XCTAssertTrue(root.contains("projected.countingPhotos(photoAssets)"))
+        XCTAssertTrue(root.contains("widgetSignature == signature"))
+        XCTAssertTrue(root.contains("savedJourneys == savedTrips.trips"))
+        XCTAssertTrue(root.contains("photoRevision == PhotoMetadataStore.projectionFingerprint"))
     }
 
     func testAcknowledgementOnlyAlertsForNewExcludedIdentities() {

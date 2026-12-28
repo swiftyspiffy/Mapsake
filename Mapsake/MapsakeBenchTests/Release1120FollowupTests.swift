@@ -219,9 +219,11 @@ final class Release1120FollowupTests: XCTestCase {
             reason: "pull", lastAutomaticAttempt: now, now: now))
 
         XCTAssertTrue(ExportPipelinePolicy.shouldRun(
-            signature: "revision-2", lastStartedSignature: "revision-1"))
+            signature: "revision-2", lastCompletedSignature: "revision-1", isActive: true))
         XCTAssertFalse(ExportPipelinePolicy.shouldRun(
-            signature: "revision-2", lastStartedSignature: "revision-2"))
+            signature: "revision-2", lastCompletedSignature: "revision-2", isActive: true))
+        XCTAssertFalse(ExportPipelinePolicy.shouldRun(
+            signature: "revision-2", lastCompletedSignature: "revision-1", isActive: false))
         XCTAssertEqual(CloudImportRefreshPolicy.coalescingDelay, .milliseconds(500))
 
         XCTAssertTrue(PerformanceSnapshotLogPolicy.shouldReuse(
@@ -266,7 +268,7 @@ final class Release1120FollowupTests: XCTestCase {
                 lastAutomaticAttempt: now.addingTimeInterval(-Double(index)), now: now)
             _ = ExportPipelinePolicy.shouldRun(
                 signature: "revision-\(index / 100)",
-                lastStartedSignature: "revision-\((index - 1) / 100)")
+                lastCompletedSignature: "revision-\((index - 1) / 100)", isActive: true)
         }
 
         XCTAssertEqual(BackupService.MarkDTO(manual), before)

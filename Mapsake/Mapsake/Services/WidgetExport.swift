@@ -53,10 +53,11 @@ nonisolated enum WidgetExport {
     /// `achievements` lets the caller pass an already-computed catalog (the RootView export
     /// pipeline computes it once and shares it with Spotlight + the badge); nil computes here.
     @MainActor
+    @discardableResult
     static func update(
         marks: MarkController, appState: AppState, achievements: [Achievement]? = nil,
         companion: CrossPlatformExperienceSnapshot? = nil
-    ) {
+    ) -> Bool {
         Log.measure("widget.export") {
             updateImpl(
                 marks: marks, appState: appState, achievements: achievements,
@@ -68,7 +69,7 @@ nonisolated enum WidgetExport {
     private static func updateImpl(
         marks: MarkController, appState: AppState, achievements: [Achievement]?,
         companion: CrossPlatformExperienceSnapshot?
-    ) {
+    ) -> Bool {
         let statuses: [TravelStatus] = [.visited, .lived, .next]
         var colors: [String: String] = [:]
         var fillISO: [String: [String]] = [:]
@@ -142,11 +143,12 @@ nonisolated enum WidgetExport {
         guard let data = try? JSONEncoder().encode(snapshot),
               let defaults = UserDefaults(suiteName: groupID) else {
             Log.app.error("Widget export failed (App Group unavailable?)")
-            return
+            return false
         }
         defaults.set(data, forKey: "snapshot")
         WidgetCenter.shared.reloadAllTimelines()
         Log.app.info("Widget snapshot updated (\(visited.union(lived).union(next).count) countries, \(nextDestinations.count) Next destinations)")
+        return true
     }
 
     /// Unlocked/total + the most-recently-earned achievements, for the Achievements widget. Picks

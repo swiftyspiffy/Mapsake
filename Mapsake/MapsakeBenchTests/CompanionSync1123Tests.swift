@@ -119,14 +119,16 @@ final class CompanionSync1123Tests: XCTestCase {
 
     func testPhoneExportCallSitesCannotFallBackToIndependentTripAssembly() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        for path in ["App/RootView.swift", "Features/Profile/WidgetSettingsView.swift"] {
-            let url = root.appendingPathComponent("Mapsake/\(path)")
-            try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "Simulator source contract")
-            let source = try String(contentsOf: url, encoding: .utf8)
-            XCTAssertTrue(source.contains("CrossPlatformExperienceProjection.phoneSnapshot("))
-            XCTAssertFalse(source.contains("CrossPlatformExperienceProjection.snapshot("))
-            XCTAssertTrue(source.contains("projected.countingPhotos(photoAssets)"))
-        }
+        let url = root.appendingPathComponent("Mapsake/App/RootView.swift")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: url.path), "Simulator source contract")
+        let source = try String(contentsOf: url, encoding: .utf8)
+        XCTAssertTrue(source.contains("CrossPlatformExperienceProjection.phoneSnapshot("))
+        XCTAssertFalse(source.contains("CrossPlatformExperienceProjection.snapshot("))
+        XCTAssertTrue(source.contains("projected.countingPhotos(photoAssets)"))
+        let settings = try String(contentsOf: root.appendingPathComponent(
+            "Mapsake/Features/Profile/WidgetSettingsView.swift"), encoding: .utf8)
+        XCTAssertFalse(settings.contains("WidgetExport.update("))
+        XCTAssertFalse(settings.contains("CrossPlatformExperienceProjection."))
         let photos = try String(contentsOf: root.appendingPathComponent(
             "Mapsake/Features/Import/PhotoLibraryScopeView.swift"), encoding: .utf8)
         let refresh = try XCTUnwrap(photos.components(separatedBy: "private func refreshAccess() async {").last)

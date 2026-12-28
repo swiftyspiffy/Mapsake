@@ -50,7 +50,6 @@ struct WidgetSettingsView: View {
     @Environment(MarkController.self) private var marks
     @State private var preferences = WidgetCustomizationStore.load()
     @State private var lastLoadedPreferences = WidgetCustomizationStore.load()
-    @State private var widgetExportTask: Task<Void, Never>?
 
     var body: some View {
         List {
@@ -99,40 +98,10 @@ struct WidgetSettingsView: View {
             guard preferences != WidgetCustomizationStore.load() else { return }
             WidgetCustomizationStore.save(preferences)
             lastLoadedPreferences = preferences
-            ConfigurationSyncSignal.changed()
-            // If iOS suspends/terminates the asynchronous refresh, the next launch must rebuild
-            // the disposable export. The saved customization itself is already durable.
+            // Let the app's foreground export pipeline rebuild the snapshot, even after suspension.
             UserDefaults.standard.removeObject(forKey: "export.lastSignature")
-            refreshWidgetSnapshot()
+            ConfigurationSyncSignal.changed()
             Log.app.info("Saved widget presentation settings")
-        }
-    }
-
-    private func refreshWidgetSnapshot() {
-        widgetExportTask?.cancel()
-        widgetExportTask = Task { @MainActor in
-            // Match RootView's export pipeline: large photo projections must not run inside
-            // the navigation callback. Only Sendable, disposable values cross executors.
-            let photoRevision = PhotoMetadataStore.projectionFingerprint
-            let photoAssets = await Task.detached(priority: .utility) {
-                PhotoMetadataStore.sharedViewableSpots().map {
-                    TripPhotoAsset(id: $0.id, date: $0.meta.date)
-                }
-            }.value
-            guard !Task.isCancelled,
-                  photoRevision == PhotoMetadataStore.projectionFingerprint else { return }
-            let marksRevision = marks.revision
-            let savedTrips = SavedTripStore.shared.trips
-            let projected = CrossPlatformExperienceProjection.phoneSnapshot(
-                from: marks.marks, savedTrips: savedTrips)
-            let companion = await Task.detached(priority: .utility) {
-                projected.countingPhotos(photoAssets)
-            }.value
-            guard !Task.isCancelled, marksRevision == marks.revision,
-                  savedTrips == SavedTripStore.shared.trips,
-                  photoRevision == PhotoMetadataStore.projectionFingerprint else { return }
-            WidgetExport.update(
-                marks: marks, appState: appState, companion: companion)
         }
     }
 
