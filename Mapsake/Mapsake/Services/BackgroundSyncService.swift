@@ -96,6 +96,33 @@ nonisolated final class BackgroundFileAccessLease: @unchecked Sendable {
     }
 }
 
+/// CloudKit can overlap setup, import and export. Share one assertion until the last event ends.
+@MainActor
+final class CloudMirroringActivity {
+    static let shared = CloudMirroringActivity()
+    private var events: Set<UUID> = []
+    private var lease: BackgroundFileAccessLease?
+    private let begin: () -> BackgroundFileAccessLease
+
+    init(begin: @escaping () -> BackgroundFileAccessLease = {
+        BackgroundFileAccessLease(name: "mapsake.store.mirroring", onExpiration: {
+            Log.sync.info("CloudKit mirroring background time expired")
+        })
+    }) {
+        self.begin = begin
+    }
+
+    func update(id: UUID, completed: Bool) {
+        if completed {
+            guard events.remove(id) != nil, events.isEmpty else { return }
+            lease?.finish()
+            lease = nil
+        } else if events.insert(id).inserted, lease?.isActive != true {
+            lease = begin()
+        }
+    }
+}
+
 /// Keeps every `BGTaskScheduler.submit` call behind a successful handler registration. SwiftUI
 /// constructs `App` before `UIApplicationDelegate.didFinishLaunching`, so services configured from
 /// `App.init` can legitimately ask for background work before the delegate registers the handler.

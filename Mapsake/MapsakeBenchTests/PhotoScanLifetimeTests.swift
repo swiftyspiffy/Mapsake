@@ -69,6 +69,51 @@ final class PhotoScanLifetimeTests: XCTestCase {
         XCTAssertEqual(processed, 1_000)
     }
 
+    func testMirroringSharesBackgroundTimeUntilAllTransfersFinish() {
+        var started = 0
+        var ended = 0
+        let activity = CloudMirroringActivity {
+            started += 1
+            return BackgroundFileAccessLease(name: "test.mirror",
+                begin: { _, _ in UIBackgroundTaskIdentifier(rawValue: 1) },
+                end: { _ in ended += 1 })
+        }
+        let first = UUID(), second = UUID()
+        activity.update(id: first, completed: true)
+        XCTAssertEqual(started, 0)
+        activity.update(id: first, completed: false)
+        activity.update(id: first, completed: false)
+        activity.update(id: second, completed: false)
+        XCTAssertEqual(started, 1)
+        activity.update(id: first, completed: true)
+        XCTAssertEqual(ended, 0)
+        activity.update(id: second, completed: true)
+        activity.update(id: second, completed: true)
+        XCTAssertEqual(ended, 1)
+    }
+
+    func testNewMirroringEventCanRecoverAfterDenialOrExpiration() {
+        var started = 0
+        var ended = 0
+        var expire: (() -> Void)?
+        let activity = CloudMirroringActivity {
+            started += 1
+            return BackgroundFileAccessLease(name: "test.mirror", begin: { _, handler in
+                expire = handler
+                return started == 1 ? .invalid : UIBackgroundTaskIdentifier(rawValue: started)
+            }, end: { _ in ended += 1 })
+        }
+        let ids = [UUID(), UUID(), UUID()]
+        activity.update(id: ids[0], completed: false)
+        activity.update(id: ids[1], completed: false)
+        expire?()
+        activity.update(id: ids[2], completed: false)
+        XCTAssertEqual(started, 3)
+        XCTAssertEqual(ended, 1)
+        for id in ids { activity.update(id: id, completed: true) }
+        XCTAssertEqual(ended, 2)
+    }
+
     func testExpirationCancelsBeforeEndingAndOnlyOnce() {
         var events: [String] = []
         var expire: (() -> Void)?

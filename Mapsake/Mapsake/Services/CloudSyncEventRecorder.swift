@@ -98,9 +98,10 @@ nonisolated final class CloudSyncEventRecorder: @unchecked Sendable {
     private func capture(_ notification: Notification) {
         guard let event = notification.userInfo?[NSPersistentCloudKitContainer.eventNotificationUserInfoKey]
                 as? NSPersistentCloudKitContainer.Event else { return }
+        let id = event.identifier
         let item = RecordedEvent(
             capturedAt: .now,
-            identifier: event.identifier.uuidString,
+            identifier: id.uuidString,
             storeIdentifier: event.storeIdentifier,
             type: typeName(event.type),
             startDate: event.startDate,
@@ -110,6 +111,13 @@ nonisolated final class CloudSyncEventRecorder: @unchecked Sendable {
         )
 
         lock.lock()
+        #if os(iOS)
+        // Preserve notification order without blocking a Core Data queue on the main thread.
+        // Only live events own background time, never history replayed at launch.
+        DispatchQueue.main.async {
+            CloudMirroringActivity.shared.update(id: id, completed: item.endDate != nil)
+        }
+        #endif
         var all = loadLocked()
         if let index = all.firstIndex(where: { $0.identifier == item.identifier }) {
             all[index] = item

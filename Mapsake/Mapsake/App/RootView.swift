@@ -197,6 +197,7 @@ struct RootView: View {
     @State private var lastExportedSignature = ""
     @State private var exportTask: Task<Void, Never>?
     @State private var cloudImportRefreshTask: Task<Void, Never>?
+    @State private var cloudImportPending = false
 
     // Newly-unlocked-but-unseen achievements: badge the tab + celebrate on first open.
     @State private var newAchievements: [Achievement] = []
@@ -683,7 +684,7 @@ struct RootView: View {
             guard scenePhase == .active, !showLaunch else { return }
             Task { await CalendarNextCoordinator.shared.refresh(container: context.container, force: true) }
         }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase) { previous, phase in
             if phase == .active { MovementCoordinator.shared.foreground() }
             else if phase == .background { MovementRecorder.shared.background() }
             appLock.handleScenePhase(phase)
@@ -705,6 +706,8 @@ struct RootView: View {
             }
             #endif
             if phase == .active {
+                ConfigurationSyncCoordinator.shared.retryDeferredFlush()
+                if cloudImportPending { scheduleCloudImportRefresh() }
                 if let url = PendingDeepLink.take() { handleIncomingURL(url) }   // cold launch from a notification tap
                 // Cold-launch refreshes are started by showLaunch's completion handler. Keeping
                 // network/SwiftData maintenance out of the splash prevents it from starving the
@@ -729,8 +732,9 @@ struct RootView: View {
                 testPurgeTask?.cancel()
                 syncTask?.cancel()
                 exportTask?.cancel()
+                cloudImportRefreshTask?.cancel()
                 BackgroundSyncService.shared.schedule()
-                ConfigurationSyncCoordinator.shared.flush()
+                if previous == .active { ConfigurationSyncCoordinator.shared.flushBeforeSuspension() }
             }
         }
         .onChange(of: widgetSignature) { _, _ in
@@ -1163,14 +1167,15 @@ struct RootView: View {
     }
 
     private func scheduleCloudImportRefresh() {
-        // Settings payloads are tiny and may affect how the eventual projection is built, so apply
-        // them immediately. Model reloads and cross-process exports are coalesced below.
+        cloudImportPending = true
+        cloudImportRefreshTask?.cancel()
+        guard scenePhase == .active else { return }
         ConfigurationSyncCoordinator.shared.cloudImportDidComplete()
         MovementCoordinator.shared.cloudImport()
-        cloudImportRefreshTask?.cancel()
         cloudImportRefreshTask = Task { @MainActor in
             try? await Task.sleep(for: CloudImportRefreshPolicy.coalescingDelay)
-            guard !Task.isCancelled else { return }
+            guard !Task.isCancelled, UIApplication.shared.applicationState == .active else { return }
+            cloudImportPending = false
             marks.reload()
             reconcilePreferredProfile(createIfMissing: false)
             if let profileID = marks.profile?.id {

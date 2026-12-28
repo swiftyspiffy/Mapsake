@@ -435,6 +435,7 @@ final class ConfigurationSyncCoordinator {
     private weak var appState: AppState?
     private var context: ModelContext?
     private var captureTask: Task<Void, Never>?
+    private(set) var needsForegroundFlush = false
     private(set) var isApplyingRemote = false
     private let encoder: JSONEncoder
     private let decoder: JSONDecoder
@@ -480,7 +481,25 @@ final class ConfigurationSyncCoordinator {
     func flush() {
         guard !isApplyingRemote else { return }
         captureTask?.cancel()
-        captureLocalState(initialSeed: false)
+        needsForegroundFlush = !captureLocalState(initialSeed: false)
+    }
+
+    func flushBeforeSuspension(
+        begin: () -> BackgroundFileAccessLease = { BackgroundFileAccessLease(name: "mapsake.settings.flush") }
+    ) {
+        guard DataSyncStatus.shared.modelStoreMode == .cloud, !isApplyingRemote else { return }
+        captureTask?.cancel()
+        let lease = begin()
+        defer { lease.finish() }
+        guard lease.isActive else {
+            needsForegroundFlush = true
+            return
+        }
+        flush()
+    }
+
+    func retryDeferredFlush() {
+        if needsForegroundFlush { flush() }
     }
 
     func cloudImportDidComplete() {

@@ -68,7 +68,14 @@ final class SettingsRestore1122Tests: XCTestCase {
 
         // Deliberately returning to the default IS a local edit and must win over old cloud data.
         state.themeMode = .system
-        coordinator.flush()
+        coordinator.flushBeforeSuspension {
+            BackgroundFileAccessLease(name: "test.settings", begin: { _, _ in .invalid },
+                                      end: { _ in XCTFail("Denied assertion should not be ended") })
+        }
+        XCTAssertTrue(coordinator.needsForegroundFlush)
+        XCTAssertEqual(try context.fetchCount(FetchDescriptor<SyncedConfigurationRecord>()), count)
+        coordinator.retryDeferredFlush()
+        XCTAssertFalse(coordinator.needsForegroundFlush)
         coordinator.cloudImportDidComplete()
         XCTAssertEqual(state.themeMode, .system)
         let records = try context.fetch(FetchDescriptor<SyncedConfigurationRecord>())
