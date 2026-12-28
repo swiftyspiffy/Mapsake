@@ -12,6 +12,20 @@ import XCTest
 @testable import Mapsake
 
 final class PhotoMetaBench: XCTestCase {
+    func testUnchangedImmichSnapshotKeepsMetadataTimestamp() throws {
+        try XCTSkipUnless(Bench.allowsPersistentStores)
+        PhotoMetadataStore.reset()
+        defer { PhotoMetadataStore.reset() }
+        let meta = PhotoMeta(lat: 1, lon: 2, date: nil, screenshot: false, edited: false)
+        let id = PhotoMetadataStore.immichKey("fixture")
+        let original = PhotoMetadataStore.merge(["local": meta, id: meta])
+        let timestamp = try XCTUnwrap(PhotoMetadataStore.lastIndexedAt)
+
+        XCTAssertTrue(PhotoIndexCoordinator.replaceImmich(with: [id: meta]).isEmpty)
+        XCTAssertEqual(PhotoMetadataStore.lastIndexedAt, timestamp)
+        XCTAssertEqual(PhotoMetadataStore.load(), original)
+    }
+
 
     /// The Atlas photo data-map source of truth: decode/filter the photo cache and bin each
     /// distinct asset into a country, with the same geometry-cell memo used in production.

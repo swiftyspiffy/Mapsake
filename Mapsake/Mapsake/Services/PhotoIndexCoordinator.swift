@@ -50,9 +50,14 @@ nonisolated enum PhotoIndexCoordinator {
 
     @discardableResult
     static func replaceImmich(with current: [String: PhotoMeta]) -> Set<String> {
-        let old = PhotoMetadataStore.load().filter { PhotoMetadataStore.isImmich($0.key) }
+        let cache = PhotoMetadataStore.loadCache()
+        let old = cache.metas.filter { PhotoMetadataStore.isImmich($0.key) }
         let stale = Set(old.keys).subtracting(current.keys)
         let changed = Set(current.compactMap { key, value in old[key] == value ? nil : key })
+        // A write advances the metadata timestamp and invalidates the geographic search index.
+        if stale.isEmpty, changed.isEmpty, cache.version == PhotoMetadataStore.schemaVersion {
+            return []
+        }
         PhotoMetadataStore.replaceMetadata(prefix: PhotoMetadataStore.immichPrefix, with: current)
         ScannedAssetsStore.remove(stale)
         ConstellationIndex.remove(stale.union(changed))
