@@ -11,7 +11,9 @@ struct TVImmichView: View {
         TVPage(title: "Immich") {
             Text("Connect your photo server on this Apple TV to browse its images. Travel records and server photos are never changed.")
                 .font(.title3).foregroundStyle(.secondary)
-            TextField("HTTPS URL", text: $server).textContentType(.URL).autocorrectionDisabled()
+            Text("Use HTTPS whenever possible. HTTP sends your API key and photo data unencrypted. Use it only on a trusted local network.")
+                .font(.callout).foregroundStyle(.secondary)
+            TextField("Server URL", text: $server).textContentType(.URL).autocorrectionDisabled()
             SecureField("API key", text: $key).autocorrectionDisabled()
             HStack(spacing: 30) {
                 Button("Connect") {

@@ -25,6 +25,43 @@
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
 	</dict>
+	<!-- ImmichLocalHTTP verifies and pins the destination before sending the API key. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>10.0.0.0/8</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>127.0.0.0/8</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>172.16.0.0/12</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>192.168.0.0/16</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>::1</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+			<key>fc00::/7</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
 	<!-- Save shareable passport / map cards, and scanned passport stamps, to Photos. -->
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves your shareable passport and map cards, and the passport stamps you scan, to your photo library.</string>
@@ -137,9 +174,9 @@
 			<key>public.mime-type</key><string>application/gpx+xml</string>
 		</dict>
 	</dict></array>
-	<!-- Add friends Nearby (MultipeerConnectivity) + scan a friend's QR code. -->
+	<!-- Connect to Immich or add friends Nearby (MultipeerConnectivity). -->
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Find friends nearby who also have the app open, to add each other without sending a link.</string>
+	<string>Mapsake uses your local network to connect to your Immich server and find nearby friends.</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_vln-friend._tcp</string>

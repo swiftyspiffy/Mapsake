@@ -462,7 +462,7 @@ struct FeaturedDestinationDetailView: View {
     private var destinationHeader: some View {
         if appState.wikiInfoEnabled, let url = wikiSummary?.bannerURL {
             ZStack(alignment: .bottomLeading) {
-                AsyncImage(url: url) { image in
+                HTTPSImage(url: url) { image in
                     image.resizable().scaledToFill()
                 } placeholder: {
                     Rectangle().fill(.secondary.opacity(0.12)).overlay(ProgressView())

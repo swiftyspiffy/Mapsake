@@ -22,7 +22,7 @@
 
 **Your travel history stays yours.**
 
-Last updated: October 28, 2026 · [mapsake.app/privacy](https://mapsake.app/privacy)
+Last updated: December 28, 2026 · [mapsake.app/privacy](https://mapsake.app/privacy)
 
 **The short version:** Mapsake is a local-first, privacy-first app. Your authoritative travel record is stored on your device and, when available, in your private iCloud database. Optional sharing, feedback, enrichment, import, and Remote AI Access features are off or user initiated and are described below. The app has no advertising SDK, does not require a Mapsake account, and does not sell your data.
 
@@ -71,6 +71,8 @@ Mapsake can request optional Wikipedia, OEC, and Open-Meteo information after yo
 The optional Frankfurter connection downloads a public currency rate table only when you refresh. Your amount, selected currencies, and travel data are not sent. You can disable this connection in Settings and continue using previously downloaded rates offline. Frankfurter receives ordinary network information, such as your IP address.
 
 If you connect a self-hosted Immich server or a supported import provider, Mapsake contacts the service you selected only for the feature you requested. Access tokens and server credentials are kept in platform-protected storage where supported. Imported data is previewed and merged into the authoritative Mapsake record; the connected provider remains responsible for its own service and privacy practices.
+
+Use HTTPS for Immich whenever possible. If you explicitly use HTTP with a private LAN address, loopback address, or a `.local` name that resolves to one of those addresses, your API key, photo locations, dates, and thumbnails travel without encryption. Only use HTTP on a network you trust. Mapsake never falls back from HTTPS to HTTP or follows redirects from an HTTP Immich server.
 
 ## Google Calendar and selected Google Drive photos
 

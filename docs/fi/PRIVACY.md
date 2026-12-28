@@ -22,7 +22,7 @@
 
 **Matkailumaihin pysyy sinun omana.**
 
-Viimeisin päivitys: Lokakuu 28, 2026 · [mapsake.app/privacy](https://mapsake.app/fi/privacy)
+Viimeisin päivitys: 28. joulukuuta 2026 · [mapsake.app/privacy](https://mapsake.app/fi/privacy)
 
 **Lyhyt versio:** Mapsake toimii ensisijaisesti paikallisesti ja asettaa yksityisyyden etusijalle. Matkatietojesi ensisijainen versio tallennetaan laitteellesi ja mahdollisuuksien mukaan yksityiseen iCloud-tietokantaasi. Valinnaiset jakamis-, palaute-, lisätieto-, tuonti- ja tekoälyavustajien etäkäyttötoiminnot ovat joko pois käytöstä tai käyttäjän käynnistämiä. Ne kuvataan alla. Sovelluksessa ei ole mainos-SDK:ta, se ei edellytä Mapsake-tiliä eikä myy tietojasi.
 
@@ -71,6 +71,8 @@ Mapsake voi hakea valinnaisia tietoja Wikipediasta, OEC:stä ja Open-Meteosta, k
 Valinnainen Frankfurter-yhteys lataa julkisen valuuttakurssitaulukon vain, kun päivität tiedot. Summaasi, valittuja valuuttoja tai matkatietojasi ei lähetetä. Voit poistaa yhteyden käytöstä asetuksissa ja jatkaa aiemmin ladattujen kurssien käyttöä ilman verkkoyhteyttä. Frankfurter vastaanottaa tavanomaisia verkkotietoja, kuten IP-osoitteesi.
 
 Jos yhdistät itse ylläpitämäsi Immich-palvelimen tai tuetun tuontipalvelun, Mapsake ottaa yhteyttä valitsemaasi palveluun vain pyytämääsi toimintoa varten. Käyttöoikeustunnukset ja palvelimen tunnistetiedot säilytetään alustan suojaamassa tallennustilassa silloin, kun sitä tuetaan. Tuodut tiedot näytetään esikatselussa ja yhdistetään Mapsaken ensisijaiseen tietueeseen. Yhdistetty palveluntarjoaja vastaa edelleen omasta palvelustaan ja tietosuojakäytännöistään.
+
+Käytä Immichin kanssa HTTPS-yhteyttä aina kun mahdollista. Jos valitset HTTP-yhteyden lähiverkon yksityiseen IP-osoitteeseen, takaisinkytkentäosoitteeseen tai jompaankumpaan näistä osoittavaan `.local`-nimeen, API-avaimesi, kuvien ottopaikat ja -päivät sekä pikkukuvat siirretään salaamattomina. Käytä HTTP-yhteyttä vain luotetussa verkossa. Mapsake ei koskaan vaihda HTTPS-yhteydestä HTTP-yhteyteen eikä seuraa HTTP-yhteyttä käyttävän Immich-palvelimen uudelleenohjauksia.
 
 ## Google Kalenteri ja valitut Google Drive-fotot
 

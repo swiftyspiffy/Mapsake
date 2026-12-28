@@ -22,7 +22,7 @@
 
 **La vostra cronologia dei viaggi vi appartiene.**
 
-Ultimo aggiornamento: 28 ottobre 2026 · [mapsake.app/privacy](https://mapsake.app/it/privacy)
+Ultimo aggiornamento: 28 dicembre 2026 · [mapsake.app/privacy](https://mapsake.app/it/privacy)
 
 **La versione più breve:** Mapsake è un'app orientata alla privacy che funziona localmente. Il tuo record di viaggio autoritativo viene archiviato sul tuo dispositivo e, quando disponibile, nel tuo database iCloud privato. Le funzionalità facoltative di condivisione, feedback, arricchimento, importazione e accesso remoto all'IA sono disabilitate o avviate dall'utente e sono descritte di seguito. L'app non contiene alcun SDK pubblicitario, non richiede un account Mapsake e non vende i tuoi dati.
 
@@ -71,6 +71,8 @@ Mapsake può richiedere informazioni opzionali di Wikipedia, OEC e Open-Meteo do
 La connessione opzionale di Frankfurter scarica una tabella pubblica dei tassi di cambio solo quando si aggiorna. L'importo, le valute selezionate e i dati di viaggio non vengono inviati. È possibile disabilitare questa connessione nelle impostazioni e continuare a utilizzare i tassi di cambio scaricati in precedenza offline. Frankfurter riceve informazioni di rete ordinarie, come il tuo indirizzo IP.
 
 Se connetti un server Immich auto-ospitato o un provider di importazione supportato, Mapsake contatta il servizio che hai selezionato solo per la funzionalità che richiedi. I token di accesso e le credenziali del server vengono archiviati nello storage protetto dalla piattaforma, ove supportato. I dati importati vengono visualizzati in anteprima e uniti al record Mapsake autoritativo; il provider connesso rimane responsabile dei propri servizi e delle proprie pratiche sulla privacy.
+
+Usa HTTPS per Immich quando possibile. Se scegli esplicitamente HTTP per un indirizzo IP privato della rete locale, un indirizzo di loopback o un nome `.local` che si risolve in uno di questi indirizzi, la chiave API, i luoghi e le date degli scatti e le miniature delle foto vengono trasmessi senza crittografia. Usa HTTP solo su reti fidate. Mapsake non passa mai da HTTPS a HTTP e non segue i reindirizzamenti da un server Immich che usa HTTP.
 
 ## Google Calendar e foto selezionate da Google Drive
 

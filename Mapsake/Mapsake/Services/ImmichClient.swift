@@ -45,7 +45,7 @@ enum ImmichError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .badConfig: String(localized: "Enter a valid HTTPS server URL and API key.")
+        case .badConfig: String(localized: "Enter a server URL and API key. HTTP is only allowed for local Immich servers.")
         case .http(401), .http(403): String(localized: "The API key was rejected.")
         case .http(let code): String(localized: "Server returned HTTP \(code).")
         case .decode: String(localized: "Couldn't read the response from Immich.")
@@ -70,7 +70,8 @@ nonisolated struct ImmichClient {
         var s = urlString.trimmingCharacters(in: .whitespacesAndNewlines)
         while s.hasSuffix("/") { s.removeLast() }
         let key = apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !key.isEmpty, let url = URL(string: s), url.isHTTPS,
+        guard !key.isEmpty, let url = URL(string: s),
+              url.isHTTPS || ImmichLocalHTTP(url) != nil,
               url.query == nil, url.fragment == nil else { return nil }
         baseURL = url
         self.apiKey = key
@@ -78,16 +79,30 @@ nonisolated struct ImmichClient {
 
     private func request(_ path: String) -> URLRequest {
         var req = URLRequest(url: baseURL.appendingPathComponent(path))
-        req.setValue(apiKey, forHTTPHeaderField: "x-api-key")
         req.setValue("application/json", forHTTPHeaderField: "Accept")
         req.timeoutInterval = 60
         return req
     }
 
+    private func send(_ request: URLRequest) async throws -> (Data, URLResponse) {
+        guard let url = request.url else { throw ImmichError.badConfig }
+        var request = request
+        let session: URLSession
+        if url.isHTTPS {
+            session = .sameOriginHTTPS
+        } else {
+            guard let local = ImmichLocalHTTP(url) else { throw ImmichError.badConfig }
+            request.url = try await local.destination()
+            session = ImmichLocalHTTP.session
+        }
+        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        return try await session.data(for: request)
+    }
+
     /// Fetches all located assets. One request; can be a few MB for large libraries.
     func mapMarkers() async throws -> [ImmichMarker] {
         Log.immich.info("GET map/markers from Immich")
-        let (data, response) = try await URLSession.sameOriginHTTPS.data(for: request("api/map/markers"))
+        let (data, response) = try await send(request("api/map/markers"))
         guard let http = response as? HTTPURLResponse else {
             Log.immich.error("map/markers: no HTTP response"); throw ImmichError.http(-1)
         }
@@ -123,10 +138,9 @@ nonisolated struct ImmichClient {
         comps.queryItems = [URLQueryItem(name: "size", value: size)]   // "thumbnail" (grid) or "preview" (viewer)
         guard let url = comps.url else { return nil }
         var req = URLRequest(url: url)
-        req.setValue(apiKey, forHTTPHeaderField: "x-api-key")
         req.setValue("image/*", forHTTPHeaderField: "Accept")
         req.timeoutInterval = 30
-        guard let (data, resp) = try? await URLSession.sameOriginHTTPS.data(for: req),
+        guard let (data, resp) = try? await send(req),
               (resp as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty else {
             Log.immich.debug("thumbnail fetch failed for an asset"); return nil
         }
@@ -167,7 +181,7 @@ nonisolated struct ImmichClient {
             req.httpMethod = "POST"
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try? JSONSerialization.data(withJSONObject: ["page": page, "size": size, "withExif": true])
-            let (data, response) = try await URLSession.sameOriginHTTPS.data(for: req)
+            let (data, response) = try await send(req)
             guard let http = response as? HTTPURLResponse else {
                 Log.immich.error("search/metadata page \(page, privacy: .public): no HTTP response"); throw ImmichError.http(-1)
             }

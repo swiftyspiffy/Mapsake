@@ -35,7 +35,10 @@ struct ImmichSettingsView: View {
             } header: {
                 Text("Server")
             } footer: {
-                Text("Use HTTPS, even on your local network. Create an API key in Immich → Account Settings → API Keys. Mapsake stores the key in Keychain and uses it to read photo locations, dates, and thumbnails.")
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Use HTTPS whenever possible. HTTP sends your API key and photo data unencrypted. Use it only on a trusted local network.")
+                    Text("Create an API key in Immich → Account Settings → API Keys. Mapsake stores the key in Keychain and uses it to read photo locations, dates, and thumbnails.")
+                }
             }
             .disabled(testing)
 

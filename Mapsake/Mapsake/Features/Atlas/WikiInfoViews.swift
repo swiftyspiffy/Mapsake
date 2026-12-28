@@ -167,7 +167,7 @@ struct WikiInfoPanel: View {
                 Text("Wikipedia").font(.caption2).foregroundStyle(.tertiary)
             }
             if let url = s.thumbnailURL {
-                AsyncImage(url: url) { img in
+                HTTPSImage(url: url) { img in
                     img.resizable().scaledToFill()
                 } placeholder: {
                     Rectangle().fill(.secondary.opacity(0.12))

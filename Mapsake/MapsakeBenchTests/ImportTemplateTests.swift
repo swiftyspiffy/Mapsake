@@ -540,6 +540,17 @@ final class ImportTemplateTests: XCTestCase {
         }
     }
 
+    func test_appTransportSecurityExceptionsAreLimitedToLocalAddresses() throws {
+        let ats = try XCTUnwrap(Bundle.main.infoDictionary?["NSAppTransportSecurity"] as? [String: Any])
+        XCTAssertEqual(Set(ats.keys), ["NSExceptionDomains"])
+        let domains = try XCTUnwrap(ats["NSExceptionDomains"] as? [String: [String: Bool]])
+        XCTAssertEqual(Set(domains.keys), ["10.0.0.0/8", "127.0.0.0/8", "172.16.0.0/12",
+                                           "192.168.0.0/16", "::1", "fc00::/7"])
+        for (address, rules) in domains {
+            XCTAssertEqual(rules, ["NSExceptionAllowsInsecureHTTPLoads": true], address)
+        }
+    }
+
     func test_remoteLoaderResolvesOnlyHTTPS() throws {
         for (input, expected) in [
             (" https://files.test/travels.csv ", "https://files.test/travels.csv"),
@@ -554,6 +565,7 @@ final class ImportTemplateTests: XCTestCase {
 
     func test_remoteLoaderRejectsUnsupportedAndMalformedAddresses() {
         for value in ["http://localhost:8080/a", " HTTP://192.0.2.1/b ", "http://files.test/c",
+                      "http://192.168.1.5/trips.csv", "http://immich.local/a", "http://[fd01::2]/b",
                       "ftp://files.test/d", "file:///tmp/example.csv"] {
             XCTAssertThrowsError(try ImportRemoteFileLoader.resolvedURL(value)) {
                 XCTAssertEqual($0 as? ImportTemplateEngineError, .unsupportedURLScheme, value)
@@ -567,9 +579,59 @@ final class ImportTemplateTests: XCTestCase {
         }
     }
 
-    func test_immichRequiresAnHTTPSBaseURLAndKey() throws {
-        for value in ["", "photos.test", "http://photos.test", "hTtP://immich.local:2283",
-                      "http://127.0.0.1", "http://[::1]", "file:///tmp/photos", "https:///api",
+    func test_immichAllowsExplicitLocalHTTP() throws {
+        for host in ["localhost", "IMMICH.local", "photos.home.local.", "127.0.0.1", "127.0.0.2",
+                     "10.1.2.3", "172.16.0.1", "172.31.255.254", "192.168.1.2",
+                     "[::1]", "[fc00::1234]", "[FDff::1]"] {
+            let client = try XCTUnwrap(ImmichClient(urlString: " hTtP://\(host):2283/photos/// ", apiKey: " fixture "), host)
+            XCTAssertEqual(client.baseURL.port, 2283)
+            XCTAssertEqual(client.baseURL.path, "/photos")
+            XCTAssertEqual(client.apiKey, "fixture")
+        }
+        XCTAssertNil(ImmichClient(urlString: "http://localhost", apiKey: " "))
+    }
+
+    func test_immichRejectsPublicAndAmbiguousHTTPDestinations() {
+        for address in ["photos.test", "192.0.2.1", "172.15.255.255", "172.32.0.1", "192.169.0.1",
+                        "100.64.0.1", "169.254.1.1", "0.0.0.0", "[::]", "[2001:db8::1]", "[fe80::1]",
+                        "[::ffff:192.0.2.1]", "[::ffff:127.0.0.1]", "localhost.example", "notlocalhost",
+                        "immich.local.example", "192.168.1.2.example", "immich..local", "immich", ".local",
+                        "127.1", "2130706433", "0177.0.0.1", "0x7f000001", "10.0.0.256", "10.0.1",
+                        "%31%32%37.0.0.1", "[127.0.0.1]", "user:pass@localhost", "localhost@photos.test",
+                        "localhost:0", "localhost:", "localhost:65536", "localhost/?key=x", "localhost/#x"] {
+            XCTAssertNil(ImmichClient(urlString: "http://\(address)", apiKey: "fixture"), address)
+        }
+    }
+
+    func test_immichPinsLocalNamesToPrivateAddressesBeforeSending() async throws {
+        let url = try XCTUnwrap(URL(string: "http://photos.local:2283/api/assets/id/thumbnail?size=preview"))
+        let local = try XCTUnwrap(ImmichLocalHTTP(url))
+        let pinned = try await local.destination { name in
+            XCTAssertEqual(name, "photos.local.")
+            return ["192.0.2.5", "192.168.0.3"]
+        }
+        XCTAssertEqual(pinned.absoluteString, "http://192.168.0.3:2283/api/assets/id/thumbnail?size=preview")
+        let v6 = try await local.destination { _ in ["fd00::2"] }
+        XCTAssertEqual(v6.absoluteString, "http://[fd00::2]:2283/api/assets/id/thumbnail?size=preview")
+        for addresses in [[], ["192.0.2.5", "2001:db8::2"], ["public.test"]] {
+            do {
+                _ = try await local.destination { _ in addresses }
+                XCTFail("No local address was returned")
+            } catch let error as URLError {
+                XCTAssertEqual(error.code, .cannotFindHost)
+            }
+        }
+        let localhost = try XCTUnwrap(URL(string: "http://localhost:2283"))
+        let loopback = try XCTUnwrap(ImmichLocalHTTP(localhost))
+        let destination = try await loopback.destination { _ in
+            XCTFail("Unexpected DNS lookup")
+            return []
+        }
+        XCTAssertEqual(destination.absoluteString, "http://127.0.0.1:2283")
+    }
+
+    func test_immichRequiresAValidBaseURLAndKey() throws {
+        for value in ["", "photos.test", "file:///tmp/photos", "https:///api",
                       "https://user:pass@photos.test", "https://photos.test/?key=example",
                       "https://photos.test/#fragment", "https://photos.test:0"] {
             XCTAssertNil(ImmichClient(urlString: value, apiKey: "fixture"), value)
@@ -585,6 +647,10 @@ final class ImportTemplateTests: XCTestCase {
     func test_networkSessionsEnforceTheirRedirectPolicies() {
         XCTAssertTrue(URLSession.sameOriginHTTPS.delegate === HTTPSRedirectPolicy.sameOrigin)
         XCTAssertTrue(URLSession.httpsDownloads.delegate === HTTPSRedirectPolicy.download)
+        XCTAssertTrue(ImmichLocalHTTP.session.delegate === HTTPSRedirectPolicy.sameOrigin)
+        XCTAssertNil(ImmichLocalHTTP.session.configuration.urlCache)
+        XCTAssertNil(ImmichLocalHTTP.session.configuration.httpCookieStorage)
+        XCTAssertNil(ImmichLocalHTTP.session.configuration.urlCredentialStorage)
     }
 
     func test_skratchLinksRequireHTTPSButBareCodesStillWork() {
@@ -596,9 +662,10 @@ final class ImportTemplateTests: XCTestCase {
     func test_redirectsRejectDowngradesAndKeepCredentialsOnOrigin() throws {
         let session = URLSession(configuration: .ephemeral)
         defer { session.invalidateAndCancel() }
-        let origin = try XCTUnwrap(URL(string: "https://photos.test/api"))
-        let response = try XCTUnwrap(HTTPURLResponse(url: origin, statusCode: 307, httpVersion: nil, headerFields: nil))
-        func accepted(_ policy: HTTPSRedirectPolicy, _ destination: String) throws -> Bool {
+        func accepted(_ policy: HTTPSRedirectPolicy, _ destination: String,
+                      from source: String = "https://photos.test/api") throws -> Bool {
+            let origin = try XCTUnwrap(URL(string: source))
+            let response = try XCTUnwrap(HTTPURLResponse(url: origin, statusCode: 307, httpVersion: nil, headerFields: nil))
             var original = URLRequest(url: origin)
             if policy === HTTPSRedirectPolicy.sameOrigin {
                 original.setValue("fixture", forHTTPHeaderField: "x-api-key")
@@ -621,6 +688,10 @@ final class ImportTemplateTests: XCTestCase {
             XCTAssertFalse(try accepted(policy, "https://user@photos.test/next"))
             XCTAssertTrue(try accepted(policy, "https://PHOTOS.test:443/next"))
         }
+        for target in ["http://10.0.0.1/next", "http://10.0.0.2/next", "http://photos.test/next", "https://10.0.0.1/next"] {
+            XCTAssertFalse(try accepted(.sameOrigin, target, from: "http://10.0.0.1/api"))
+        }
+        XCTAssertFalse(try accepted(.sameOrigin, "http://10.0.0.1/next", from: "https://10.0.0.1/api"))
         XCTAssertFalse(try accepted(.sameOrigin, "https://photos.test:8443/next"))
         XCTAssertFalse(try accepted(.sameOrigin, "https://files.test/next"))
         XCTAssertTrue(try accepted(.download, "https://files.test/next"))

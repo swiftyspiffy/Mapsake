@@ -32,7 +32,7 @@ struct JournalView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 7) {
                             if let hero = post.heroImageURL, hero.isHTTPS {
-                                AsyncImage(url: hero) { image in
+                                HTTPSImage(url: hero) { image in
                                     image.resizable().scaledToFill()
                                 } placeholder: {
                                     Rectangle().fill(Color.secondary.opacity(0.12))
@@ -86,7 +86,7 @@ private struct JournalPostView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if let hero = (post?.heroImageURL ?? summary.heroImageURL), hero.isHTTPS {
-                    AsyncImage(url: hero) { image in
+                    HTTPSImage(url: hero) { image in
                         image.resizable().scaledToFill()
                     } placeholder: {
                         Rectangle().fill(Color.secondary.opacity(0.12)).overlay { ProgressView() }
@@ -325,7 +325,7 @@ private struct JournalArticleBody: View {
             }
         case let .image(alt, url):
             VStack(alignment: .leading, spacing: 7) {
-                AsyncImage(url: url) { image in
+                HTTPSImage(url: url) { image in
                     image.resizable().scaledToFit()
                 } placeholder: {
                     RoundedRectangle(cornerRadius: 16).fill(Color.secondary.opacity(0.12))

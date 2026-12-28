@@ -22,7 +22,7 @@
 
 **Votre historique de voyage vous appartient.**
 
-Dernière mise à jour : 28 octobre 2026 · [mapsake.app/privacy](https://mapsake.app/fr/privacy)
+Dernière mise à jour : 28 décembre 2026 · [mapsake.app/privacy](https://mapsake.app/fr/privacy)
 
 **La version la plus courte :** Mapsake est une application axée sur la confidentialité qui fonctionne localement. Votre enregistrement de voyage autorisé est stocké sur votre appareil et, le cas échéant, dans votre base de données iCloud privée. Les fonctionnalités facultatives de partage, de commentaires, d'enrichissement, d'importation et d'accès à l'IA à distance sont désactivées ou initiées par l'utilisateur et sont décrites ci-dessous. L'application ne contient pas de SDK publicitaire, ne nécessite pas de compte Mapsake et ne vend pas vos données.
 
@@ -71,6 +71,8 @@ Mapsake peut demander des informations optionnelles de Wikipédia, OEC et Open-M
 La connexion optionnelle de Frankfurter télécharge une table publique des taux de change uniquement lorsque vous actualisez. Votre montant, les devises sélectionnées et vos données de voyage ne sont pas envoyés. Vous pouvez désactiver cette connexion dans les paramètres et continuer à utiliser les taux de change téléchargés précédemment en mode hors ligne. Frankfurter reçoit des informations réseau ordinaires, telles que votre adresse IP.
 
 Si vous connectez un serveur Immich auto-hébergé ou un fournisseur d'importation pris en charge, Mapsake contacte uniquement le service que vous avez sélectionné pour la fonctionnalité que vous demandez. Les jetons d'accès et les informations d'identification du serveur sont stockés dans un stockage protégé par la plateforme, le cas échéant. Les données importées sont prévisualisées et fusionnées dans l'enregistrement Mapsake autorisé; le fournisseur connecté reste responsable de ses propres services et pratiques de confidentialité.
+
+Utilisez HTTPS pour Immich si possible. Si vous choisissez HTTP pour une adresse IP privée du réseau local, une adresse de bouclage ou un nom `.local` qui correspond à l’une de ces adresses, votre clé API ainsi que les lieux, les dates et les vignettes de vos photos sont transmis en clair. Utilisez HTTP uniquement sur un réseau de confiance. Mapsake ne passe jamais de HTTPS à HTTP et ne suit aucune redirection provenant d’un serveur Immich en HTTP.
 
 ## Google Agenda et photos sélectionnées dans Google Drive
 

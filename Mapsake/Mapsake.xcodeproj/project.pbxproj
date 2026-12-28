@@ -229,6 +229,7 @@
 				Services/PhotoMeta.swift,
 				Services/HTTPSRedirectPolicy.swift,
 				Services/ImmichClient.swift,
+				Services/ImmichLocalHTTP.swift,
 				Services/Keychain.swift,
 				Services/PhotoSearchEngine.swift,
 				Services/PhotoExplorerIntelligence.swift,
@@ -1634,6 +1635,7 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "TV-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1669,6 +1671,7 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "TV-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1704,6 +1707,7 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "TV-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Mapsake;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

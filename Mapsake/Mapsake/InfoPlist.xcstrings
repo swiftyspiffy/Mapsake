@@ -913,6 +913,89 @@
           }
         }
       }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake uses your local network to connect to your Immich server and find nearby friends."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake nutzt dein lokales Netzwerk, um eine Verbindung zu deinem Immich-Server herzustellen und Freunde in der Nähe zu finden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake usa tu red local para conectarse a tu servidor de Immich y encontrar amigos cercanos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake utilise ton réseau local pour se connecter à ton serveur Immich et trouver tes amis à proximité."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake usa la rete locale per connettersi al tuo server Immich e trovare gli amici nelle vicinanze."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake はローカルネットワークを使用して、Immich サーバーに接続したり、近くの友達を見つけたりします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake는 로컬 네트워크를 사용하여 Immich 서버에 연결하고 주변 친구를 찾습니다."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mapsake usa sua rede local para se conectar ao seu servidor Immich e encontrar amigos por perto."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake использует локальную сеть для подключения к вашему серверу Immich и поиска друзей поблизости."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake використовує локальну мережу для підключення до вашого сервера Immich і пошуку друзів поблизу."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake 使用本地网络连接你的 Immich 服务器并查找附近的朋友。"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake käyttää lähiverkkoasi muodostaakseen yhteyden Immich-palvelimeesi ja löytääkseen lähellä olevia ystäviä."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapsake използва локалната ви мрежа за връзка с вашия сървър на Immich и за намиране на приятели наблизо."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
