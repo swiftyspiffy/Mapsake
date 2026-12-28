@@ -488,7 +488,7 @@ def build_clock_catalog(db):
     db.execute(f"""
         INSERT INTO clock_first(city_id)
         SELECT c.id {eligible}
-        ORDER BY c.population DESC, c.name COLLATE NOCASE, c.id LIMIT 250
+        ORDER BY c.population DESC, c.name COLLATE NOCASE, CAST(c.id AS TEXT) LIMIT 250
     """)
     db.execute("DROP TABLE IF EXISTS clock_counts")
     db.execute(f"""
@@ -524,7 +524,8 @@ def build():
                              voltages_json TEXT, frequencies_json TEXT, plugs_json TEXT);
         CREATE TABLE region(id TEXT PRIMARY KEY, country_iso2 TEXT, admin1_code TEXT,
                             name TEXT, lat REAL, lon REAL);
-        CREATE TABLE city(id TEXT PRIMARY KEY, name TEXT, country_iso2 TEXT,
+        -- Use the numeric GeoNames ID as the rowid so name lookups need no separate ID index.
+        CREATE TABLE city(id INTEGER PRIMARY KEY, name TEXT, country_iso2 TEXT,
                           region_code TEXT, lat REAL, lon REAL, population INTEGER,
                           rarity INTEGER);
         -- Keep clock-only data out of the hot city rows used by launch, search, and imports.
@@ -536,7 +537,8 @@ def build():
                              country_iso2 TEXT, lat REAL, lon REAL,
                              proximity INTEGER NOT NULL DEFAULT 1);
         CREATE INDEX idx_region_country ON region(country_iso2);
-        CREATE INDEX idx_city_country ON city(country_iso2);
+        -- The leading country column also serves country-only queries.
+        CREATE INDEX idx_city_country_name ON city(country_iso2, name COLLATE NOCASE, population DESC);
         CREATE INDEX idx_city_region ON city(region_code);
         CREATE INDEX idx_city_latlon ON city(lat, lon);
         CREATE INDEX idx_airport_country ON airport(country_iso2);

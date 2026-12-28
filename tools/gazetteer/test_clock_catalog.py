@@ -9,7 +9,7 @@ class ClockCatalogTests(unittest.TestCase):
         self.db = sqlite3.connect(":memory:")
         self.addCleanup(self.db.close)
         self.db.executescript("""
-            CREATE TABLE city(id TEXT PRIMARY KEY, name TEXT, country_iso2 TEXT,
+            CREATE TABLE city(id INTEGER PRIMARY KEY, name TEXT, country_iso2 TEXT,
                               population INTEGER, lat REAL, lon REAL);
             CREATE TABLE city_timezone(id INTEGER PRIMARY KEY, time_zone TEXT);
             INSERT INTO city VALUES
@@ -26,6 +26,13 @@ class ClockCatalogTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT city_id FROM clock_first ORDER BY rank").fetchall(),
                          [('4',), ('2',), ('3',), ('1',)])
         self.assertEqual(dict(self.db.execute("SELECT * FROM clock_counts")), {"GB": 1, "DE": 2, "FR": 1})
+
+    def test_clock_ties_keep_the_original_text_id_order(self):
+        self.db.execute("INSERT INTO city VALUES (12, 'Berlin', 'DE', 50, 1, 1)")
+        self.db.execute("INSERT INTO city_timezone VALUES (12, 'UTC')")
+        gazetteer.build_clock_catalog(self.db)
+        ids = self.db.execute("SELECT city_id FROM clock_first ORDER BY rank")
+        self.assertEqual([row[0] for row in ids], ["4", "12", "2", "3", "1"])
 
     def test_first_page_does_not_truncate_counts(self):
         gazetteer.build_clock_catalog(self.db)

@@ -593,7 +593,7 @@ nonisolated final class GazetteerService: @unchecked Sendable {
                 LEFT JOIN region r ON r.id = c.region_code
                 LEFT JOIN country k ON k.iso2 = c.country_iso2
                 WHERE c.country_iso2 = ? AND lower(c.name) = lower(?)
-                ORDER BY c.population DESC, c.id LIMIT 1
+                ORDER BY c.population DESC, CAST(c.id AS TEXT) LIMIT 1
             """, [code, capital]) { Self.clockCity(from: $0) }.first
             if let exact { return exact }
             let escaped = capital.replacingOccurrences(of: "%", with: "\\%")
@@ -606,7 +606,7 @@ nonisolated final class GazetteerService: @unchecked Sendable {
                 LEFT JOIN region r ON r.id = c.region_code
                 LEFT JOIN country k ON k.iso2 = c.country_iso2
                 WHERE c.country_iso2 = ? AND c.name LIKE ? ESCAPE '\\' COLLATE NOCASE
-                ORDER BY c.population DESC, c.id LIMIT 1
+                ORDER BY c.population DESC, CAST(c.id AS TEXT) LIMIT 1
             """, [code, "\(escaped)%"]) { Self.clockCity(from: $0) }.first
         }
     }
@@ -913,7 +913,7 @@ nonisolated final class GazetteerService: @unchecked Sendable {
             LEFT JOIN region r ON r.id = c.region_code
             LEFT JOIN country k ON k.iso2 = c.country_iso2
             WHERE c.lat IS NOT NULL AND c.lon IS NOT NULL AND t.time_zone != ''
-            ORDER BY c.population DESC, c.name COLLATE NOCASE, c.id
+            ORDER BY c.population DESC, c.name COLLATE NOCASE, CAST(c.id AS TEXT)
             LIMIT ? OFFSET ?
         """, [String(limit), String(offset)]) { Self.clockCity(from: $0) }
     }
@@ -934,7 +934,7 @@ nonisolated final class GazetteerService: @unchecked Sendable {
             LEFT JOIN country k ON k.iso2 = c.country_iso2
             WHERE c.country_iso2 = ? AND c.lat IS NOT NULL AND c.lon IS NOT NULL
                   AND t.time_zone != ''
-            ORDER BY c.population DESC, c.name COLLATE NOCASE, c.id
+            ORDER BY c.population DESC, c.name COLLATE NOCASE, CAST(c.id AS TEXT)
             LIMIT \(bounded) OFFSET \(offset)
         """, [code]) { Self.clockCity(from: $0) }
     }
@@ -1031,7 +1031,7 @@ nonisolated final class GazetteerService: @unchecked Sendable {
             LEFT JOIN country k ON k.iso2 = c.country_iso2
             WHERE \(conditions) AND c.lat IS NOT NULL AND c.lon IS NOT NULL
                   AND t.time_zone != ''
-            ORDER BY c.population DESC, c.name COLLATE NOCASE, c.id
+            ORDER BY c.population DESC, c.name COLLATE NOCASE, CAST(c.id AS TEXT)
             LIMIT \(bounded)
         """, parameters) { Self.clockCity(from: $0) }
     }
@@ -1533,8 +1533,9 @@ nonisolated final class GazetteerService: @unchecked Sendable {
     }
 
     /// Keep a deliberately selected city even if another city shares its coordinates.
+    /// Reject noncanonical spellings that SQLite would coerce to the same integer key.
     func city(id: String) -> GazetteerPlace? {
-        guard let db, let rowID = db.query("SELECT rowid FROM city WHERE id = ? LIMIT 1", [id], { $0.int(0) }).first else { return nil }
+        guard let db, let rowID = Int(id), String(rowID) == id else { return nil }
         return cityPlace(rowID: rowID, db: db)
     }
 
