@@ -477,6 +477,26 @@ def add_missing_airports(csv_path=None, tiers=("small_airport",)):
     return added
 
 
+def build_clock_catalog(db):
+    """Keep the world map and first page independent of the full catalog size."""
+    eligible = """
+        FROM city c JOIN city_timezone t ON t.id = c.id
+        WHERE c.lat IS NOT NULL AND c.lon IS NOT NULL AND t.time_zone != ''
+    """
+    db.execute("DROP TABLE IF EXISTS clock_first")
+    db.execute("CREATE TABLE clock_first(rank INTEGER PRIMARY KEY, city_id TEXT NOT NULL)")
+    db.execute(f"""
+        INSERT INTO clock_first(city_id)
+        SELECT c.id {eligible}
+        ORDER BY c.population DESC, c.name COLLATE NOCASE, c.id LIMIT 250
+    """)
+    db.execute("DROP TABLE IF EXISTS clock_counts")
+    db.execute(f"""
+        CREATE TABLE clock_counts AS
+        SELECT c.country_iso2, COUNT(*) AS total {eligible} GROUP BY c.country_iso2
+    """)
+
+
 def build():
     os.makedirs(RES, exist_ok=True)
     for name in SOURCES:
@@ -756,6 +776,7 @@ def build():
 
     db.execute("INSERT INTO search(search) VALUES('optimize')")
     build_prefix_results(db)
+    build_clock_catalog(db)
     db.commit()
     db.isolation_level = None  # autocommit, so VACUUM is not inside a transaction
     db.execute("VACUUM")

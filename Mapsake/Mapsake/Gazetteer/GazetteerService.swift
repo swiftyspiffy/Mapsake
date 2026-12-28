@@ -880,17 +880,7 @@ nonisolated final class GazetteerService: @unchecked Sendable {
     func significantClockCities(limit: Int = 1_000) -> [GazetteerClockCity] {
         guard let db, limit > 0 else { return [] }
         let bounded = min(limit, 2_000)
-        return db.query("""
-            SELECT c.id, c.name, c.country_iso2, c.region_code, c.lat, c.lon,
-                   r.name, k.name, t.time_zone, c.population
-            FROM city c
-            JOIN city_timezone t ON t.id = c.id
-            LEFT JOIN region r ON r.id = c.region_code
-            LEFT JOIN country k ON k.iso2 = c.country_iso2
-            WHERE c.lat IS NOT NULL AND c.lon IS NOT NULL AND t.time_zone != ''
-            ORDER BY c.population DESC, c.name COLLATE NOCASE, c.id
-            LIMIT \(bounded)
-        """) { Self.clockCity(from: $0) }
+        return worldClockPage(db, limit: bounded, offset: 0)
     }
 
     /// One deterministic page across the complete clock-capable city catalog. The Atlas browser
@@ -898,6 +888,23 @@ nonisolated final class GazetteerService: @unchecked Sendable {
     func clockCities(limit: Int = 250, offset: Int = 0) -> [GazetteerClockCity] {
         guard let db, limit > 0, offset >= 0 else { return [] }
         let bounded = min(limit, 500)
+        return worldClockPage(db, limit: bounded, offset: offset)
+    }
+
+    private func worldClockPage(_ db: SQLiteDatabase, limit: Int, offset: Int) -> [GazetteerClockCity] {
+        if offset == 0, limit <= 250 {
+            // Drive the joins from the ranked IDs, including for the smaller map and picker limits.
+            let first = db.query("""
+                SELECT c.id, c.name, c.country_iso2, c.region_code, c.lat, c.lon,
+                       r.name, k.name, t.time_zone, c.population
+                FROM clock_first f CROSS JOIN city c ON c.id = f.city_id
+                JOIN city_timezone t ON t.id = c.id
+                LEFT JOIN region r ON r.id = c.region_code
+                LEFT JOIN country k ON k.iso2 = c.country_iso2
+                ORDER BY f.rank LIMIT ?
+            """, [String(limit)]) { Self.clockCity(from: $0) }
+            if first.count == limit { return first }
+        }
         return db.query("""
             SELECT c.id, c.name, c.country_iso2, c.region_code, c.lat, c.lon,
                    r.name, k.name, t.time_zone, c.population
@@ -907,8 +914,8 @@ nonisolated final class GazetteerService: @unchecked Sendable {
             LEFT JOIN country k ON k.iso2 = c.country_iso2
             WHERE c.lat IS NOT NULL AND c.lon IS NOT NULL AND t.time_zone != ''
             ORDER BY c.population DESC, c.name COLLATE NOCASE, c.id
-            LIMIT \(bounded) OFFSET \(offset)
-        """) { Self.clockCity(from: $0) }
+            LIMIT ? OFFSET ?
+        """, [String(limit), String(offset)]) { Self.clockCity(from: $0) }
     }
 
     /// One deterministic page of clock-capable cities in a country. A 500-row page keeps List
@@ -977,12 +984,18 @@ nonisolated final class GazetteerService: @unchecked Sendable {
     func clockCityCount(inCountry iso2: String? = nil) -> Int {
         guard let db else { return 0 }
         if let iso2 {
+            let code = normalizedISO2(iso2)
+            if let count = db.query("SELECT COALESCE(SUM(total), 0) FROM clock_counts WHERE country_iso2 = ?",
+                                    [code], { $0.int(0) }).first { return count }
             return db.query("""
                 SELECT COUNT(*) FROM city c
                 JOIN city_timezone t ON t.id = c.id
                 WHERE c.country_iso2 = ? AND c.lat IS NOT NULL AND c.lon IS NOT NULL
                       AND t.time_zone != ''
-            """, [normalizedISO2(iso2)]) { $0.int(0) }.first ?? 0
+            """, [code]) { $0.int(0) }.first ?? 0
+        }
+        if let count = db.query("SELECT SUM(total) FROM clock_counts", [], { $0.int(0) }).first {
+            return count
         }
         return db.query("""
             SELECT COUNT(*) FROM city c
