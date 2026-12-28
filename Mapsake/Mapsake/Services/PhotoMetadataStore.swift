@@ -615,16 +615,18 @@ nonisolated enum PhotoMetadataStore {
     /// the user-started camera backfill allows PhotoKit to retrieve an iCloud original.
     nonisolated static func deviceModel(for asset: PHAsset,
                                         networkAccessAllowed: Bool) async -> String? {
-        await withCheckedContinuation { (cont: CheckedContinuation<String?, Never>) in
-            let opts = PHContentEditingInputRequestOptions()
-            opts.isNetworkAccessAllowed = networkAccessAllowed
-            asset.requestContentEditingInput(with: opts) { input, _ in
-                guard let url = input?.fullSizeImageURL else {
-                    cont.resume(returning: nil)
-                    return
-                }
-                cont.resume(returning: PhotoDeviceMetadataResolver.model(from: url))
+        guard !Task.isCancelled, asset.mediaType == .image else { return nil }
+        // Camera metadata belongs to the original. Asking for editing input also makes
+        // Photos deserialize the asset's adjustments, even though we never edit it.
+        let options = PHImageRequestOptions()
+        options.version = .original
+        options.isNetworkAccessAllowed = networkAccessAllowed
+        let data: Data? = await withCheckedContinuation { continuation in
+            PHImageManager.default().requestImageDataAndOrientation(for: asset, options: options) { data, _, _, _ in
+                continuation.resume(returning: data)
             }
         }
+        guard !Task.isCancelled, let data else { return nil }
+        return PhotoDeviceMetadataResolver.model(from: data)
     }
 }

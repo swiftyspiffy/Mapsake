@@ -6,10 +6,25 @@
 //  limited-library access must have deterministic, testable behavior.
 //
 
+import ImageIO
+import UniformTypeIdentifiers
 import XCTest
 @testable import Mapsake
 
 final class PhotoMetadataRegressionTests: XCTestCase {
+    func testOriginalPhotoDataProvidesCameraModelWithoutEditingInput() throws {
+        let bytes = NSMutableData()
+        let output = try XCTUnwrap(CGImageDestinationCreateWithData(bytes, UTType.jpeg.identifier as CFString, 1, nil))
+        let context = try XCTUnwrap(CGContext(data: nil, width: 2, height: 2, bitsPerComponent: 8,
+            bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        let image = try XCTUnwrap(context.makeImage())
+        let properties = [kCGImagePropertyTIFFDictionary: [kCGImagePropertyTIFFModel: "Test Camera"]]
+        CGImageDestinationAddImage(output, image, properties as CFDictionary)
+        XCTAssertTrue(CGImageDestinationFinalize(output))
+        XCTAssertEqual(PhotoDeviceMetadataResolver.model(from: bytes as Data), "Test Camera")
+        XCTAssertNil(PhotoDeviceMetadataResolver.model(from: Data([0, 1, 2])))
+    }
+
     func testCameraModelUsesTIFFMetadataWhenPresent() {
         XCTAssertEqual(
             PhotoDeviceMetadataResolver.normalizedModel(

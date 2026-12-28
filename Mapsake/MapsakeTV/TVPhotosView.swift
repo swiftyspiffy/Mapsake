@@ -279,9 +279,8 @@ final class TVPhotoLibrary: NSObject, PHPhotoLibraryChangeObserver {
         let options = PHImageRequestOptions()
         options.isNetworkAccessAllowed = false; options.isSynchronous = true; options.version = .original
         PHImageManager.default().requestImageDataAndOrientation(for: asset, options: options) { data, _, _, _ in
-            guard let data, let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
-                  let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] else { return }
-            let model = PhotoDeviceMetadataResolver.model(fromImageProperties: properties)
+            guard let data else { return }
+            let model = PhotoDeviceMetadataResolver.model(from: data)
             value.withLock { $0 = model }
         }
         return value.withLock { $0 }

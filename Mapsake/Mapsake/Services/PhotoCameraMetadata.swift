@@ -38,10 +38,10 @@ nonisolated enum PhotoDeviceMetadataResolver {
         return cleaned(lens)
     }
 
-    static func model(from url: URL) -> String? {
+    static func model(from data: Data) -> String? {
         autoreleasepool {
-            guard let source = CGImageSourceCreateWithURL(
-                url as CFURL,
+            guard let source = CGImageSourceCreateWithData(
+                data as CFData,
                 [kCGImageSourceShouldCache: false] as CFDictionary
             ), let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
             else { return nil }
