@@ -23,3 +23,10 @@ class LookupIndexTests(unittest.TestCase):
         """, ("US", "springfield")).fetchall()
         self.assertTrue(any("idx_city_country_name" in row[3] for row in plan), plan)
         self.assertFalse(any("TEMP B-TREE" in row[3] for row in plan), plan)
+
+    def test_foreflight_lookup_uses_icao_index(self):
+        plan = self.db.execute("""
+            EXPLAIN QUERY PLAN SELECT iata, name, city, country_iso2, lat, lon
+            FROM airport WHERE icao = ? LIMIT 1
+        """, ("PANC",)).fetchall()
+        self.assertTrue(any("idx_airport_icao" in row[3] for row in plan), plan)

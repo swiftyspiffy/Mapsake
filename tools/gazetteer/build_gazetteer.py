@@ -556,6 +556,7 @@ def build():
         CREATE INDEX idx_city_region ON city(region_code);
         CREATE INDEX idx_city_latlon ON city(lat, lon);
         CREATE INDEX idx_airport_country ON airport(country_iso2);
+        CREATE INDEX idx_airport_icao ON airport(icao);
         CREATE VIRTUAL TABLE search USING fts5(
             name, terms,
             id UNINDEXED, kind UNINDEXED, subtitle UNINDEXED, norm UNINDEXED,
