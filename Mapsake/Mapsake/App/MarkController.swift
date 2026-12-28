@@ -644,12 +644,17 @@ final class MarkController {
     func dateConflictCount(
         for places: [GazetteerPlace], status: TravelStatus, range: MarkDateRange
     ) -> Int {
+        // Avoid building the full lookup for a single selection. Both paths use the
+        // newest matching mark, including legacy places with a canonical alias.
+        let scanSingle = places.count == 1 && firstMarkByKey == nil
         var seen = Set<String>()
         return places.reduce(into: 0) { count, place in
             let key = Self.key(place, status)
-            guard seen.insert(key).inserted,
-                  let existing = marks.first(where: { Self.membershipKeys($0).contains(key) }),
-                  existing.startDate != nil || existing.endDate != nil else { return }
+            guard seen.insert(key).inserted else { return }
+            let match = scanSingle
+                ? marks.first(where: { Self.membershipKeys($0).contains(key) })
+                : mark(for: place, status: status)
+            guard let existing = match, existing.startDate != nil || existing.endDate != nil else { return }
             let existingStart = existing.startDate
             let existingEnd = existing.endDate ?? existing.startDate
             if existingStart != range.start || existingEnd != range.end { count += 1 }

@@ -492,7 +492,9 @@ final class DataEvolutionBench: XCTestCase {
             end: Date(timeIntervalSince1970: 2_000)
         )
 
-        XCTAssertEqual(marks.dateConflictCount(for: [paris, vienna], status: .visited, range: range), 1)
+        XCTAssertEqual(marks.dateConflictCount(for: [paris], status: .visited, range: range), 1)
+        XCTAssertEqual(marks.dateConflictCount(for: [paris, vienna, paris], status: .visited, range: range), 1)
+        XCTAssertEqual(marks.dateConflictCount(for: [paris, vienna], status: .next, range: range), 0)
         let before = try UserDataSnapshot.capture(context)
         try marks.ensureMarkedAtomically(
             all: [paris, vienna], .visited, dateRange: range,
