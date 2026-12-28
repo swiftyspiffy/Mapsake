@@ -299,6 +299,22 @@ final class ImportTemplateTests: XCTestCase {
         }
     }
 
+    func test_duplicateCSVHeadersPreserveLiteralSuffixes() throws {
+        let url = try temporaryFile(name: "columns.csv", text: "City,City3, City ,City (2),City\nA,X,B,C,D\n")
+        defer { remove(url) }
+        let template = ImportTemplate(name: "Headers", fileType: .csv, mappings: [
+            ImportTemplateMapping(target: .name, sourceField: "City (3)"),
+            ImportTemplateMapping(target: .subtitle, sourceField: "City (2)"),
+            ImportTemplateMapping(target: .note, sourceField: "City (4)")
+        ])
+        let result = try ImportTemplateEngine.dryRun(url: url, template: template)
+        XCTAssertEqual(result.sourceFields, ["City", "City3", "City (3)", "City (2)", "City (4)"])
+        let mark = try XCTUnwrap(result.marks.first)
+        XCTAssertEqual(mark.name, "B")
+        XCTAssertEqual(mark.subtitle, "C")
+        XCTAssertEqual(mark.note, "D")
+    }
+
     func test_schemaDiffBlocksMismatchedCSVWithoutProducingMarks() throws {
         let url = try temporaryFile(name: "wrong.csv", text: "City,Country\nKyoto,JP\n")
         defer { remove(url) }

@@ -94,7 +94,7 @@ enum ImportTemplateEngine {
                 if template.fileType == .json {
                     actual = snapshot.fields.contains(requested) ? requested : nil
                 } else {
-                    actual = normalizedFields[normalize(requested)]
+                    actual = snapshot.fields.contains(requested) ? requested : normalizedFields[normalize(requested)]
                 }
                 if let actual {
                     mappingFields[mapping.target] = actual
@@ -327,13 +327,21 @@ enum ImportTemplateEngine {
             throw ImportTemplateEngineError.noTable
         }
         let rawHeaders = grid[headerRow - 1]
-        var seen: [String: Int] = [:]
-        let headers = rawHeaders.enumerated().map { index, raw -> String in
-            let base = raw.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+        let bases = rawHeaders.enumerated().map { index, raw in
+            raw.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
                 ?? String(localized: "Column \(index + 1)")
-            let count = seen[base, default: 0]
-            seen[base] = count + 1
-            return count == 0 ? base : "\(base) (\(count + 1))"
+        }
+        // Reserve literal column names before assigning suffixes to duplicate columns.
+        var reserved = Set(bases)
+        var nextSuffix: [String: Int] = [:]
+        let headers = bases.map { base -> String in
+            guard var suffix = nextSuffix[base] else {
+                nextSuffix[base] = 2
+                return base
+            }
+            while !reserved.insert("\(base) (\(suffix))").inserted { suffix += 1 }
+            nextSuffix[base] = suffix + 1
+            return "\(base) (\(suffix))"
         }
         guard !headers.isEmpty else { throw ImportTemplateEngineError.noTable }
         let rows = grid.dropFirst(headerRow).filter { row in
