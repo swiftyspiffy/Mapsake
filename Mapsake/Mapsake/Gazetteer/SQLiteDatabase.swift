@@ -16,7 +16,7 @@ import Foundation
 import SQLite3
 
 // SQLite wants to know whether to copy bound text. SQLITE_TRANSIENT = copy.
-private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+nonisolated private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
 nonisolated final class SQLiteDatabase: @unchecked Sendable {
     private let handle: OpaquePointer
@@ -25,13 +25,21 @@ nonisolated final class SQLiteDatabase: @unchecked Sendable {
     /// every query in the app is a static SQL string (only IN-list placeholders vary).
     private var statements: [String: OpaquePointer] = [:]
 
-    /// Opens a database file. Read-only by default (bundled gazetteer); pass
-    /// `readonly: false` for a temp copy we own (e.g. a WAL-mode import DB, which
-    /// can't be queried read-only without its -wal/-shm sidecars).
-    init?(path: String, readonly: Bool = true) {
+    /// Only for a fixed file shipped in the signed app bundle. Never use for mutable stores.
+    convenience init?(bundledGazetteer url: URL) {
+        guard url.isFileURL else { return nil }
+        let uri = URL(fileURLWithPath: url.path).absoluteString + "?immutable=1"
+        self.init(filename: uri, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_URI)
+    }
+
+    /// Normal locking for other files, including writable WAL-mode import copies.
+    convenience init?(path: String, readonly: Bool = true) {
+        self.init(filename: path, flags: readonly ? SQLITE_OPEN_READONLY : SQLITE_OPEN_READWRITE)
+    }
+
+    private init?(filename: String, flags: Int32) {
         var h: OpaquePointer?
-        let flags = readonly ? SQLITE_OPEN_READONLY : SQLITE_OPEN_READWRITE
-        guard sqlite3_open_v2(path, &h, flags, nil) == SQLITE_OK, let h else {
+        guard sqlite3_open_v2(filename, &h, flags, nil) == SQLITE_OK, let h else {
             if let h { sqlite3_close(h) }
             return nil
         }

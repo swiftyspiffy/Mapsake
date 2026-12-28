@@ -3,6 +3,23 @@ import SQLite3
 @testable import Mapsake
 
 final class GazetteerStorage1126Tests: XCTestCase {
+    func testBundledQueriesDoNotHoldAReadLock() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "gazetteer", withExtension: "sqlite"))
+        let database = try XCTUnwrap(SQLiteDatabase(bundledGazetteer: url))
+        let query = "SELECT time_zone FROM city_timezone LIMIT 2"
+        for _ in 0..<2 {
+            let zones = database.query(query) { row in
+                let handle = sqlite3_db_handle(row.stmt)
+                var state: Int32 = -1
+                XCTAssertEqual(sqlite3_db_readonly(handle, "main"), 1)
+                XCTAssertEqual(sqlite3_file_control(handle, "main", SQLITE_FCNTL_LOCKSTATE, &state), SQLITE_OK)
+                XCTAssertEqual(state, SQLITE_LOCK_NONE)
+                return row.text(0)
+            }
+            XCTAssertEqual(zones.compactMap { $0 }.count, 2)
+        }
+    }
+
     func testBundledReferenceSizeDoesNotGrowByRestoringUnusedFTSBookkeeping() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "gazetteer", withExtension: "sqlite"))
         let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize

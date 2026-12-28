@@ -409,7 +409,7 @@ nonisolated final class GazetteerService: @unchecked Sendable {
 
     private init() {
         if let url = Bundle.main.url(forResource: "gazetteer", withExtension: "sqlite") {
-            db = SQLiteDatabase(path: url.path)
+            db = SQLiteDatabase(bundledGazetteer: url)
         } else {
             db = nil
         }
