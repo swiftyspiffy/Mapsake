@@ -114,17 +114,22 @@ struct MapsakeApp: App {
     /// marks sync across their iPhone / iPad / Mac, and fall back to a local-only store
     /// if CloudKit is unavailable (no entitlement, signed out of iCloud, the Simulator),
     /// so the app always launches.
-    let container: ModelContainer
+    @State private var container: ModelContainer?
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        _container = State(initialValue: Self.bootstrap())
+    }
+
+    private static func bootstrap() -> ModelContainer? {
         #if RELEASE_LAUNCH_TEST && targetEnvironment(simulator)
-        if MovementPreviewFixture.requested { container = MovementPreviewFixture.make(Self.schema); return }
+        if MovementPreviewFixture.requested { return MovementPreviewFixture.make(Self.schema) }
         #endif
         #if DEBUG && targetEnvironment(macCatalyst)
         if MovementSchemaInitializer.requested {
-            container = Self.makeInMemoryContainer()
+            let container = Self.makeInMemoryContainer()
             Task { await MovementSchemaInitializer.run() }
-            return
+            return container
         }
         #endif
         // Begin observing before SwiftData opens the CloudKit-backed store. Otherwise setup and the
@@ -142,10 +147,10 @@ struct MapsakeApp: App {
         // CloudKit, background sync, friend polling, or the geometry prewarm (the cold-load
         // scenarios measure first-touch themselves).
         if BenchMode.quietHost {
-            container = Self.makeInMemoryContainer()
+            let container = Self.makeInMemoryContainer()
             PerfStore.shared.markLaunch("containerReady")
             Log.app.info("Bench quiet host active: in-memory store, background services skipped")
-            return
+            return container
         }
         // Preferences participate in Atlas construction before RootView's model bootstrap. Prepare
         // the simulator-only exclusion fixture now so its UI journey is deterministic in any test
@@ -155,19 +160,30 @@ struct MapsakeApp: App {
         // Location relaunches get only a short window to rejoin outstanding sessions. Restore
         // the independently durable journal before SwiftData recovery, sync setup or any view.
         MovementRecorder.shared.restoreRecording()
+        return openStore(inForeground: UIApplication.shared.applicationState == .active)
+    }
+
+    private static func openStore(inForeground: Bool) -> ModelContainer? {
         // Opening SwiftData can hold SQLite/WAL locks while Core Data recovers the CloudKit store.
         // If a cold or background launch is suspended in that window, iOS terminates it with
         // RUNNINGBOARD 0xdead10cc. Keep the existing store alive long enough to finish opening;
         // this assertion never changes, repairs, replaces, or deletes a persistent file.
-        let storeOpenLease = BackgroundFileAccessLease(name: "mapsake.store.open")
-        defer { storeOpenLease.finish() }
-        container = Self.makeContainer()
+        let storeOpenLease = BackgroundFileAccessLease(name: "mapsake.store.open", onExpiration: {
+            Log.data.info("Store opening background time expired")
+        })
+        guard storeOpenLease.permitsFileAccess(inForeground: inForeground) else {
+            Log.data.info("Deferring store opening until foreground")
+            return nil
+        }
+        // Allow queued CloudKit event callbacks to acquire their own assertion first.
+        defer { DispatchQueue.main.async { storeOpenLease.finish() } }
+        let container = Self.makeContainer()
         PerfStore.shared.markLaunch("containerReady")
         // An in-memory fallback is only a recovery shell. It must not accept edits or publish
         // an empty replacement snapshot to iCloud, friends, or AI clients.
         guard DataSyncStatus.shared.modelStoreMode.permitsDurableWork else {
             Log.data.error("Persistent storage unavailable; durable work and sync are blocked")
-            return
+            return container
         }
         // Configure here (not in a view's .task) so background launches — where no scene
         // appears — still have the container ready for the BG sync + friend refresh.
@@ -179,6 +195,7 @@ struct MapsakeApp: App {
         // bootstrap) asks for geometry, the loaders just consume the pre-decoded maps instead of
         // parsing 10MB of GeoJSON on the main thread.
         Task.detached(priority: .userInitiated) { CountryGeometryStore.prewarm() }
+        return container
     }
 
     /// The one app schema, shared by every container variant (and the bench fixtures).
@@ -222,30 +239,41 @@ struct MapsakeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            #if DEBUG && targetEnvironment(macCatalyst)
-            if MovementSchemaInitializer.requested {
-                Color.clear
+            if let container {
+                normalRoot.modelContainer(container)
             } else {
-                normalRoot
+                // A denied background launch must never select a different or empty store.
+                ProgressView().onChange(of: scenePhase, initial: true) { _, phase in
+                    guard phase == .active, self.container == nil else { return }
+                    self.container = Self.openStore(inForeground: true)
+                }
             }
-            #else
-            normalRoot
-            #endif
         }
-        .modelContainer(container)
         .commands { MapsakeCommands() }
     }
 
     @ViewBuilder private var normalRoot: some View {
-            #if DEBUG || BENCH
-            if BenchMode.quietHost {
-                BenchHostView()
-            } else {
-                storageRoot
-            }
-            #else
+        #if DEBUG && targetEnvironment(macCatalyst)
+        if MovementSchemaInitializer.requested {
+            Color.clear
+        } else {
+            appContent
+        }
+        #else
+        appContent
+        #endif
+    }
+
+    @ViewBuilder private var appContent: some View {
+        #if DEBUG || BENCH
+        if BenchMode.quietHost {
+            BenchHostView()
+        } else {
             storageRoot
-            #endif
+        }
+        #else
+        storageRoot
+        #endif
     }
 
     @ViewBuilder

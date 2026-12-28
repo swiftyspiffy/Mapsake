@@ -78,6 +78,10 @@ nonisolated final class BackgroundFileAccessLease: @unchecked Sendable {
         return !finished && identifier != .invalid
     }
 
+    func permitsFileAccess(inForeground: Bool) -> Bool {
+        inForeground || isActive
+    }
+
     func finish() { finish(expired: false) }
 
     private func finish(expired: Bool) {
@@ -248,6 +252,10 @@ final class BackgroundSyncService {
 
     private func handle(_ task: BGProcessingTask) {
         schedule()   // re-queue the following run
+        guard container != nil else {
+            task.setTaskCompleted(success: false)
+            return
+        }
         // Complete-once guard: the expiration handler must complete the task PROMPTLY (cancelling
         // alone left completion waiting on non-cancellable phases, risking a watchdog kill).
         let completed = OSAllocatedUnfairLock(initialState: false)
@@ -278,7 +286,7 @@ final class BackgroundSyncService {
             Log.app.info("Sync execution time expired; cancelling owned work")
         })
         defer { lease.finish() }
-        guard lease.isActive || UIApplication.shared.applicationState == .active else {
+        guard lease.permitsFileAccess(inForeground: UIApplication.shared.applicationState == .active) else {
             work.cancel()
             await work.value
             return

@@ -69,6 +69,21 @@ final class PhotoScanLifetimeTests: XCTestCase {
         XCTAssertEqual(processed, 1_000)
     }
 
+    func testStoreOpeningDefersOnlyWhileUnprotectedAndOffscreen() {
+        let denied = BackgroundFileAccessLease(name: "test.store", begin: { _, _ in .invalid })
+        XCTAssertFalse(denied.permitsFileAccess(inForeground: false))
+        XCTAssertTrue(denied.permitsFileAccess(inForeground: true))
+
+        var expire: (() -> Void)?
+        let granted = BackgroundFileAccessLease(name: "test.store", begin: { _, handler in
+            expire = handler
+            return UIBackgroundTaskIdentifier(rawValue: 1)
+        }, end: { _ in })
+        XCTAssertTrue(granted.permitsFileAccess(inForeground: false))
+        expire?()
+        XCTAssertFalse(granted.permitsFileAccess(inForeground: false))
+    }
+
     func testMirroringSharesBackgroundTimeUntilAllTransfersFinish() {
         var started = 0
         var ended = 0
