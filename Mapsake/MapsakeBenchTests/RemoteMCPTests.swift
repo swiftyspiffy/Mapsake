@@ -13,6 +13,14 @@ import XCTest
 
 @MainActor
 final class RemoteMCPTests: XCTestCase {
+    func testDisabledRelayIgnoresPushWithoutOpeningCloudKit() async throws {
+        try XCTSkipIf(HostedServices.enabled, "Requires a source build with hosted services disabled")
+        let service = RemoteMCPService.shared
+        XCTAssertFalse(service.isEnabled)
+        let result = await service.handleRemoteNotification(userInfo: [:])
+        XCTAssertEqual(result, .noData)
+    }
+
     private func trustedIndex(marks: [PlaceMark], trips: [SavedTrip]) -> RemoteAIProvenance.Index {
         let markRecords = marks.map { mark in
             let dto = BackupService.MarkDTO(mark)

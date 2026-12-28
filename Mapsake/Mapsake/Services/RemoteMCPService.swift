@@ -47,7 +47,8 @@ final class RemoteMCPService {
     private(set) var lastSnapshotDate = RemoteMCPSettings.lastSnapshotDate
     private(set) var lastError = RemoteMCPSettings.lastError
 
-    private let cloudContainer = CKContainer(identifier: containerID)
+    // Accessing the disabled relay must also work in builds without CloudKit entitlements.
+    @ObservationIgnored private lazy var cloudContainer = CKContainer(identifier: Self.containerID)
     private var database: CKDatabase { cloudContainer.publicCloudDatabase }
 
     private init() {}
