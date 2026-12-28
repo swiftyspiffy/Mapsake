@@ -19,7 +19,9 @@ import SQLite3
 nonisolated private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
 nonisolated final class SQLiteDatabase: @unchecked Sendable {
-    private let handle: OpaquePointer
+    private static let bundleFlags = SQLITE_OPEN_READONLY | SQLITE_OPEN_URI
+    private let bundleURI: String?
+    private var handle: OpaquePointer
     private let lock = NSLock()
     /// SQL → prepared statement, reused across calls (finalized in deinit). Bounded in practice:
     /// every query in the app is a static SQL string (only IN-list placeholders vary).
@@ -29,7 +31,7 @@ nonisolated final class SQLiteDatabase: @unchecked Sendable {
     convenience init?(bundledGazetteer url: URL) {
         guard url.isFileURL else { return nil }
         let uri = URL(fileURLWithPath: url.path).absoluteString + "?immutable=1"
-        self.init(filename: uri, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_URI)
+        self.init(filename: uri, flags: Self.bundleFlags)
     }
 
     /// Normal locking for other files, including writable WAL-mode import copies.
@@ -38,22 +40,46 @@ nonisolated final class SQLiteDatabase: @unchecked Sendable {
     }
 
     private init?(filename: String, flags: Int32) {
+        guard let db = Self.open(filename, flags: flags) else { return nil }
+        handle = db
+        bundleURI = flags == Self.bundleFlags ? filename : nil
+    }
+
+    private static func open(_ filename: String, flags: Int32) -> OpaquePointer? {
         var h: OpaquePointer?
         guard sqlite3_open_v2(filename, &h, flags, nil) == SQLITE_OK, let h else {
             if let h { sqlite3_close(h) }
             return nil
         }
-        handle = h
+        return h
     }
 
-    deinit {
-        for (_, stmt) in statements { sqlite3_finalize(stmt) }
+    deinit { close() }
+
+    private func close() {
+        for stmt in statements.values { sqlite3_finalize(stmt) }
+        statements.removeAll()
         sqlite3_close(handle)
     }
 
     /// Prepares (or reuses) `sql`, binds `params` as text in order, and maps each result row.
     func query<T>(_ sql: String, _ params: [String] = [], _ map: (Row) -> T) -> [T] {
         lock.lock(); defer { lock.unlock() }
+        if let rows = execute(sql, params, map) { return rows }
+
+        // The OS can invalidate a descriptor while the bundle resource is still readable.
+        // FTS reports this as a virtual table error. Retry only the immutable database, once.
+        guard let bundleURI,
+              sqlite3_errcode(handle) == SQLITE_IOERR ||
+                (sqlite3_errcode(handle) == SQLITE_ERROR &&
+                 String(cString: sqlite3_errmsg(handle)).hasPrefix("vtable constructor failed")),
+              let replacement = Self.open(bundleURI, flags: Self.bundleFlags) else { return [] }
+        close()
+        handle = replacement
+        return execute(sql, params, map) ?? []
+    }
+
+    private func execute<T>(_ sql: String, _ params: [String], _ map: (Row) -> T) -> [T]? {
         let stmt: OpaquePointer
         if let cached = statements[sql] {
             stmt = cached
@@ -62,7 +88,7 @@ nonisolated final class SQLiteDatabase: @unchecked Sendable {
         } else {
             var prepared: OpaquePointer?
             guard sqlite3_prepare_v2(handle, sql, -1, &prepared, nil) == SQLITE_OK, let prepared else {
-                return []
+                return nil
             }
             statements[sql] = prepared
             stmt = prepared
@@ -71,11 +97,14 @@ nonisolated final class SQLiteDatabase: @unchecked Sendable {
             sqlite3_bind_text(stmt, Int32(i + 1), p, -1, SQLITE_TRANSIENT)
         }
         var out: [T] = []
-        while sqlite3_step(stmt) == SQLITE_ROW {
+        var status = sqlite3_step(stmt)
+        while status == SQLITE_ROW {
             out.append(map(Row(stmt: stmt)))
+            status = sqlite3_step(stmt)
         }
         sqlite3_reset(stmt)   // release the read lock promptly between calls
-        return out
+        // A mapper may have side effects. Never replay rows it already received.
+        return status == SQLITE_DONE || !out.isEmpty ? out : nil
     }
 
     /// A single result row with typed column accessors.

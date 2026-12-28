@@ -20,6 +20,30 @@ final class GazetteerStorage1126Tests: XCTestCase {
         }
     }
 
+    func testOnlyBundledQueriesRecoverFromAnInvalidatedConnection() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "gazetteer", withExtension: "sqlite"))
+        let bundled = try XCTUnwrap(SQLiteDatabase(bundledGazetteer: url))
+        let ordinary = try XCTUnwrap(SQLiteDatabase(path: url.path))
+        let query = "SELECT lower('BERLIN')"
+        for database in [bundled, ordinary] {
+            let handles = database.query("SELECT 1") { sqlite3_db_handle($0.stmt) }
+            let handle = try XCTUnwrap(handles.compactMap { $0 }.first)
+            // Fail only this connection. Reopening the same file restores SQLite's built-in lower().
+            XCTAssertEqual(sqlite3_create_function_v2(handle, "lower", 1, SQLITE_UTF8, nil, { context, _, _ in
+                sqlite3_result_error_code(context, SQLITE_IOERR)
+            }, nil, nil, nil), SQLITE_OK)
+        }
+        XCTAssertTrue(ordinary.query(query) { $0.text(0) }.isEmpty)
+        var mapped: [String] = []
+        _ = bundled.query("SELECT 'first' UNION ALL SELECT lower('SECOND')") { row in
+            mapped.append(row.text(0) ?? "")
+        }
+        XCTAssertEqual(mapped, ["first"], "Never replay a mapper after it received a row")
+        for _ in 0..<2 {
+            XCTAssertEqual(bundled.query(query) { $0.text(0) }, ["berlin"])
+        }
+    }
+
     func testBundledReferenceSizeDoesNotGrowByRestoringUnusedFTSBookkeeping() throws {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "gazetteer", withExtension: "sqlite"))
         let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize
