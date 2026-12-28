@@ -279,6 +279,11 @@ import XCTest
         XCTAssertEqual(BackupService.MarkDTO(try XCTUnwrap(stored.first { $0.id == manual.id })), original)
         XCTAssertTrue(stored.contains { $0.source == .tracked })
         let trackedID = try XCTUnwrap(stored.first { $0.source == .tracked }).id
+        let changes = try ctx.fetch(FetchDescriptor<MovementChange>())
+        let duplicate = try XCTUnwrap(changes.first { change in
+            (try? JSONDecoder().decode(MovementVisitLink.self, from: change.payload))?.markID == trackedID
+        })
+        try repository.saveChanges([("visit:duplicate", duplicate.payload), ("visit:invalid", Data())])
         end.date = epoch.addingTimeInterval(5400)
         try repository.addQualifiedVisits(MovementEngine.timeline([MovementPacket(deviceID: "phone:test", samples: [p,end])]), enabledSince: epoch)
         // The main context may still cache its pre-save values from the repository's context.

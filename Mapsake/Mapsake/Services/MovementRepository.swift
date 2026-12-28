@@ -336,8 +336,20 @@ nonisolated struct MovementSnapshot: Sendable {
         let profileID = profile.id
         let existing = try context.fetch(FetchDescriptor<PlaceMark>()).filter { $0.profile?.id == profileID }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        let savedLinks = Dictionary(grouping: visitChanges, by: \.key)
-            .compactMapValues { $0.max(by: { $0.updatedAt < $1.updatedAt }) }
+        // Only extensions need the saved baselines. Decode once per pass and keep the
+        // first match if several visit keys point to the same tracked mark.
+        lazy var linksByMark: [UUID: MovementVisitLink] = {
+            let latest = Dictionary(grouping: visitChanges, by: \.key)
+                .compactMapValues { $0.max(by: { $0.updatedAt < $1.updatedAt }) }
+            let decoder = JSONDecoder()
+            var result: [UUID: MovementVisitLink] = [:]
+            for change in latest.values {
+                guard let link = try? decoder.decode(MovementVisitLink.self, from: change.payload),
+                      result[link.markID] == nil else { continue }
+                result[link.markID] = link
+            }
+            return result
+        }()
         var extensions = 0
         var last = Dictionary(grouping: existing.filter { $0.source == .tracked }, by: { "\($0.kindRaw):\($0.gazetteerID ?? "")" })
             .compactMapValues { $0.map { $0.endDate ?? $0.startDate ?? .distantPast }.max() }
@@ -350,7 +362,7 @@ nonisolated struct MovementSnapshot: Sendable {
                 let key = "\(place.kind.rawValue):\(place.rawID)"
                 let link = "visit:\(key):\(Int(leg.start.timeIntervalSince1970))"
                 if let original = existing.filter({ $0.source == .tracked && $0.kind == place.kind && $0.gazetteerID == place.rawID && ($0.endDate ?? .distantPast) >= leg.start.addingTimeInterval(-600) }).max(by: { ($0.endDate ?? .distantPast) < ($1.endDate ?? .distantPast) }),
-                   let saved = savedLinks.values.compactMap({ try? JSONDecoder().decode(MovementVisitLink.self, from: $0.payload) }).first(where: { $0.markID == original.id }),
+                   let saved = linksByMark[original.id],
                    try JSONDecoder().decode(BackupService.MarkDTO.self, from: saved.baseline).isStorageEquivalent(to: BackupService.MarkDTO(original)) {
                     if leg.end > saved.end {
                         original.endDate = leg.end; original.updatedAt = .now
