@@ -1,16 +1,22 @@
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">Ваш атлас мест, где вы побывали, жили и куда хотите отправиться.</h3>
+<p align="center">
+  <strong>Превратите свои фотографии в личную карту путешествий.</strong><br>
+  Mapsake — бесплатное приложение с открытым исходным кодом для записи путешествий на iPhone, iPad и Mac.<br>
+  Приложение сопоставляет снимки с местами на вашем устройстве. Без рекламы, подписки и регистрации.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Загрузить в App Store" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/ru">Сайт</a> · <a href="#возможности">Возможности</a> · <a href="#сборка-из-исходного-кода">Сборка из исходного кода</a>
+</p>
 
 <p align="center">
   <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · Глобус по статусам поездок" width="30%"></a>
@@ -18,9 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · История посещений на карте мира" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Загрузить в App Store" width="220"></a>
-</p>
+<p align="center"><em>Примеры поездок в Mapsake 1.23.1. Нажмите на снимок, чтобы увеличить его.</em></p>
 
 <p align="center">
   <a href="../../README.md">English</a> ·
@@ -39,10 +43,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app/ru">Сайт</a> · <a href="PRIVACY.md">Конфиденциальность</a> · <a href="CONTRIBUTING.md">Участие</a> · <a href="SECURITY.md">Безопасность</a>
+  <a href="PRIVACY.md">Конфиденциальность</a> · <a href="CONTRIBUTING.md">Участие</a> · <a href="SECURITY.md">Безопасность</a>
 </p>
-
-<p align="center"><em>Примеры поездок в Mapsake 1.23.1. Нажмите на снимок, чтобы увеличить его.</em></p>
 
 ## Возможности
 
@@ -65,6 +67,12 @@
 Создавайте и восстанавливайте резервные копии поездок. Для подробных карт и подключённых служб нужна сеть.
 
 ## Сборка из исходного кода
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 

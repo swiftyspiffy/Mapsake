@@ -1,16 +1,23 @@
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">Map where you’ve been, where you’ve lived and where you’re headed next.</h3>
+<p align="center">
+  <strong>Turn your photos into a private travel map.</strong><br>
+  Mapsake is a free, open-source travel tracker for iPhone, iPad and Mac.<br>
+  Photo matching runs on your device.<br>
+  No ads, subscriptions or sign-up.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app">Website</a> · <a href="#features">Features</a> · <a href="#build-from-source">Build from source</a>
+</p>
 
 <p align="center">
   <a href="screenshots/atlas.png"><img src="screenshots/atlas.png" alt="Atlas · Globe with countries by travel status" width="30%"></a>
@@ -18,9 +25,7 @@
   <a href="screenshots/rewind.png"><img src="screenshots/rewind.png" alt="Rewind · Timeline of visits on a world map" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="220"></a>
-</p>
+<p align="center"><em>Sample trips in Mapsake 1.23.1. Select a screenshot to enlarge it.</em></p>
 
 <p align="center">
   <strong>English</strong> ·
@@ -39,10 +44,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app">Website</a> · <a href="PRIVACY.md">Privacy</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="SECURITY.md">Security</a>
+  <a href="PRIVACY.md">Privacy</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="SECURITY.md">Security</a>
 </p>
-
-<p align="center"><em>Sample trips in Mapsake 1.23.1. Select a screenshot to enlarge it.</em></p>
 
 ## Features
 
@@ -65,6 +68,12 @@ Start with one place. Search for a country, region, city or airport in Atlas, or
 Back up and restore your trips. Detailed map imagery and connected services need a network connection.
 
 ## Build from source
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 

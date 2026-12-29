@@ -1,16 +1,22 @@
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">Твоят атлас на местата, които си посетил, където си живял и където искаш да отидеш.</h3>
+<p align="center">
+  <strong>Създай от снимките си лична карта на своите пътувания.</strong><br>
+  Mapsake е безплатно приложение с отворен код за записване на пътувания на iPhone, iPad и Mac.<br>
+  Приложението определя местата по снимките директно на устройството ти. Без реклами, абонаменти или регистрация.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Изтегляне от App Store" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/bg">Уебсайт</a> · <a href="#възможности">Възможности</a> · <a href="#компилиране-от-изходния-код">Компилиране от изходния код</a>
+</p>
 
 <p align="center">
   <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · Глобус със статуси на пътуванията" width="30%"></a>
@@ -18,9 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Посещения на картата по дати" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Изтегляне от App Store" width="220"></a>
-</p>
+<p align="center"><em>Примерни пътувания в Mapsake 1.23.1. Избери изображение, за да го увеличиш.</em></p>
 
 <p align="center">
   <a href="../../README.md">English</a> ·
@@ -39,10 +43,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app/bg">Уебсайт</a> · <a href="PRIVACY.md">Поверителност</a> · <a href="CONTRIBUTING.md">Принос</a> · <a href="SECURITY.md">Сигурност</a>
+  <a href="PRIVACY.md">Поверителност</a> · <a href="CONTRIBUTING.md">Принос</a> · <a href="SECURITY.md">Сигурност</a>
 </p>
-
-<p align="center"><em>Примерни пътувания в Mapsake 1.23.1. Избери изображение, за да го увеличиш.</em></p>
 
 ## Възможности
 
@@ -65,6 +67,12 @@
 Архивирай и възстановявай пътуванията си. Подробните карти и свързаните услуги изискват мрежа.
 
 ## Компилиране от изходния код
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 

@@ -1,16 +1,22 @@
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">记录去过的地方、生活过的地方和下一站的个人地图集。</h3>
+<p align="center">
+  <strong>用照片创建你的私人旅行地图。</strong><br>
+  Mapsake 是一款免费开源的旅行记录应用，适用于 iPhone、iPad 和 Mac。<br>
+  照片与地点的匹配在你的设备上完成。无广告，无需订阅或注册。
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="在 App Store 下载" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/zh-hans">网站</a> · <a href="#主要功能">主要功能</a> · <a href="#从源码构建">从源码构建</a>
+</p>
 
 <p align="center">
   <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · 按旅行状态着色的地球仪" width="30%"></a>
@@ -18,9 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · 世界地图上的访问时间轴" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="在 App Store 下载" width="220"></a>
-</p>
+<p align="center"><em>Mapsake 1.23.1 中的示例行程。选择截图可查看大图。</em></p>
 
 <p align="center">
   <a href="../../README.md">English</a> ·
@@ -39,10 +43,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app/zh-hans">网站</a> · <a href="PRIVACY.md">隐私</a> · <a href="CONTRIBUTING.md">参与贡献</a> · <a href="SECURITY.md">安全</a>
+  <a href="PRIVACY.md">隐私</a> · <a href="CONTRIBUTING.md">参与贡献</a> · <a href="SECURITY.md">安全</a>
 </p>
-
-<p align="center"><em>Mapsake 1.23.1 中的示例行程。选择截图可查看大图。</em></p>
 
 ## 主要功能
 
@@ -65,6 +67,12 @@
 备份和恢复旅行记录。详细地图图像和联网服务需要网络连接。
 
 ## 从源码构建
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 

@@ -1,16 +1,22 @@
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">Votre atlas des lieux visités, des endroits où vous avez vécu et de vos prochaines destinations.</h3>
+<p align="center">
+  <strong>Créez une carte de voyage privée à partir de vos photos.</strong><br>
+  Mapsake est une application gratuite et open source pour suivre vos voyages sur iPhone, iPad et Mac.<br>
+  Elle associe vos photos aux lieux directement sur votre appareil. Sans publicité, abonnement ni inscription.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger dans l’App Store" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/fr">Site web</a> · <a href="#fonctionnalités">Fonctionnalités</a> · <a href="#compiler-le-projet">Compiler le projet</a>
+</p>
 
 <p align="center">
   <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · Globe par statut de voyage" width="30%"></a>
@@ -18,9 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Chronologie des visites sur la carte" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Télécharger dans l’App Store" width="220"></a>
-</p>
+<p align="center"><em>Voyages fictifs dans Mapsake 1.23.1. Sélectionnez une capture pour l’agrandir.</em></p>
 
 <p align="center">
   <a href="../../README.md">English</a> ·
@@ -39,10 +43,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app/fr">Site web</a> · <a href="PRIVACY.md">Confidentialité</a> · <a href="CONTRIBUTING.md">Contribuer</a> · <a href="SECURITY.md">Sécurité</a>
+  <a href="PRIVACY.md">Confidentialité</a> · <a href="CONTRIBUTING.md">Contribuer</a> · <a href="SECURITY.md">Sécurité</a>
 </p>
-
-<p align="center"><em>Voyages fictifs dans Mapsake 1.23.1. Sélectionnez une capture pour l’agrandir.</em></p>
 
 ## Fonctionnalités
 
@@ -65,6 +67,12 @@ Commencez par un lieu. Cherchez un pays, une région, une ville ou un aéroport 
 Sauvegardez et restaurez vos voyages. Les fonds de carte détaillés et les services connectés nécessitent un accès réseau.
 
 ## Compiler le projet
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 

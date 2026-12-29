@@ -1,16 +1,22 @@
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">Oma kartastosi paikoista, joissa olet käynyt tai asunut ja joihin haluat seuraavaksi.</h3>
+<p align="center">
+  <strong>Tee kuvistasi yksityinen matkakartta.</strong><br>
+  Mapsake on maksuton avoimen lähdekoodin matkapäiväkirja iPhonelle, iPadille ja Macille.<br>
+  Mapsake yhdistää kuvat paikkoihin omalla laitteellasi. Ei mainoksia, tilauksia eikä rekisteröitymistä.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Lataa App Storesta" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/fi">Verkkosivusto</a> · <a href="#ominaisuudet">Ominaisuudet</a> · <a href="#kääntäminen-lähdekoodista">Kääntäminen lähdekoodista</a>
+</p>
 
 <p align="center">
   <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · Maapallo matkan tilan mukaan" width="30%"></a>
@@ -18,9 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Käynnit maailmankartalla aikajärjestyksessä" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Lataa App Storesta" width="220"></a>
-</p>
+<p align="center"><em>Esimerkkimatkoja Mapsaken versiossa 1.23.1. Suurenna kuva valitsemalla se.</em></p>
 
 <p align="center">
   <a href="../../README.md">English</a> ·
@@ -39,10 +43,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app/fi">Verkkosivusto</a> · <a href="PRIVACY.md">Tietosuoja</a> · <a href="CONTRIBUTING.md">Osallistuminen</a> · <a href="SECURITY.md">Tietoturva</a>
+  <a href="PRIVACY.md">Tietosuoja</a> · <a href="CONTRIBUTING.md">Osallistuminen</a> · <a href="SECURITY.md">Tietoturva</a>
 </p>
-
-<p align="center"><em>Esimerkkimatkoja Mapsaken versiossa 1.23.1. Suurenna kuva valitsemalla se.</em></p>
 
 ## Ominaisuudet
 
@@ -65,6 +67,12 @@ Aloita yhdestä paikasta. Etsi Atlaksesta maa, alue, kaupunki tai lentoasema tai
 Varmuuskopioi ja palauta matkasi. Tarkat karttakuvat ja verkkopalvelut edellyttävät yhteyttä.
 
 ## Kääntäminen lähdekoodista
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 

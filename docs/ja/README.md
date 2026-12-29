@@ -1,16 +1,22 @@
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">訪れた場所、暮らした場所、次に行きたい場所を記録する自分だけの地図帳。</h3>
+<p align="center">
+  <strong>写真から自分だけの旅行マップを作ろう。</strong><br>
+  Mapsake は iPhone、iPad、Mac で旅を記録できる無料のオープンソースアプリです。<br>
+  写真と場所の照合は端末上で行います。広告はなく、サブスクリプションも会員登録も不要です。
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Storeでダウンロード" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/ja">公式サイト</a> · <a href="#主な機能">主な機能</a> · <a href="#ソースからビルドする">ソースからビルドする</a>
+</p>
 
 <p align="center">
   <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · 旅の状態で色分けした地球儀" width="30%"></a>
@@ -18,9 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · 世界地図上の訪問履歴" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Storeでダウンロード" width="220"></a>
-</p>
+<p align="center"><em>Mapsake 1.23.1 のサンプル旅行。画像を選ぶと拡大できます。</em></p>
 
 <p align="center">
   <a href="../../README.md">English</a> ·
@@ -39,10 +43,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app/ja">公式サイト</a> · <a href="PRIVACY.md">プライバシー</a> · <a href="CONTRIBUTING.md">開発への参加</a> · <a href="SECURITY.md">セキュリティ</a>
+  <a href="PRIVACY.md">プライバシー</a> · <a href="CONTRIBUTING.md">開発への参加</a> · <a href="SECURITY.md">セキュリティ</a>
 </p>
-
-<p align="center"><em>Mapsake 1.23.1 のサンプル旅行。画像を選ぶと拡大できます。</em></p>
 
 ## 主な機能
 
@@ -65,6 +67,12 @@
 旅行をバックアップして復元できます。詳細な地図画像と連携サービスにはネットワーク接続が必要です。
 
 ## ソースからビルドする
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 

@@ -1,16 +1,22 @@
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
-  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
-  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
-</p>
-
-<p align="center">
-  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="124">
+  <img src="../../Mapsake/Mapsake/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="" width="96">
 </p>
 
 <h1 align="center">Mapsake</h1>
 
-<h3 align="center">방문한 곳, 살았던 곳, 다음에 가고 싶은 곳을 담은 나만의 지도입니다.</h3>
+<p align="center">
+  <strong>사진으로 나만의 비공개 여행 지도를 만들어 보세요.</strong><br>
+  Mapsake는 iPhone, iPad, Mac에서 여행을 기록할 수 있는 무료 오픈 소스 앱입니다.<br>
+  사진과 장소를 기기에서 직접 연결합니다. 광고가 없고 구독이나 회원 가입도 필요 없습니다.
+</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store에서 다운로드" width="220"></a>
+</p>
+
+<p align="center">
+  <a href="https://mapsake.app/ko">웹사이트</a> · <a href="#주요-기능">주요 기능</a> · <a href="#소스에서-빌드하기">소스에서 빌드하기</a>
+</p>
 
 <p align="center">
   <a href="../../screenshots/atlas.png"><img src="../../screenshots/atlas.png" alt="Atlas · 여행 상태별 지구본" width="30%"></a>
@@ -18,9 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · 세계 지도의 방문 기록" width="30%"></a>
 </p>
 
-<p align="center">
-  <a href="https://apps.apple.com/app/id6775122085"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store에서 다운로드" width="220"></a>
-</p>
+<p align="center"><em>Mapsake 1.23.1의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
 
 <p align="center">
   <a href="../../README.md">English</a> ·
@@ -39,10 +43,8 @@
 </p>
 
 <p align="center">
-  <a href="https://mapsake.app/ko">웹사이트</a> · <a href="PRIVACY.md">개인정보 보호</a> · <a href="CONTRIBUTING.md">기여하기</a> · <a href="SECURITY.md">보안</a>
+  <a href="PRIVACY.md">개인정보 보호</a> · <a href="CONTRIBUTING.md">기여하기</a> · <a href="SECURITY.md">보안</a>
 </p>
-
-<p align="center"><em>Mapsake 1.23.1의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
 
 ## 주요 기능
 
@@ -65,6 +67,12 @@
 여행 기록을 백업하고 복원하세요. 상세 지도와 연결 서비스에는 네트워크가 필요합니다.
 
 ## 소스에서 빌드하기
+
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-MIT-24659b?style=flat-square" alt="MIT"></a>
+  <a href="../../Mapsake/Mapsake.xcodeproj"><img src="https://img.shields.io/badge/Swift-SwiftUI-e96437?style=flat-square" alt="Swift · SwiftUI"></a>
+  <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
+</p>
 
 **Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
