@@ -27,6 +27,10 @@
 <p align="center"><em>Примеры поездок в Mapsake 1.23.1. Нажмите на снимок, чтобы увеличить его.</em></p>
 
 <p align="center">
+  <strong><a href="https://mapsake.app/ru/rewind">Смотреть Rewind</a> · <a href="https://mapsake.app/ru/tools/travel-map-maker">Создать карту</a></strong>
+</p>
+
+<p align="center">
   <a href="../../README.md">English</a> ·
   <a href="../bg/README.md">Български</a> ·
   <a href="../de/README.md">Deutsch</a> ·

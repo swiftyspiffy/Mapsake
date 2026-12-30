@@ -27,6 +27,10 @@
 <p align="center"><em>Voyages fictifs dans Mapsake 1.23.1. Sélectionnez une capture pour l’agrandir.</em></p>
 
 <p align="center">
+  <strong><a href="https://mapsake.app/fr/rewind">Voir Rewind</a> · <a href="https://mapsake.app/fr/tools/travel-map-maker">Créer une carte</a></strong>
+</p>
+
+<p align="center">
   <a href="../../README.md">English</a> ·
   <a href="../bg/README.md">Български</a> ·
   <a href="../de/README.md">Deutsch</a> ·

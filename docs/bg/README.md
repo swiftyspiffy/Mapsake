@@ -27,6 +27,10 @@
 <p align="center"><em>Примерни пътувания в Mapsake 1.23.1. Избери изображение, за да го увеличиш.</em></p>
 
 <p align="center">
+  <strong><a href="https://mapsake.app/bg/rewind">Гледай Rewind</a> · <a href="https://mapsake.app/bg/tools/travel-map-maker">Създай карта</a></strong>
+</p>
+
+<p align="center">
   <a href="../../README.md">English</a> ·
   <strong>Български</strong> ·
   <a href="../de/README.md">Deutsch</a> ·

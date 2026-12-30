@@ -27,6 +27,10 @@
 <p align="center"><em>Viaggi di esempio in Mapsake 1.23.1. Seleziona un’immagine per ingrandirla.</em></p>
 
 <p align="center">
+  <strong><a href="https://mapsake.app/it/rewind">Guarda Rewind</a> · <a href="https://mapsake.app/it/tools/travel-map-maker">Crea una mappa</a></strong>
+</p>
+
+<p align="center">
   <a href="../../README.md">English</a> ·
   <a href="../bg/README.md">Български</a> ·
   <a href="../de/README.md">Deutsch</a> ·

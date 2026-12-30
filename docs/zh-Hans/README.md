@@ -27,6 +27,10 @@
 <p align="center"><em>Mapsake 1.23.1 中的示例行程。选择截图可查看大图。</em></p>
 
 <p align="center">
+  <strong><a href="https://mapsake.app/zh-hans/rewind">观看 Rewind</a> · <a href="https://mapsake.app/zh-hans/tools/travel-map-maker">制作旅行地图</a></strong>
+</p>
+
+<p align="center">
   <a href="../../README.md">English</a> ·
   <a href="../bg/README.md">Български</a> ·
   <a href="../de/README.md">Deutsch</a> ·

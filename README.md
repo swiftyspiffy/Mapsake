@@ -28,6 +28,10 @@
 <p align="center"><em>Sample trips in Mapsake 1.23.1. Select a screenshot to enlarge it.</em></p>
 
 <p align="center">
+  <strong><a href="https://mapsake.app/rewind">Watch Rewind</a> · <a href="https://mapsake.app/tools/travel-map-maker">Try the map maker</a></strong>
+</p>
+
+<p align="center">
   <strong>English</strong> ·
   <a href="docs/bg/README.md">Български</a> ·
   <a href="docs/de/README.md">Deutsch</a> ·

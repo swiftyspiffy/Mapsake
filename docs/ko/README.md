@@ -27,6 +27,10 @@
 <p align="center"><em>Mapsake 1.23.1의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
 
 <p align="center">
+  <strong><a href="https://mapsake.app/ko/rewind">Rewind 보기</a> · <a href="https://mapsake.app/ko/tools/travel-map-maker">지도 만들기</a></strong>
+</p>
+
+<p align="center">
   <a href="../../README.md">English</a> ·
   <a href="../bg/README.md">Български</a> ·
   <a href="../de/README.md">Deutsch</a> ·
