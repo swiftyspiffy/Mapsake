@@ -57,14 +57,25 @@ Inizia da un luogo. Cerca un paese, una regione, una città o un aeroporto in At
 | ⏪ **Rewind** | Rivivi le visite con data su una sequenza temporale ed esporta un video. |
 | 📷 **Maplight** | Usa le posizioni delle foto per vedere sulla mappa le aree esplorate. |
 | 🧭 **Movement** | Registra percorsi e soste su iPhone o Apple Watch quando vuoi. |
-| 📥 **Importazione** | Controlla i luoghi da foto geolocalizzate, calendari, file di viaggio e fogli di calcolo prima di salvarli. |
+| 📥 **[Importazione](#importa-la-cronologia-dei-tuoi-viaggi)** | Controlla i luoghi da foto geolocalizzate, calendari, file di viaggio e fogli di calcolo prima di salvarli. |
 | 🗓️ **Pianificazione** | Organizza ogni giorno con tappe, note, costi stimati e percorsi GPX. |
 | 👥 **Amici** | Confronta le mappe con gli amici o condividi sezioni tramite link. |
 | 🔐 **Remote AI Access · MCP** | Scegli i dati che un assistente può leggere e le modifiche che può richiedere. |
 | 📍 **Offline** | Cerca nel database dei luoghi incluso. SwiftData salva i viaggi sul dispositivo. La sincronizzazione privata con iCloud è facoltativa. |
 | ⌚ **Apple Watch · Apple TV** | Controlla i totali al polso e sfoglia i viaggi sincronizzati sul grande schermo. |
 
-Esegui il backup e ripristina i viaggi. Le mappe dettagliate e i servizi connessi richiedono la rete.
+Le mappe dettagliate e i servizi connessi richiedono la rete.
+
+## Importa la cronologia dei tuoi viaggi
+
+- [Apple Photos](https://mapsake.app/it/travel-map-from-photos) o [Immich](https://mapsake.app/it/import-from-immich) — Visualizza sulla mappa i luoghi in cui hai scattato le foto.
+- [Flighty](https://mapsake.app/it/import-from-flighty) — Aggiungi gli aeroporti dal registro dei voli (CSV).
+- [Been](https://mapsake.app/it/import-from-been) — Importa da un file di testo i paesi, le regioni e le città che hai visitato.
+- [Tripsy](https://mapsake.app/it/import-from-tripsy) — Aggiungi città e paesi da un backup ZIP.
+
+[Vedi tutte le guide di importazione](https://mapsake.app/it/import-travel-history)
+
+Usa JSON o HTML per eseguire il backup dei viaggi e ripristinarli. Esporta i luoghi in CSV o Excel (`.xlsx`), condividi un resoconto di viaggio in PDF o salva i file di Mapsake in un archivio ZIP.
 
 ## Compilare il progetto
 

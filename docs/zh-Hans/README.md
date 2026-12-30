@@ -57,14 +57,25 @@
 | ⏪ **Rewind** | 在时间轴上回顾有日期的访问记录并导出视频。 |
 | 📷 **Maplight** | 根据照片拍摄位置绘制探索过的区域。 |
 | 🧭 **Movement** | 按需使用 iPhone 或 Apple Watch 记录路线和停留点。 |
-| 📥 **导入** | 保存前预览从带地理位置的照片、日历、行程文件和电子表格中获取的地点。 |
+| 📥 **[导入](#导入旅行记录)** | 保存前预览从带地理位置的照片、日历、行程文件和电子表格中获取的地点。 |
 | 🗓️ **旅行计划** | 按天安排停留点、备注、预估费用和 GPX 路线。 |
 | 👥 **好友** | 与好友对比地图，或通过链接分享所选部分。 |
 | 🔐 **Remote AI Access · MCP** | 选择助手可以读取的旅行数据和可以请求的更改。 |
 | 📍 **离线使用** | 离线搜索内置地点数据库。SwiftData 将旅行信息保存在设备上，可选择启用 iCloud 私密同步。 |
 | ⌚ **Apple Watch · Apple TV** | 在手腕上查看统计，在大屏幕上浏览已同步的旅程。 |
 
-备份和恢复旅行记录。详细地图图像和联网服务需要网络连接。
+详细地图图像和联网服务需要网络连接。
+
+## 导入旅行记录
+
+- [Apple Photos](https://mapsake.app/zh-hans/travel-map-from-photos) 或 [Immich](https://mapsake.app/zh-hans/import-from-immich) 中的照片可用于在地图上标出拍摄地点。
+- 从 [Flighty](https://mapsake.app/zh-hans/import-from-flighty) 的航班记录（CSV）中添加机场。
+- 从 [Been](https://mapsake.app/zh-hans/import-from-been) 的文本文件中导入去过的国家、地区和城市。
+- 从 [Tripsy](https://mapsake.app/zh-hans/import-from-tripsy) 的 ZIP 备份中添加城市和国家。
+
+[查看所有导入指南](https://mapsake.app/zh-hans/import-travel-history)
+
+使用 JSON 或 HTML 备份和恢复旅行记录。你还可以将地点导出为 CSV 或 Excel（`.xlsx`）文件，分享 PDF 旅行报告，或将 Mapsake 的文件保存为 ZIP 压缩包。
 
 ## 从源码构建
 

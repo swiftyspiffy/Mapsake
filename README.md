@@ -58,14 +58,25 @@ Start with one place. Search for a country, region, city or airport in Atlas, or
 | ⏪ **Rewind** | Replay dated visits on a timeline and export a video. |
 | 📷 **Maplight** | Turn photo locations into a map of the areas you’ve explored. |
 | 🧭 **Movement** | Record routes and stops on iPhone or Apple Watch when you choose. |
-| 📥 **Imports** | Review places from geotagged photos, calendars, trip files and spreadsheets before saving. |
+| 📥 **[Imports](#bring-your-travel-history)** | Review places from geotagged photos, calendars, trip files and spreadsheets before saving. |
 | 🗓️ **Trip planning** | Build a day-by-day itinerary with stops, notes, estimated costs and GPX routes. |
 | 👥 **Friends** | Compare maps with friends or share selected parts of your map by link. |
 | 🔐 **Remote AI Access · MCP** | Choose which travel data an assistant can read and which changes it can request. |
 | 📍 **Offline access** | Search the bundled place database offline. SwiftData stores your trips on your device. Private iCloud sync is optional. |
 | ⌚ **Apple Watch · Apple TV** | See quick totals on your wrist and browse synced trips on the big screen. |
 
-Back up and restore your trips. Detailed map imagery and connected services need a network connection.
+Detailed map imagery and connected services need a network connection.
+
+## Bring your travel history
+
+- [Apple Photos](https://mapsake.app/travel-map-from-photos) or [Immich](https://mapsake.app/import-from-immich) — Map the places where you took photos.
+- [Flighty](https://mapsake.app/import-from-flighty) — Add airports from a CSV flight log.
+- [Been](https://mapsake.app/import-from-been) — Import visited countries, regions and cities from a text file.
+- [Tripsy](https://mapsake.app/import-from-tripsy) — Add cities and countries from a ZIP backup.
+
+[Browse all import guides](https://mapsake.app/import-travel-history)
+
+Back up and restore your trips with JSON or HTML. Export places to CSV or Excel (`.xlsx`), share a PDF travel report, or save Mapsake’s files in a ZIP archive.
 
 ## Build from source
 

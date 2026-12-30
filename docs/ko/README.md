@@ -57,14 +57,25 @@
 | ⏪ **Rewind** | 날짜가 있는 방문 기록을 시간순으로 재생하고 동영상으로 내보내세요. |
 | 📷 **Maplight** | 사진을 촬영한 위치로 여행한 지역을 지도에 표시하세요. |
 | 🧭 **Movement** | 원할 때 iPhone이나 Apple Watch에서 경로와 정차 지점을 기록하세요. |
-| 📥 **가져오기** | 위치 정보가 있는 사진, 캘린더, 여행 파일, 스프레드시트에서 찾은 장소를 저장 전에 검토하세요. |
+| 📥 **[가져오기](#지난-여행-기록-가져오기)** | 위치 정보가 있는 사진, 캘린더, 여행 파일, 스프레드시트에서 찾은 장소를 저장 전에 검토하세요. |
 | 🗓️ **여행 계획** | 경유지, 메모, 예상 비용, GPX 경로로 일정을 일별로 구성하세요. |
 | 👥 **친구** | 친구와 지도를 비교하거나 선택한 부분만 링크로 공유하세요. |
 | 🔐 **Remote AI Access · MCP** | 도우미가 읽을 수 있는 여행 데이터와 요청 가능한 변경을 선택하세요. |
 | 📍 **오프라인** | 내장 데이터베이스에서 장소를 검색하세요. SwiftData가 여행을 기기에 저장하며 비공개 iCloud 동기화는 선택 사항입니다. |
 | ⌚ **Apple Watch · Apple TV** | 손목에서 통계를 확인하고 큰 화면으로 동기화된 여행을 둘러보세요. |
 
-여행 기록을 백업하고 복원하세요. 상세 지도와 연결 서비스에는 네트워크가 필요합니다.
+상세 지도와 연결 서비스에는 네트워크가 필요합니다.
+
+## 지난 여행 기록 가져오기
+
+- [Apple Photos](https://mapsake.app/ko/travel-map-from-photos) 또는 [Immich](https://mapsake.app/ko/import-from-immich) 사진의 위치 정보를 바탕으로 촬영 장소를 지도에 표시하세요.
+- [Flighty](https://mapsake.app/ko/import-from-flighty)의 비행 기록(CSV)에서 공항을 추가하세요.
+- [Been](https://mapsake.app/ko/import-from-been)의 텍스트 파일에서 방문한 국가, 지역, 도시를 가져오세요.
+- [Tripsy](https://mapsake.app/ko/import-from-tripsy)의 ZIP 백업에서 도시와 국가를 추가하세요.
+
+[가져오기 가이드 전체 보기](https://mapsake.app/ko/import-travel-history)
+
+JSON 또는 HTML 파일로 여행 기록을 백업하고 복원하세요. 장소 목록을 CSV나 Excel(`.xlsx`)로 내보내고, 여행 보고서를 PDF로 공유하거나 Mapsake 파일을 ZIP으로 압축해 저장할 수 있습니다.
 
 ## 소스에서 빌드하기
 

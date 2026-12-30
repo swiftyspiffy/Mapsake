@@ -57,14 +57,25 @@ Aloita yhdestä paikasta. Etsi Atlaksesta maa, alue, kaupunki tai lentoasema tai
 | ⏪ **Rewind** | Katsele päivättyjä käyntejä aikajanalla ja vie ne videoksi. |
 | 📷 **Maplight** | Näe kuvien sijainneista, millä alueilla olet liikkunut. |
 | 🧭 **Movement** | Tallenna halutessasi reitit ja pysähdykset iPhonella tai Apple Watchilla. |
-| 📥 **Tuonti** | Tarkista paikat sijaintitietoja sisältävistä kuvista, kalentereista, matkatiedostoista ja laskentataulukoista ennen tallentamista. |
+| 📥 **[Tuonti](#tuo-matkahistoriasi)** | Tarkista paikat sijaintitietoja sisältävistä kuvista, kalentereista, matkatiedostoista ja laskentataulukoista ennen tallentamista. |
 | 🗓️ **Matkasuunnittelu** | Suunnittele päivittäiset pysähdykset, muistiinpanot, kustannusarviot ja GPX-reitit. |
 | 👥 **Ystävät** | Vertaa karttoja ystävien kanssa tai jaa valitut osat linkillä. |
 | 🔐 **Remote AI Access · MCP** | Valitse, mitä tietoja avustaja saa lukea ja mitä muutoksia se voi pyytää. |
 | 📍 **Offline-käyttö** | Hae paikkoja ilman verkkoa. SwiftData tallentaa matkat laitteeseesi. Yksityinen iCloud-synkronointi on valinnainen. |
 | ⌚ **Apple Watch · Apple TV** | Tarkista luvut ranteesta ja selaa synkronoituja matkoja suurelta näytöltä. |
 
-Varmuuskopioi ja palauta matkasi. Tarkat karttakuvat ja verkkopalvelut edellyttävät yhteyttä.
+Tarkat karttakuvat ja verkkopalvelut edellyttävät yhteyttä.
+
+## Tuo matkahistoriasi
+
+- [Apple Photos](https://mapsake.app/fi/travel-map-from-photos) tai [Immich](https://mapsake.app/fi/import-from-immich) — Näytä kuviesi ottopaikat kartalla.
+- [Flighty](https://mapsake.app/fi/import-from-flighty) — Lisää lentoasemat lentopäiväkirjasi CSV-tiedostosta.
+- [Been](https://mapsake.app/fi/import-from-been) — Tuo tekstitiedostosta maat, alueet ja kaupungit, joissa olet käynyt.
+- [Tripsy](https://mapsake.app/fi/import-from-tripsy) — Lisää kaupungit ja maat ZIP-varmuuskopiosta.
+
+[Katso kaikki tuontiohjeet](https://mapsake.app/fi/import-travel-history)
+
+Varmuuskopioi ja palauta matkasi JSON- tai HTML-tiedoston avulla. Vie paikat CSV- tai Excel-tiedostoon (`.xlsx`), jaa matkaraportti PDF-muodossa tai tallenna Mapsaken tiedostot ZIP-arkistoon.
 
 ## Kääntäminen lähdekoodista
 
