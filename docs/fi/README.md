@@ -109,6 +109,11 @@ Pilvituonti edellyttää omia OAuth-asiakkaita. Lisää käänteinen Googlen asi
 
 [GoogleDriveConfig.swift](../../Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](../../Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
 
+## Näin Mapsake toimii
+
+- **[Paikkojen tunnistus ilman verkkoyhteyttä](https://mapsake.app/fi/blog/building-offline-travel-gazetteer)** — Mapsake tunnistaa valokuvien koordinaatteja vastaavat maat, alueet ja kaupungit laitteen oman tietokannan avulla.
+- **[Kuvien tuonnin jatkaminen (englanniksi)](https://mapsake.app/fi/blog/resumable-photo-imports-ios)** — Mapsake tallentaa edistymisen laitteelle, joten Apple Photos- tai Immich-kirjaston käsittely voi jatkua siitä, mihin se jäi.
+
 ## Testit
 
 Aja logiikka- ja käyttöliittymätestit iOS-simulaattorissa MapsakeBench-skeemalla ja Apple TV:n testit MapsakeTV-skeemalla. Suorita nämä tarkistukset projektin juuressa.

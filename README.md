@@ -110,6 +110,11 @@ Google Drive and Yandex Disk imports require your own OAuth clients. Register th
 
 [GoogleDriveConfig.swift](Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
 
+## How Mapsake works
+
+- **[Offline place lookup](https://mapsake.app/blog/building-offline-travel-gazetteer)** — Mapsake matches photo coordinates to countries, regions and cities using a database on your device.
+- **[Resumable photo imports](https://mapsake.app/blog/resumable-photo-imports-ios)** — Local checkpoints let an interrupted Apple Photos or Immich scan pick up where it left off.
+
 ## Tests
 
 Use MapsakeBench for logic and UI tests on an iOS simulator and MapsakeTV for Apple TV tests. Run these checks from the repository root.

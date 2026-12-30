@@ -109,6 +109,11 @@ xcodebuild -project Mapsake/Mapsake.xcodeproj \
 
 [GoogleDriveConfig.swift](../../Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](../../Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
 
+## Как работает Mapsake
+
+- **[Определение мест без интернета](https://mapsake.app/ru/blog/building-offline-travel-gazetteer)** — Mapsake определяет страну, регион и город по координатам снимка с помощью базы данных на устройстве.
+- **[Возобновление импорта фотографий (на английском)](https://mapsake.app/ru/blog/resumable-photo-imports-ios)** — Mapsake сохраняет ход сканирования на устройстве, чтобы после перерыва продолжить обработку фотографий из Apple Photos или Immich с того же места.
+
 ## Тесты
 
 Используйте MapsakeBench для тестов логики и интерфейса в симуляторе iOS и MapsakeTV для Apple TV. Запускайте проверки из корня репозитория.

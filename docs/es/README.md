@@ -109,6 +109,11 @@ Las importaciones de la nube requieren clientes OAuth propios. Registra el ID de
 
 [GoogleDriveConfig.swift](../../Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](../../Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
 
+## Cómo funciona Mapsake
+
+- **[Identificación de lugares sin conexión](https://mapsake.app/es/blog/building-offline-travel-gazetteer)** — Mapsake usa una base de datos en tu dispositivo para asociar las coordenadas de tus fotos con países, regiones y ciudades.
+- **[Cómo reanudar la importación de fotos (en inglés)](https://mapsake.app/es/blog/resumable-photo-imports-ios)** — Mapsake guarda el progreso en tu dispositivo para retomar el análisis de Apple Photos o Immich donde se interrumpió.
+
 ## Pruebas
 
 Usa MapsakeBench para las pruebas de lógica e interfaz en un simulador de iOS y MapsakeTV para Apple TV. Ejecuta estas comprobaciones desde la raíz del repositorio.

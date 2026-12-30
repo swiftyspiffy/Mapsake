@@ -109,6 +109,11 @@ xcodebuild -project Mapsake/Mapsake.xcodeproj \
 
 [GoogleDriveConfig.swift](../../Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](../../Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
 
+## Mapsake 的工作原理
+
+- **[离线识别地点](https://mapsake.app/zh-hans/blog/building-offline-travel-gazetteer)** · Mapsake 使用设备上的数据库，根据照片坐标确定拍摄地点所在的国家、地区和城市。
+- **[从中断处继续导入照片（英文）](https://mapsake.app/zh-hans/blog/resumable-photo-imports-ios)** · Mapsake 会在设备上保存进度，即使扫描 Apple Photos 或 Immich 照片时中断，也能从上次停下的地方继续。
+
 ## 测试
 
 使用 MapsakeBench 在 iOS 模拟器中测试逻辑和界面，使用 MapsakeTV 测试 Apple TV。在仓库根目录运行以下检查。

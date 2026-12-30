@@ -109,6 +109,11 @@ xcodebuild -project Mapsake/Mapsake.xcodeproj \
 
 [GoogleDriveConfig.swift](../../Mapsake/Mapsake/Services/GoogleDrive/GoogleDriveConfig.swift) · [YandexDiskOAuth.swift](../../Mapsake/Mapsake/Services/YandexDisk/YandexDiskOAuth.swift)
 
+## Mapsake の仕組み
+
+- **[オフラインでの場所の特定](https://mapsake.app/ja/blog/building-offline-travel-gazetteer)** · 端末内のデータベースを使い、写真の座標から国、地域、都市を特定します。
+- **[写真の読み込みを再開する仕組み（英語）](https://mapsake.app/ja/blog/resumable-photo-imports-ios)** · 進捗を端末に保存するので、Apple Photos や Immich のスキャンが中断されても、続きから再開できます。
+
 ## テスト
 
 iOS シミュレータでのロジックと UI のテストには MapsakeBench、Apple TV には MapsakeTV を使います。リポジトリのルートで以下を実行します。
