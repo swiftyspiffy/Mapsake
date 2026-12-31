@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Besuche auf der Weltkarte im Zeitverlauf" width="30%"></a>
 </p>
 
-<p align="center"><em>Beispielreisen in Mapsake 1.23.1. Wähle ein Bild zum Vergrößern aus.</em></p>
+<p align="center"><em>Beispielreisen in Mapsake. Wähle ein Bild zum Vergrößern aus.</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/de/rewind">Rewind ansehen</a> · <a href="https://mapsake.app/de/tools/travel-map-maker">Karte erstellen</a></strong>
@@ -62,6 +62,8 @@ Beginne mit einem Ort. Suche im Atlas nach einem Land, einer Region, einer Stadt
 | 📷 **Maplight** | Sieh anhand deiner Fotostandorte, welche Gebiete du erkundet hast. |
 | 🧭 **Movement** | Zeichne auf Wunsch Routen und Stopps mit iPhone oder Apple Watch auf. |
 | 📥 **[Import](#deine-bisherigen-reisen-importieren)** | Prüfe Orte aus Fotos mit Standortdaten, Kalendern, Reisedateien und Tabellen vor dem Speichern. |
+| 📝 **Reiseziellisten** | Gruppiere gespeicherte Orte unter „Nächste“ in Listen und erstelle aus einer Liste einen Reiseentwurf. |
+| 📅 **Wohnkalender** | Vergleiche erfasste und geplante Tage pro Land und sieh, wie sich ein weiterer Aufenthalt auf die Summe auswirkt. |
 | 🗓️ **Reiseplanung** | Plane jeden Tag mit Zwischenstopps, Notizen, Kostenschätzungen und GPX-Routen. |
 | 👥 **Freunde** | Vergleiche Karten mit Freunden oder teile ausgewählte Bereiche per Link. |
 | 🔐 **Remote AI Access · MCP** | Lege fest, welche Reisedaten ein Assistent lesen und welche Änderungen er anfordern darf. |
@@ -89,7 +91,7 @@ Mit JSON oder HTML kannst du deine Reisen sichern und wiederherstellen. Exportie
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

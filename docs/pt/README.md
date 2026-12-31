@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Linha do tempo das visitas no mapa" width="30%"></a>
 </p>
 
-<p align="center"><em>Viagens de exemplo no Mapsake 1.23.1. Selecione uma captura para ampliar.</em></p>
+<p align="center"><em>Viagens de exemplo no Mapsake. Selecione uma captura para ampliar.</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/pt/rewind">Ver Rewind</a> · <a href="https://mapsake.app/pt/tools/travel-map-maker">Criar um mapa</a></strong>
@@ -62,6 +62,8 @@ Comece com um lugar. Busque um país, região, cidade ou aeroporto no Atlas ou m
 | 📷 **Maplight** | Transforme os locais das fotos em um mapa das áreas exploradas. |
 | 🧭 **Movement** | Grave trajetos e paradas no iPhone ou Apple Watch quando quiser. |
 | 📥 **[Importação](#importe-seu-histórico-de-viagens)** | Confira os lugares de fotos georreferenciadas, calendários, arquivos de viagem e planilhas antes de salvar. |
+| 📝 **Listas de destinos** | Em “Próximo”, agrupe os lugares salvos em listas e transforme uma lista em um rascunho de viagem. |
+| 📅 **Calendário de residência** | Compare os dias registrados e planejados por país e veja como outra estadia mudaria o total. |
 | 🗓️ **Planejamento** | Planeje cada dia com paradas, notas, custos estimados e rotas GPX. |
 | 👥 **Amigos** | Compare mapas com amigos ou compartilhe partes do seu mapa por link. |
 | 🔐 **Remote AI Access · MCP** | Escolha os dados que o assistente pode ler e as alterações que pode solicitar. |
@@ -89,7 +91,7 @@ Use JSON ou HTML para fazer backup das suas viagens e restaurá-las. Exporte lug
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

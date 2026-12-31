@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Cronologia delle visite sulla mappa" width="30%"></a>
 </p>
 
-<p align="center"><em>Viaggi di esempio in Mapsake 1.23.1. Seleziona un’immagine per ingrandirla.</em></p>
+<p align="center"><em>Viaggi di esempio in Mapsake. Seleziona un’immagine per ingrandirla.</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/it/rewind">Guarda Rewind</a> · <a href="https://mapsake.app/it/tools/travel-map-maker">Crea una mappa</a></strong>
@@ -62,6 +62,8 @@ Inizia da un luogo. Cerca un paese, una regione, una città o un aeroporto in At
 | 📷 **Maplight** | Usa le posizioni delle foto per vedere sulla mappa le aree esplorate. |
 | 🧭 **Movement** | Registra percorsi e soste su iPhone o Apple Watch quando vuoi. |
 | 📥 **[Importazione](#importa-la-cronologia-dei-tuoi-viaggi)** | Controlla i luoghi da foto geolocalizzate, calendari, file di viaggio e fogli di calcolo prima di salvarli. |
+| 📝 **Elenchi di destinazioni** | In «Prossimo», raggruppa i luoghi salvati in elenchi e crea una bozza di viaggio da un elenco. |
+| 📅 **Calendario di residenza** | Confronta i giorni registrati e previsti per Paese e scopri come cambierebbe il totale con un altro soggiorno. |
 | 🗓️ **Pianificazione** | Organizza ogni giorno con tappe, note, costi stimati e percorsi GPX. |
 | 👥 **Amici** | Confronta le mappe con gli amici o condividi sezioni tramite link. |
 | 🔐 **Remote AI Access · MCP** | Scegli i dati che un assistente può leggere e le modifiche che può richiedere. |
@@ -89,7 +91,7 @@ Usa JSON o HTML per eseguire il backup dei viaggi e ripristinarli. Esporta i luo
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

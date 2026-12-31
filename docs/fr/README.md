@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Chronologie des visites sur la carte" width="30%"></a>
 </p>
 
-<p align="center"><em>Voyages fictifs dans Mapsake 1.23.1. Sélectionnez une capture pour l’agrandir.</em></p>
+<p align="center"><em>Voyages fictifs dans Mapsake. Sélectionnez une capture pour l’agrandir.</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/fr/rewind">Voir Rewind</a> · <a href="https://mapsake.app/fr/tools/travel-map-maker">Créer une carte</a></strong>
@@ -62,6 +62,8 @@ Commencez par un lieu. Cherchez un pays, une région, une ville ou un aéroport 
 | 📷 **Maplight** | Visualisez les zones explorées à partir des lieux de prise de vue de vos photos. |
 | 🧭 **Movement** | Enregistrez à la demande trajets et arrêts sur iPhone ou Apple Watch. |
 | 📥 **[Importation](#importez-votre-historique-de-voyages)** | Vérifiez les lieux issus de photos géolocalisées, calendriers, fichiers de voyage et feuilles de calcul avant de les enregistrer. |
+| 📝 **Listes de destinations** | Dans « Prochain », regroupez vos lieux enregistrés en listes et créez un projet de voyage à partir d’une liste. |
+| 📅 **Calendrier de résidence** | Comparez les jours passés et prévus par pays et voyez comment un autre séjour modifierait le total. |
 | 🗓️ **Planification** | Organisez chaque journée avec étapes, notes, coûts estimés et itinéraires GPX. |
 | 👥 **Amis** | Comparez vos cartes entre amis ou partagez certaines sections par lien. |
 | 🔐 **Remote AI Access · MCP** | Choisissez les données qu’un assistant peut lire et les modifications qu’il peut demander. |
@@ -89,7 +91,7 @@ Sauvegardez et restaurez vos voyages au format JSON ou HTML. Exportez vos lieux 
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

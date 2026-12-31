@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · 世界地图上的访问时间轴" width="30%"></a>
 </p>
 
-<p align="center"><em>Mapsake 1.23.1 中的示例行程。选择截图可查看大图。</em></p>
+<p align="center"><em>Mapsake 中的示例行程。选择截图可查看大图。</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/zh-hans/rewind">观看 Rewind</a> · <a href="https://mapsake.app/zh-hans/tools/travel-map-maker">制作旅行地图</a></strong>
@@ -62,6 +62,8 @@
 | 📷 **Maplight** | 根据照片拍摄位置绘制探索过的区域。 |
 | 🧭 **Movement** | 按需使用 iPhone 或 Apple Watch 记录路线和停留点。 |
 | 📥 **[导入](#导入旅行记录)** | 保存前预览从带地理位置的照片、日历、行程文件和电子表格中获取的地点。 |
+| 📝 **目的地列表** | 在“下一步”中将收藏的地点整理成列表，再从列表创建行程草稿。 |
+| 📅 **居住日历** | 按国家或地区对比已记录和计划停留的天数，查看再停留一段时间后总天数的变化。 |
 | 🗓️ **旅行计划** | 按天安排停留点、备注、预估费用和 GPX 路线。 |
 | 👥 **好友** | 与好友对比地图，或通过链接分享所选部分。 |
 | 🔐 **Remote AI Access · MCP** | 选择助手可以读取的旅行数据和可以请求的更改。 |
@@ -89,7 +91,7 @@
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

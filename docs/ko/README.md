@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · 세계 지도의 방문 기록" width="30%"></a>
 </p>
 
-<p align="center"><em>Mapsake 1.23.1의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
+<p align="center"><em>Mapsake의 예시 여행입니다. 스크린샷을 선택하면 확대됩니다.</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/ko/rewind">Rewind 보기</a> · <a href="https://mapsake.app/ko/tools/travel-map-maker">지도 만들기</a></strong>
@@ -62,6 +62,8 @@
 | 📷 **Maplight** | 사진을 촬영한 위치로 여행한 지역을 지도에 표시하세요. |
 | 🧭 **Movement** | 원할 때 iPhone이나 Apple Watch에서 경로와 정차 지점을 기록하세요. |
 | 📥 **[가져오기](#지난-여행-기록-가져오기)** | 위치 정보가 있는 사진, 캘린더, 여행 파일, 스프레드시트에서 찾은 장소를 저장 전에 검토하세요. |
+| 📝 **목적지 목록** | ‘다음’에서 저장한 장소를 목록으로 정리하고 목록을 바탕으로 여행 초안을 만드세요. |
+| 📅 **거주 달력** | 국가별로 기록된 체류 일수와 예정 일수를 비교하고 다음 체류로 합계가 어떻게 달라질지 확인하세요. |
 | 🗓️ **여행 계획** | 경유지, 메모, 예상 비용, GPX 경로로 일정을 일별로 구성하세요. |
 | 👥 **친구** | 친구와 지도를 비교하거나 선택한 부분만 링크로 공유하세요. |
 | 🔐 **Remote AI Access · MCP** | 도우미가 읽을 수 있는 여행 데이터와 요청 가능한 변경을 선택하세요. |
@@ -89,7 +91,7 @@ JSON 또는 HTML 파일로 여행 기록을 백업하고 복원하세요. 장소
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

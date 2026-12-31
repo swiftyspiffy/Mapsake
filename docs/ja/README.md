@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · 世界地図上の訪問履歴" width="30%"></a>
 </p>
 
-<p align="center"><em>Mapsake 1.23.1 のサンプル旅行。画像を選ぶと拡大できます。</em></p>
+<p align="center"><em>Mapsake のサンプル旅行。画像を選ぶと拡大できます。</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/ja/rewind">Rewind を見る</a> · <a href="https://mapsake.app/ja/tools/travel-map-maker">地図を作ってみる</a></strong>
@@ -62,6 +62,8 @@
 | 📷 **Maplight** | 写真の撮影場所から探索したエリアを地図に表示できます。 |
 | 🧭 **Movement** | 必要なときに iPhone や Apple Watch でルートと立ち寄り先を記録できます。 |
 | 📥 **[読み込み](#これまでの旅行記録を読み込む)** | 位置情報付き写真、カレンダー、旅行ファイル、表計算シートから取得した場所を保存前に確認できます。 |
+| 📝 **行き先リスト** | 「次」で保存した場所をリストにまとめ、リストから旅行の下書きを作成できます。 |
+| 📅 **居住カレンダー** | 国ごとに実際の滞在日数と予定日数を比較し、次の滞在で合計がどう変わるか確認できます。 |
 | 🗓️ **旅行計画** | 立ち寄り先、メモ、概算費用、GPX ルートを使って日ごとの予定を作れます。 |
 | 👥 **友達** | 友達と地図を比較したり、選んだ部分をリンクで共有したりできます。 |
 | 🔐 **Remote AI Access · MCP** | アシスタントが読める旅行データと要求できる変更を選べます。 |
@@ -89,7 +91,7 @@
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

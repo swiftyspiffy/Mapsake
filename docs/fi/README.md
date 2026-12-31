@@ -24,7 +24,7 @@
   <a href="../../screenshots/rewind.png"><img src="../../screenshots/rewind.png" alt="Rewind · Käynnit maailmankartalla aikajärjestyksessä" width="30%"></a>
 </p>
 
-<p align="center"><em>Esimerkkimatkoja Mapsaken versiossa 1.23.1. Suurenna kuva valitsemalla se.</em></p>
+<p align="center"><em>Esimerkkimatkoja Mapsakessa. Suurenna kuva valitsemalla se.</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/fi/rewind">Katso Rewind</a> · <a href="https://mapsake.app/fi/tools/travel-map-maker">Luo kartta</a></strong>
@@ -62,6 +62,8 @@ Aloita yhdestä paikasta. Etsi Atlaksesta maa, alue, kaupunki tai lentoasema tai
 | 📷 **Maplight** | Näe kuvien sijainneista, millä alueilla olet liikkunut. |
 | 🧭 **Movement** | Tallenna halutessasi reitit ja pysähdykset iPhonella tai Apple Watchilla. |
 | 📥 **[Tuonti](#tuo-matkahistoriasi)** | Tarkista paikat sijaintitietoja sisältävistä kuvista, kalentereista, matkatiedostoista ja laskentataulukoista ennen tallentamista. |
+| 📝 **Kohdelistat** | Ryhmittele tallennetut paikat listoiksi Seuraavaksi-näkymässä ja luo listasta matkaluonnos. |
+| 📅 **Asumiskalenteri** | Vertaa kirjattuja ja suunniteltuja päiviä maittain ja katso, miten uusi oleskelu muuttaisi päivien kokonaismäärää. |
 | 🗓️ **Matkasuunnittelu** | Suunnittele päivittäiset pysähdykset, muistiinpanot, kustannusarviot ja GPX-reitit. |
 | 👥 **Ystävät** | Vertaa karttoja ystävien kanssa tai jaa valitut osat linkillä. |
 | 🔐 **Remote AI Access · MCP** | Valitse, mitä tietoja avustaja saa lukea ja mitä muutoksia se voi pyytää. |
@@ -89,7 +91,7 @@ Varmuuskopioi ja palauta matkasi JSON- tai HTML-tiedoston avulla. Vie paikat CSV
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](../../Mapsake/Mapsake.xcodeproj)
 

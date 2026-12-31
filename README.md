@@ -25,7 +25,7 @@
   <a href="screenshots/rewind.png"><img src="screenshots/rewind.png" alt="Rewind · Timeline of visits on a world map" width="30%"></a>
 </p>
 
-<p align="center"><em>Sample trips in Mapsake 1.23.1. Select a screenshot to enlarge it.</em></p>
+<p align="center"><em>Sample trips in Mapsake. Select a screenshot to enlarge it.</em></p>
 
 <p align="center">
   <strong><a href="https://mapsake.app/rewind">Watch Rewind</a> · <a href="https://mapsake.app/tools/travel-map-maker">Try the map maker</a></strong>
@@ -63,6 +63,8 @@ Start with one place. Search for a country, region, city or airport in Atlas, or
 | 📷 **Maplight** | Turn photo locations into a map of the areas you’ve explored. |
 | 🧭 **Movement** | Record routes and stops on iPhone or Apple Watch when you choose. |
 | 📥 **[Imports](#bring-your-travel-history)** | Review places from geotagged photos, calendars, trip files and spreadsheets before saving. |
+| 📝 **Destination lists** | Group saved places into lists in Next, then turn a list into a draft trip. |
+| 📅 **Lived calendar** | Compare recorded and planned days by country and see how another stay would change your total. |
 | 🗓️ **Trip planning** | Build a day-by-day itinerary with stops, notes, estimated costs and GPX routes. |
 | 👥 **Friends** | Compare maps with friends or share selected parts of your map by link. |
 | 🔐 **Remote AI Access · MCP** | Choose which travel data an assistant can read and which changes it can request. |
@@ -90,7 +92,7 @@ Back up and restore your trips with JSON or HTML. Export places to CSV or Excel 
   <img src="https://img.shields.io/badge/Xcode-27.1%2B-1976c9?style=flat-square" alt="Xcode 27.1+">
 </p>
 
-**Mapsake 1.23.1** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
+**[Mapsake 1.24.0](https://github.com/swiftyspiffy/Mapsake/releases/tag/v1.24.0)** · Xcode 27.1+ · iOS / iPadOS 18.0+ · Mac Catalyst 26.3+ · watchOS 26.5+ · tvOS 26.5+
 
 [Mapsake.xcodeproj](Mapsake/Mapsake.xcodeproj)
 
