@@ -25,6 +25,7 @@ PLURALS = {
     "fi": {"one", "other"}, "bg": {"one", "other"},
 }
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?(?:[-+#0]*)(?:\d+|\*)?(?:\.\d+)?(?:hh|h|ll|l|L|z|j|t)?[diuoxXfFeEgGaAcCsSp@]")
+INTENT_PARAMETER = re.compile(r"\$\{[^{}]+\}")
 ENGLISH_WORD = re.compile(r"[A-Za-z]+")
 SCRIPTS = {
     "ja": re.compile(r"[\u3040-\u30ff\u3400-\u9fff]"),
@@ -153,6 +154,8 @@ def main() -> None:
                         errors.append(f"{path.name}: {key!r} contains an em dash for {locale}/{category}")
                     if not placeholders_match(source_placeholders, PLACEHOLDER.findall(value)):
                         errors.append(f"{path.name}: {key!r} changed placeholders for {locale}/{category}")
+                    if sorted(INTENT_PARAMETER.findall(source_value_for_category)) != sorted(INTENT_PARAMETER.findall(value)):
+                        errors.append(f"{path.name}: {key!r} changed shortcut parameters for {locale}/{category}")
                     if not escaped_percents_match(source_value_for_category, value):
                         errors.append(f"{path.name}: {key!r} changed escaped percent signs for {locale}/{category}")
                     if any(marker in value for marker in ("{{PH_", "<ph", "MAPSAKE_ITEM_", "MAPSAKE_ARGUMENT_")):

@@ -5,17 +5,31 @@ import unittest
 import validate_catalog
 
 
-class KoreanCatalogTests(unittest.TestCase):
+class LocalizedCatalogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        strings = json.loads(validate_catalog.CATALOGS[0].read_text())["strings"]
+        cls.strings = json.loads(validate_catalog.CATALOGS[0].read_text())["strings"]
         cls.ko = {
             key: entry["localizations"]["ko"]["stringUnit"]["value"]
-            for key, entry in strings.items()
+            for key, entry in cls.strings.items()
             if "stringUnit" in entry.get("localizations", {}).get("ko", {})
         }
 
-    def test_passport_rewind_is_playback(self):
+    def test_translations_keep_distinct_actions_and_notices(self):
+        for locale in validate_catalog.LOCALES:
+            with self.subTest(locale=locale):
+                def label(key):
+                    return self.strings[key]["localizations"][locale]["stringUnit"]["value"]
+
+                self.assertNotEqual(label("Rewind"), label("Undo"))
+                self.assertNotEqual(label("Lived"), label("Visited"))
+                self.assertNotEqual(label("Your Lived Passport"), label("Your Visited Passport"))
+                self.assertNotEqual(label("Homes"), label("Collections").rstrip(".。"))
+                self.assertNotIn(label("Ocean"), validate_catalog.LOCALES)
+                self.assertNotEqual(label("Full number and chip data removed"), "G20")
+                self.assertIn("iCloud", label("Full iCloud sync diagnostics included"))
+
+    def test_korean_passport_rewind_is_playback(self):
         self.assertIn(self.ko["Rewind"], self.ko["Rewind your map"])
         self.assertIn("돌아보기", self.ko["Rewind"])
         self.assertIn("동영상", self.ko["Create a video of your Rewind"])
