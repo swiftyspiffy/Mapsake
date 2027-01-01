@@ -1,7 +1,36 @@
 #!/usr/bin/env python3
+import json
 import unittest
 
 import validate_catalog
+
+
+class KoreanCatalogTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        strings = json.loads(validate_catalog.CATALOGS[0].read_text())["strings"]
+        cls.ko = {
+            key: entry["localizations"]["ko"]["stringUnit"]["value"]
+            for key, entry in strings.items()
+            if "stringUnit" in entry.get("localizations", {}).get("ko", {})
+        }
+
+    def test_passport_rewind_is_playback(self):
+        self.assertIn(self.ko["Rewind"], self.ko["Rewind your map"])
+        self.assertIn("돌아보기", self.ko["Rewind"])
+        self.assertIn("동영상", self.ko["Create a video of your Rewind"])
+        self.assertIn("거주", self.ko["Lived"])
+        self.assertNotEqual(self.ko["Your Lived Passport"], self.ko["Your Visited Passport"])
+        for key in ("Pin section", "Unpin section", "Pinned"):
+            self.assertIn("고정", self.ko[key])
+
+    def test_diagnostic_and_passport_notices_keep_their_subject(self):
+        # These notices previously received translations from adjacent catalog entries.
+        self.assertIn("iCloud", self.ko["Full iCloud sync diagnostics included"])
+        self.assertIn("여권 번호", self.ko["Full number and chip data removed"])
+        notice = next(v for k, v in self.ko.items() if k.startswith("The performance snapshot includes"))
+        for term in ("CPU", "사진", "여권", "포함되지 않"):
+            self.assertIn(term, notice)
 
 
 class CatalogPresentationTests(unittest.TestCase):

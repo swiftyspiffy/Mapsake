@@ -5884,7 +5884,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld 개 국가"
+            "value": "%lld개국"
           }
         },
         "pt": {
@@ -6893,7 +6893,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld 개의 대륙"
+                  "value": "%lld개 대륙"
                 }
               }
             }
@@ -7289,7 +7289,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld개 국가"
+                  "value": "%lld개국"
                 }
               }
             }
@@ -8101,7 +8101,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld개 국가 · 전체의 %2$lld%% (%3$@)"
+            "value": "%1$lld개국 · %3$@의 %2$lld%%"
           }
         },
         "pt": {
@@ -8763,7 +8763,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld개 국가, 전체의 %2$lld%% (%3$@)"
+            "value": "%1$lld개국, %3$@의 %2$lld%%"
           }
         },
         "pt": {
@@ -11984,7 +11984,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%2$@에 더 많은 %1$lld개 국가가 있습니다"
+                  "value": "%2$@까지 %1$lld개국 남음"
                 }
               }
             }
@@ -12697,7 +12697,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld / %lld 개 정확"
+            "value": "%2$lld개 중 %1$lld개 정답"
           }
         },
         "pt": {
@@ -12943,7 +12943,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld장의 사진 중 %2$lld장을 분석했습니다"
+            "value": "사진 %2$lld장 중 %1$lld장 분석 완료"
           }
         },
         "pt": {
@@ -13019,7 +13019,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld개의 위치 중 %lld개가 정확합니다"
+            "value": "%2$lld개 중 %1$lld개의 순서가 맞습니다"
           }
         },
         "pt": {
@@ -13095,7 +13095,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld개의 위치 중 %lld개가 정확합니다"
+            "value": "%2$lld개 중 %1$lld개 순서 정답"
           }
         },
         "pt": {
@@ -13177,7 +13177,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld개 중 약 %2$lld개를 달성했습니다"
+            "value": "%2$lld곳 중 %1$lld곳 방문"
           }
         },
         "pt": {
@@ -13259,7 +13259,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld개 중 %2$lld개를 해제했습니다"
+            "value": "%2$lld개 중 %1$lld개 달성"
           }
         },
         "pt": {
@@ -19051,7 +19051,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld%% of %2$@"
+            "value": "%2$@의 %1$lld%%"
           }
         },
         "pt": {
@@ -41672,7 +41672,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@에서 추가됨"
           }
         },
         "pt": {
@@ -45743,7 +45743,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@ 전역"
           }
         },
         "pt": {
@@ -51325,7 +51325,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@ 재방문"
           }
         },
         "pt": {
@@ -62831,7 +62831,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문 기록 내보내기"
+            "value": "Been 내보내기 파일"
           }
         },
         "pt": {
@@ -62983,7 +62983,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문 기록 가져오기 기능은 이제 국가 이름과 도시 이름이 동일한 경우에도 올바른 국가 및 도시 이름을 유지합니다."
+            "value": "이제 Been에서 가져올 때 국가와 도시 이름이 같아도 올바른 국기와 표준 도시 이름이 유지됩니다."
           }
         },
         "pt": {
@@ -63059,7 +63059,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문 기록 가져오기 기능은 기존 데이터를 덮어쓰지 않고 더 많은 도시 및 지역 이름을 인식합니다. Mapsake는 이전 형식의 장소 식별자를 안전하게 읽으며, 백업 보호된 중복 검사를 통해 명시적으로 승인한 호환 가능한 복사본만 결합합니다."
+            "value": "Been에서 가져올 때 기존 기록을 변경하지 않고 더 많은 도시와 지역 이름을 인식합니다. Mapsake는 이전 형식의 장소 식별자를 안전하게 읽고, 백업 후 중복 항목을 검토할 때 직접 승인한 호환 항목만 병합합니다."
           }
         },
         "pt": {
@@ -63135,7 +63135,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지원 앱"
+            "value": "Been 가져오기 지원"
           }
         },
         "pt": {
@@ -63211,7 +63211,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이전 방문 기록을 다시 가져와 인식합니다."
+            "value": "Been에서 다시 가져올 때 기존 방문 기록 인식"
           }
         },
         "pt": {
@@ -70329,7 +70329,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘결합됨’ 합계는 이제 방문했거나 거주한 장소만 셉니다."
+            "value": "이제 ‘통합’ 보기의 합계에는 방문하거나 거주한 장소만 포함됩니다."
           }
         },
         "pt": {
@@ -87291,7 +87291,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@ 도시 옵션"
           }
         },
         "pt": {
@@ -93711,7 +93711,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "결합됨"
+            "value": "통합"
           }
         },
         "pt": {
@@ -93939,7 +93939,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여행 지도 결합"
+            "value": "통합 여행 지도"
           }
         },
         "pt": {
@@ -99602,7 +99602,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "대륙들"
+            "value": "대륙"
           }
         },
         "pt": {
@@ -104524,7 +104524,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "나라"
+            "value": "국가"
           }
         },
         "pt": {
@@ -108130,7 +108130,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "당신의 Rewind 비디오를 만듭니다."
+            "value": "여행 동영상 만들기"
           }
         },
         "pt": {
@@ -109118,7 +109118,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "동영상 생성 중"
+            "value": "동영상 만드는 중"
           }
         },
         "pt": {
@@ -109194,7 +109194,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "귀하의 동영상 생성 중 %@"
+            "value": "동영상 만드는 중 %@"
           }
         },
         "pt": {
@@ -117478,7 +117478,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@ 삭제"
           }
         },
         "pt": {
@@ -125647,7 +125647,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "미리보기 가져오기가 완료되었습니다."
+            "value": "가져오기 검사 통과"
           }
         },
         "pt": {
@@ -125723,7 +125723,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "미리보기 가져오기 확인"
+            "value": "가져오기 미리보기 결과"
           }
         },
         "pt": {
@@ -129143,7 +129143,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@ 수정"
           }
         },
         "pt": {
@@ -136997,7 +136997,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "제외하면 이 장소가 사진 필터의 제외 목록에 추가되고 사진 지도가 재구축됩니다. 장치를 비활성화하면 모든 사진이 삭제됩니다. 둘 다 \"기록\" 또는 \"사진 필터\"에서 되돌릴 수 있습니다."
+            "value": "장소를 제외하면 사진 필터의 제외 목록에 추가되고 사진 지도가 다시 만들어집니다. 기기를 비활성화하면 해당 기기의 사진이 모두 지도에서 제외됩니다. 두 설정 모두 ‘기록’의 사진 필터에서 되돌릴 수 있습니다."
           }
         },
         "pt": {
@@ -137225,7 +137225,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "사진 삭제"
+            "value": "지도에서 제외"
           }
         },
         "pt": {
@@ -137301,7 +137301,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 사진을 내 지도에서 삭제하시겠습니까?"
+            "value": "이 사진을 지도에서 제외할까요?"
           }
         },
         "pt": {
@@ -138607,7 +138607,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "되돌아보기에서 여행 기록을 다시 살펴보세요."
+            "value": "‘여행 돌아보기’에서 지난 여행을 다시 만나 보세요."
           }
         },
         "pt": {
@@ -155296,7 +155296,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@부터"
           }
         },
         "pt": {
@@ -156208,7 +156208,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "전체 iCloud 동기화 진단 기능 포함"
+            "value": "NATO 전 회원국"
           }
         },
         "pt": {
@@ -156361,7 +156361,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "번호 및 칩 데이터 완전히 삭제됨"
+            "value": "iCloud 동기화 진단 정보 전체 포함"
           }
         },
         "pt": {
@@ -156589,7 +156589,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "G20"
+            "value": "여권 번호는 일부만 표시되며 칩 데이터는 제외됩니다"
           }
         },
         "pt": {
@@ -156665,7 +156665,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "게임 완료"
+            "value": "G20"
           }
         },
         "pt": {
@@ -156969,7 +156969,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "게임 추천"
+            "value": "게임 완료"
           }
         },
         "pt": {
@@ -157045,7 +157045,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "게임은 최소 두 개의 사진이 찍힌 장소가 필요합니다. 여행 순서는 저장되거나 추론된 여행에서 가져온 세 개의 날짜가 포함된 사진이 필요합니다. Apple Photos 및 Immich를 지원합니다."
+            "value": "게임 제안"
           }
         },
         "pt": {
@@ -157121,7 +157121,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "게임은 여행 기록을 읽지만 변경하지 않습니다. 사진은 이 장치에 저장됩니다. 네트워크 퀴즈는 항상 선택 사항입니다."
+            "value": "게임을 하려면 사진을 찍은 여행지가 두 곳 이상 있어야 합니다. 여행 순서 맞히기에는 직접 저장하거나 자동으로 감지된 한 여행에서 찍은 사진이 세 장 이상 필요하며, 각 사진에 촬영 날짜가 있어야 합니다. Apple 사진 앱과 Immich를 지원합니다."
           }
         },
         "pt": {
@@ -157197,7 +157197,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "정원"
+            "value": "게임에서는 여행 기록을 읽기만 하며 사진은 이 기기에 그대로 남습니다. 네트워크를 사용하는 퀴즈는 직접 선택한 경우에만 활성화됩니다."
           }
         },
         "pt": {
@@ -157363,7 +157363,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "일시 정지는 명시적으로 표시됩니다. 교통 정보는 추정치이며 수정하지 않으면 변경할 수 없습니다."
+            "value": "기록이 없는 구간은 따로 표시됩니다. 직접 수정하지 않은 이동 수단은 추정값입니다."
           }
         },
         "pt": {
@@ -157439,7 +157439,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지리 정보 없음"
+            "value": "정원"
           }
         },
         "pt": {
@@ -157515,7 +157515,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gazetteer ID."
+            "value": "지명 사전 ID"
           }
         },
         "pt": {
@@ -157591,7 +157591,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "일반"
+            "value": "지명 사전을 사용할 수 없습니다"
           }
         },
         "pt": {
@@ -157667,7 +157667,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "템플릿 생성"
+            "value": "일반"
           }
         },
         "pt": {
@@ -157819,7 +157819,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "샘플에서 템플릿 생성"
+            "value": "템플릿 생성"
           }
         },
         "pt": {
@@ -157895,7 +157895,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "생성된 템플릿은 날짜, 시간, 타임스탬프, 스프레드시트 및 API의 일반적인 형식을 자동으로 인식합니다."
+            "value": "샘플로 템플릿 생성"
           }
         },
         "pt": {
@@ -158047,7 +158047,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "유전체학"
+            "value": "생성된 템플릿은 일반적인 날짜, 시간, 타임스탬프, 스프레드시트 및 API 형식을 자동으로 인식합니다."
           }
         },
         "pt": {
@@ -158123,7 +158123,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next"
+            "value": "유전체학"
           }
         },
         "pt": {
@@ -171342,7 +171342,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld%%의 %2$@를 방문했습니다."
+            "value": "%2$@의 %1$lld%%를 여행했어요"
           }
         },
         "pt": {
@@ -174466,7 +174466,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@에서 가져오기"
           }
         },
         "pt": {
@@ -177160,7 +177160,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@에서 가져옴"
           }
         },
         "pt": {
@@ -185472,7 +185472,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@(으)로 이동"
           }
         },
         "pt": {
@@ -193911,7 +193911,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문한 곳"
+            "value": "거주"
           }
         },
         "pt": {
@@ -193987,7 +193987,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문한 곳 + 다음 목적지"
+            "value": "거주 + 다음 목적지"
           }
         },
         "pt": {
@@ -194063,7 +194063,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문한 곳 상세 정보"
+            "value": "거주 상세 정보"
           }
         },
         "pt": {
@@ -195770,7 +195770,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지역 사진"
+            "value": "이 기기의 사진"
           }
         },
         "pt": {
@@ -211032,7 +211032,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@(으)로 표시"
           }
         },
         "pt": {
@@ -212248,7 +212248,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문한 장소를 몇 개 표시하면 Rewind가 지도를 생성된 순서대로 재생합니다."
+            "value": "방문한 장소를 표시하면 방문 순서대로 지도에 나타납니다."
           }
         },
         "pt": {
@@ -212483,7 +212483,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "표시됨 %@"
+            "value": "%@(으)로 표시됨"
           }
         },
         "pt": {
@@ -216410,7 +216410,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@와(과) 병합"
           }
         },
         "pt": {
@@ -225360,7 +225360,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "제 지도 (순서대로 그리기)"
+            "value": "여행 순서대로 그린 나의 지도"
           }
         },
         "pt": {
@@ -230537,7 +230537,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다음 세부 정보"
+            "value": "다음 여행지 상세 정보"
           }
         },
         "pt": {
@@ -235823,7 +235823,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아직 방문한 장소가 없습니다"
+            "value": "아직 거주한 장소가 없습니다"
           }
         },
         "pt": {
@@ -242366,7 +242366,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지금은 안 됨"
+            "value": "나중에"
           }
         },
         "pt": {
@@ -243506,7 +243506,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "드라이 임포트 시에는 아무 것도 추가되지 않습니다. Mapsake는 파일을 템플릿과 비교하고, 각 행을 확인한 후 샘플을 보여줍니다."
+            "value": "미리보기에서는 아무것도 추가되지 않습니다. Mapsake가 파일을 템플릿과 비교하고 모든 행을 검사한 후 일부 행을 예시로 보여 줍니다."
           }
         },
         "pt": {
@@ -243734,7 +243734,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아직 되감을 내용이 없습니다."
+            "value": "아직 돌아볼 여행 기록이 없습니다"
           }
         },
         "pt": {
@@ -244570,7 +244570,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "OPEC: 석유수출국기구는 주요 수출국 간의 석유 생산 정책을 조정하여 가격에 영향을 미치는 기구입니다."
+            "value": "OPEC"
           }
         },
         "pt": {
@@ -244646,7 +244646,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "천문대"
+            "value": "석유 수출국 기구(OPEC)는 주요 수출국의 석유 생산 정책을 조율해 유가에 영향을 미칩니다."
           }
         },
         "pt": {
@@ -244722,7 +244722,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "바다"
+            "value": "천문대"
           }
         },
         "pt": {
@@ -244881,7 +244881,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "ru"
+            "value": "바다"
           }
         },
         "pt": {
@@ -246642,7 +246642,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘의 추억은 거주했던 장소를 존중합니다."
+            "value": "‘오늘의 추억’에서 거주지 제외"
           }
         },
         "pt": {
@@ -260801,7 +260801,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passport 카드에는 스캔 가능한 Mapsake 코드가 포함되어 있으며, Globe 및 Rewind 동영상은 명확한 다운로드 안내 화면으로 끝납니다."
+            "value": "이제 여권 카드에 스캔할 수 있는 Mapsake 코드가 표시됩니다. 지구본 동영상과 ‘여행 돌아보기’ 동영상 끝에는 앱 다운로드 안내 카드가 나옵니다."
           }
         },
         "pt": {
@@ -261265,7 +261265,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passport 세부 정보"
+            "value": "여권 정보"
           }
         },
         "pt": {
@@ -261888,7 +261888,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passport 스탬프"
+            "value": "여권 스탬프"
           }
         },
         "pt": {
@@ -271498,7 +271498,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "도시를 핀으로 표시"
+            "value": "도시를 상단에 고정"
           }
         },
         "pt": {
@@ -271650,7 +271650,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "줌 레벨을 핀으로 표시"
+            "value": "핀 표시 확대 수준"
           }
         },
         "pt": {
@@ -274165,7 +274165,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "거주했던 장소."
+            "value": "거주한 곳"
           }
         },
         "pt": {
@@ -308947,7 +308947,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "되돌리기"
+            "value": "여행 돌아보기"
           }
         },
         "pt": {
@@ -309023,7 +309023,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지도 변경 사항 되돌리기"
+            "value": "지도에서 여행 돌아보기"
           }
         },
         "pt": {
@@ -311096,7 +311096,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "데이터 가져오기 오류"
+            "value": "가져오기 미리보기"
           }
         },
         "pt": {
@@ -324670,7 +324670,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여행 카드, 스탬프, Body Clock, 세계 시간, 그리고 연간 요약을 확인하세요. 여권 스캔은 선택 사항이며, 오프라인으로 기기에 저장됩니다."
+            "value": "여행 카드, 스탬프, 생체 시계, 세계 시계와 연도별 ‘여행 돌아보기’를 확인하세요. 여권 칩은 원하는 경우에만 오프라인으로 스캔하며, 스캔한 정보는 이 기기에만 저장됩니다."
           }
         },
         "pt": {
@@ -333278,7 +333278,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "당신의 통계, 희귀도 점수, 그리고 바디 클록(당신의 인생에 대한 제트랙 기록)을 공유할 수 있는 카드입니다. 실제 여권 스탬프를 갤러리에 스캔하고, 지도를 시간 역행하여 보여주며, 회전하는 지구 영상을 공유하세요."
+            "value": "여행 통계와 희귀도 점수, 시차 적응 기록을 담은 생체 시계 카드를 공유하세요. 실제 여권에 찍힌 스탬프를 스캔해 모으고, ‘여행 돌아보기’에서 지난 여행을 지도에서 다시 보거나 회전하는 지구본 동영상을 공유할 수 있습니다."
           }
         },
         "pt": {
@@ -340047,7 +340047,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@"
+            "value": "%@부터"
           }
         },
         "pt": {
@@ -340427,7 +340427,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "건너뜀"
+            "value": "불러올 수 없는 여행 건너뛰기"
           }
         },
         "pt": {
@@ -340503,7 +340503,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지도 그리기"
+            "value": "건너뜀"
           }
         },
         "pt": {
@@ -340731,7 +340731,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "스카이라인"
+            "value": "Skratch 지도"
           }
         },
         "pt": {
@@ -340883,7 +340883,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "느리게"
+            "value": "스카이라인"
           }
         },
         "pt": {
@@ -341035,7 +341035,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "슬로우 노마드"
+            "value": "느리게"
           }
         },
         "pt": {
@@ -341111,7 +341111,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "작은 디테일, 더 부드러운 여행"
+            "value": "느긋한 여행자"
           }
         },
         "pt": {
@@ -341187,7 +341187,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "스마트 컬렉션"
+            "value": "작은 개선으로 더 편해진 여행"
           }
         },
         "pt": {
@@ -341498,7 +341498,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "더욱 스마트한 날짜 및 시간 감지"
+            "value": "스마트 모음"
           }
         },
         "pt": {
@@ -341574,7 +341574,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "더욱 스마트한 가져오기 및 강력한 아틀라스"
+            "value": "더 정확해진 날짜 및 시간 인식"
           }
         },
         "pt": {
@@ -341650,7 +341650,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "동기화 중"
+            "value": "더 똑똑해진 가져오기와 더 강력해진 지도"
           }
         },
         "pt": {
@@ -347324,7 +347324,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "도장"
+            "value": "스탬프"
           }
         },
         "pt": {
@@ -350462,7 +350462,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@에서 가져온 사진 가져오기 중단"
+            "value": "%@에서 촬영한 사진 제외"
           }
         },
         "pt": {
@@ -355404,7 +355404,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "위의 렌즈, 지역 및 연도를 변경하여 여권을 사용자 정의합니다."
+            "value": "위에서 보기 방식, 지역, 연도를 선택해 여권에 표시할 내용을 바꿔 보세요."
           }
         },
         "pt": {
@@ -356634,7 +356634,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "소요 시간"
+            "value": "체류 시간"
           }
         },
         "pt": {
@@ -357394,7 +357394,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "태그, 평점 및 레이블은 Mapsake의 개인 정보입니다. 사진을 변경하지 않습니다."
+            "value": "태그, 평점 및 레이블"
           }
         },
         "pt": {
@@ -357470,7 +357470,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "사진 찍기"
+            "value": "태그, 평점 및 레이블은 Mapsake에만 저장되는 비공개 정보입니다. 사진 원본은 변경되지 않습니다."
           }
         },
         "pt": {
@@ -357546,7 +357546,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "스탬프 사진을 찍거나 라이브러리에서 선택하세요. 해당 국가를 제안해 드립니다."
+            "value": "사진 찍기"
           }
         },
         "pt": {
@@ -357622,7 +357622,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여행 기록을 남겨보세요."
+            "value": "스탬프 사진을 찍거나 사진 보관함에서 선택하세요. 해당 국가를 추천해 드립니다."
           }
         },
         "pt": {
@@ -357850,7 +357850,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 링크를 복사"
+            "value": "이 링크 되찾기"
           }
         },
         "pt": {
@@ -371332,7 +371332,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "국가 세부 정보를 처음 열 때, Mapsake는 현재 수도의 날씨 정보를 표시할지 묻습니다. 날씨 정보는 사용자가 허용할 때까지 비활성화되며, 수도의 좌표만 Open-Meteo에 전송되고,"
+            "value": "국가 정보를 처음 열면 수도의 현재 날씨를 표시할지 묻습니다. 허용하기 전까지는 날씨가 표시되지 않으며, 허용하면 앱에 내장된 수도 좌표만 Open-Meteo로 전송합니다. ‘나중에’를 선택하면 다시 묻지 않습니다."
           }
         },
         "pt": {
@@ -371408,7 +371408,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지금은 안 함"
+            "value": "이름이 모두 ‘스탄’으로 끝나는 중앙아시아의 다섯 공화국은 중국, 러시아, 중동을 잇는 옛 실크로드에 자리하고 있습니다."
           }
         },
         "pt": {
@@ -371484,7 +371484,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "옵션을 기억하여 다시 묻지 않습니다."
+            "value": "유엔 안전보장이사회 상임이사국인 중국, 프랑스, 러시아, 영국, 미국은 각각 안보리 결의안에 대한 거부권을 갖고 있습니다."
           }
         },
         "pt": {
@@ -371560,7 +371560,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "중앙아시아의 5개 공화국은 모두 '-스탄'으로 끝나며, 중국, 러시아, 중동을 잇는 역사적인 실크로드에 위치합니다."
+            "value": "영국의 배비지와 튜링, 독일의 추제, 미국의 에니악과 트랜지스터가 현대 컴퓨팅의 기초를 마련했습니다."
           }
         },
         "pt": {
@@ -371636,7 +371636,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "유엔 안전보장이사회 상임이사국(중국, 프랑스, 러시아, 영국, 미국)은 각자 안보리 결의안에 대한 거부권을 가지고 있습니다."
+            "value": "머리글 행 번호는 1 이상이어야 합니다."
           }
         },
         "pt": {
@@ -371788,7 +371788,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "컴퓨팅의 기초는 영국(배비지, 튜링), 독일(추제), 미국(ENIAC, 트랜지스터)에서 확립되었습니다."
+            "value": "iCloud 확인 중 안전을 위해 설정된 한도인 20,000건을 초과했습니다."
           }
         },
         "pt": {
@@ -372023,7 +372023,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "헤더 행은 1개 이상이어야 합니다."
+            "value": "인터넷은 ARPANET과 같은 미국의 연구 네트워크에서 발전했고, 월드 와이드 웹은 1989년 스위스의 CERN에서 탄생했습니다."
           }
         },
         "pt": {
@@ -372099,7 +372099,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "iCloud 인증이 안전 제한인 20,000건의 기록을 초과했습니다."
+            "value": "지금까지 겪은 시차, 지나온 시간대 수, 가장 길었던 하루, 머물렀던 시간대를 새 여권 카드 세 장으로 확인하세요."
           }
         },
         "pt": {
@@ -372175,7 +372175,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "인터넷은 ARPANET과 같은 미국의 연구 네트워크에서 발전했으며, 월드 와이드 웹은 1989년 스위스의 CERN에서 발명되었습니다."
+            "value": "이제 앱을 실행할 때 뒤에서 지도를 준비하는 동안에도 애니메이션이 부드럽게 재생됩니다."
           }
         },
         "pt": {
@@ -372334,7 +372334,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "당신의 삶의 시차 기록: 시차 시간, 경유한 시간대 수, 가장 긴 하루, 그리고 당신이 머물렀던 지구의 시간대. 새로운 여권 카드 3장."
+            "value": "위치는 저장되었지만 아직 사진을 새로 고칠 수 없습니다."
           }
         },
         "pt": {
@@ -372410,7 +372410,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이제 앱이 실행되는 동안 Atlas가 준비되는 동안 애니메이션이 부드럽게 유지됩니다."
+            "value": "이제 최소화된 지도 생성 말풍선이 손가락을 따라 움직여 화면을 가리지 않는 곳으로 쉽게 옮길 수 있습니다."
           }
         },
         "pt": {
@@ -372790,7 +372790,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "축소된 지도 뷰어는 이제 드래그할 때 손가락을 따라 움직이므로, 치우기가 더 쉬워졌습니다."
+            "value": "가져온 후 다음 단계"
           }
         },
         "pt": {
@@ -372949,7 +372949,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "가장 먼저 잠금 해제가 되는 다음 국가"
+            "value": "여권을 저장할 수 없습니다. 기존 여권 정보는 변경되지 않았습니다."
           }
         },
         "pt": {
@@ -373025,7 +373025,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "가져오기 후의 다음 단계"
+            "value": "성능 스냅샷에는 최근 CPU 사용량, 기기 발열 상태, 배터리 잔량, 메모리 사용량, 사용 중인 화면 정보 및 프레임 처리 시간이 포함됩니다. 아래에서 다른 진단 옵션을 별도로 켜지 않는 한 위치, 사진, 여권 정보, 여행 기록 및 친구 정보는 포함되지 않습니다."
           }
         },
         "pt": {
@@ -373101,7 +373101,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여권을 저장할 수 없습니다. 기존 여권 데이터는 변경되지 않았습니다. ,"
+            "value": "사진 색인을 지웠습니다. 다시 만들려면 ‘기록’에서 ‘사진에서 위치 추가’를 실행하세요."
           }
         },
         "pt": {
@@ -380490,7 +380490,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이것은 귀하의 링크입니다. 저장하세요."
+            "value": "이전에 사용하던 링크입니다. 다시 사용할 수 있습니다."
           }
         },
         "pt": {
@@ -381877,7 +381877,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 사진은 더 이상 지도상의 장소 수에 포함되지 않습니다. 사진 라이브러리에는 남아 있으며, 이 사진만으로 지도에 유지되었던 장소는 삭제됩니다."
+            "value": "이 사진은 사진 보관함에 그대로 남지만 지도에는 반영되지 않습니다. 이 사진만을 근거로 표시된 장소는 지도에서 사라집니다."
           }
         },
         "pt": {
@@ -384441,7 +384441,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "소요 시간"
+            "value": "체류 시간"
           }
         },
         "pt": {
@@ -384980,7 +384980,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "머무른 시간"
+            "value": "체류 시간"
           }
         },
         "pt": {
@@ -401576,7 +401576,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "취소"
+            "value": "실행 취소"
           }
         },
         "pt": {
@@ -403785,7 +403785,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "도시 핀 제거"
+            "value": "도시 고정 해제"
           }
         },
         "pt": {
@@ -421584,7 +421584,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문 기록 내보내기"
+            "value": "Visited 내보내기 파일"
           }
         },
         "pt": {
@@ -421660,7 +421660,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문한 장소 가져오기"
+            "value": "Visited 가져오기"
           }
         },
         "pt": {
@@ -423790,7 +423790,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지도가 그려지는 과정을 순서대로 보면서, 시간을 거슬러 올라가 동영상으로 공유할 수 있습니다."
+            "value": "여행한 순서대로 지도가 채워지는 모습을 보세요. 슬라이더로 원하는 연도까지 이동하고 동영상으로 공유할 수 있습니다."
           }
         },
         "pt": {
@@ -433947,7 +433947,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "년"
+            "value": "연도"
           }
         },
         "pt": {
@@ -435391,7 +435391,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld개 중 %lld개를 맞히셨습니다. 최고 점수는 %lld%%이며, 총 %lld번의 게임에서 기록되었습니다."
+            "value": "%2$lld개 중 %1$lld개를 맞혔습니다. 총 %4$lld번의 게임에서 최고 정답률은 %3$lld%%입니다."
           }
         },
         "pt": {
@@ -435701,7 +435701,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld개 국가를 %2$@까지 방문하고 싶습니다."
+            "value": "%2$@에서 방문하고 싶은 나라는 %1$lld개국입니다."
           }
         },
         "pt": {
@@ -436561,7 +436561,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld개 국가에서 %2$@년 동안 거주했습니다."
+            "value": "%2$@에서 %1$lld개국에 거주했습니다."
           }
         },
         "pt": {
@@ -436795,7 +436795,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld개 국가를 %2$@까지 방문했습니다."
+            "value": "%2$@에서 %1$lld개국을 방문했습니다."
           }
         },
         "pt": {
@@ -436877,7 +436877,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "전 세계 %3$lld개 대륙 중 %2$lld%%에 해당하는 %1$lld개 국가를 방문했습니다."
+            "value": "%3$lld개 대륙에 걸쳐 %1$lld개국을 방문했습니다. 전 세계 국가의 %2$lld%%입니다."
           }
         },
         "pt": {
@@ -437105,7 +437105,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "당신의 통합 여권."
+            "value": "통합 여권"
           }
         },
         "pt": {
@@ -437181,7 +437181,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "당신이 방문한 곳들의 여권."
+            "value": "거주지 여권"
           }
         },
         "pt": {
@@ -437333,7 +437333,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다음 여행지를 위한 여권."
+            "value": "다음 여행지 여권"
           }
         },
         "pt": {
@@ -438176,7 +438176,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "당신이 방문한 곳들의 여권."
+            "value": "방문지 여권"
           }
         },
         "pt": {
@@ -440643,7 +440643,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "사용자님이 거주했던 장소들."
+            "value": "거주한 장소"
           }
         },
         "pt": {
@@ -446252,7 +446252,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "당신의 동영상이 준비되었습니다."
+            "value": "동영상 준비 완료"
           }
         },
         "pt": {
@@ -446404,7 +446404,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방문한 장소."
+            "value": "방문한 장소"
           }
         },
         "pt": {
@@ -447634,7 +447634,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "결합"
+            "value": "통합"
           }
         },
         "pt": {
@@ -451214,7 +451214,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "제가 살았던 곳"
+            "value": "거주"
           }
         },
         "pt": {
@@ -454524,7 +454524,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "소요 시간"
+            "value": "체류 시간"
           }
         },
         "pt": {
@@ -465759,7 +465759,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "섹션 숨기기"
+            "value": "섹션 고정 해제"
           }
         },
         "pt": {
@@ -465841,7 +465841,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "섹션 표시"
+            "value": "섹션을 상단에 고정"
           }
         },
         "pt": {
@@ -466005,7 +466005,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "숨겨진 섹션은 맨 위에 표시됩니다. 비어 있는 섹션은 표시할 내용이 있을 때까지 해당 위치에 유지됩니다. 이 레이아웃은 iCloud를 통해 모든 장치에서 공유됩니다."
+            "value": "고정한 섹션은 항상 맨 위에 표시됩니다. 빈 섹션은 순서가 유지되며 표시할 내용이 생기면 나타납니다. 이 레이아웃은 iCloud를 통해 기기 간에 동기화됩니다."
           }
         },
         "pt": {
@@ -466497,7 +466497,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "표시"
+            "value": "고정됨"
           }
         },
         "pt": {
@@ -480520,7 +480520,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "요일 지도"
+            "value": "일별 일정 지도"
           }
         },
         "pt": {
@@ -486043,7 +486043,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여행을 다시 보기 위한 연도를 선택하고, 방문했던 국가를 포함하여 동영상을 공유하세요."
+            "value": "연도를 선택하면 다시 방문한 국가까지 포함해 그해의 여행을 지도에서 돌아보고 동영상으로 공유할 수 있습니다."
           }
         },
         "pt": {
@@ -486423,7 +486423,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "지도 상의 날짜가 있는 사진 간의 직선 거리 (추정치)."
+            "value": "지도에 표시된 사진을 촬영 날짜순으로 연결해 추정한 직선거리입니다."
           }
         },
         "pt": {
@@ -486727,7 +486727,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여행 추억을 보세요."
+            "value": "여행 추억 다시 보기"
           }
         },
         "pt": {
